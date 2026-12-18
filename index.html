@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F2P ลงเวลา</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 16px; background: #f5f6f8; color: #222; font-size: 17px; }
+  .card { background: #fff; border-radius: 12px; padding: 16px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  h1 { font-size: 20px; margin: 0 0 12px; }
+  label { display: block; margin: 12px 0 4px; font-weight: 600; }
+  input, select { width: 100%; box-sizing: border-box; padding: 12px; font-size: 17px; border: 1px solid #ccc; border-radius: 8px; }
+  button { width: 100%; padding: 16px; font-size: 18px; font-weight: 700; border: 0; border-radius: 10px; margin-top: 12px; color: #fff; background: #06c755; }
+  button.out { background: #e5533d; }
+  button:disabled { opacity: .5; }
+  .row { display: flex; gap: 8px; } .row button { flex: 1; }
+  .msg { padding: 12px; border-radius: 8px; margin-top: 12px; white-space: pre-line; }
+  .ok { background: #e6f7ec; color: #11633a; } .warn { background: #fdecea; color: #8a1c10; } .info { background: #eef3fb; color: #1d3f73; }
+  img#preview { max-width: 100%; border-radius: 8px; margin-top: 8px; }
+  [hidden] { display: none !important; }
+  small { color: #666; }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>F2P ลงเวลา</h1>
+  <div id="status" class="msg info">กำลังเปิด...</div>
+</div>
+
+<div class="card" id="registerBox" hidden>
+  <b>ลงทะเบียนครั้งแรก</b>
+  <label for="regId">รหัสพนักงาน (เช่น E004)</label>
+  <input id="regId" autocomplete="off" autocapitalize="characters">
+  <label for="regPhone">เบอร์โทรที่ให้บริษัทไว้</label>
+  <input id="regPhone" type="tel" inputmode="numeric">
+  <button id="btnRegister">ลงทะเบียน</button>
+</div>
+
+<div class="card" id="checkinBox" hidden>
+  <div id="who"></div>
+  <label for="project">หน้างาน</label>
+  <select id="project"></select>
+  <label>ตำแหน่ง GPS</label>
+  <div id="gps"><small>กำลังอ่าน GPS...</small></div>
+  <label for="photo">รูปยืนยันหน้างาน</label>
+  <input id="photo" type="file" accept="image/*" capture="environment">
+  <img id="preview" alt="" hidden>
+  <div class="row">
+    <button id="btnIn">เข้างาน</button>
+    <button id="btnOut" class="out">ออกงาน</button>
+  </div>
+  <small>ย้ายหน้างานระหว่างวัน: กด "ออกงาน" ที่หน้างานเดิม แล้ว "เข้างาน" ที่หน้างานใหม่</small>
+</div>
+
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+// ===== ตั้งค่า: แก้ 2 บรรทัดนี้ (ไม่ใช่ความลับ) =====
+const LIFF_ID = 'ใส่_LIFF_ID';                  // จาก LINE Developers > LINE Login > LIFF
+const API_URL = 'https://script.google.com/macros/s/AKfycbxb5fz74yqU4OT0G6rxZQ16G6fCbYFm8_sO4xTQjFH6rswUME6uFuxP3SfNRl7nGZob/exec'; // จาก Apps Script > Deploy > Web app URL
+const PHOTO_MAX_SIDE = 1280, PHOTO_QUALITY = 0.7;
+
+const $ = id => document.getElementById(id);
+let pos = null, photoBase64 = null;
+
+function show(el, text, kind) { el.className = 'msg ' + kind; el.textContent = text; }
+const status = (t, k) => show($('status'), t, k || 'info');
+
+// ===== ชั้นช่องทาง: LINE (ส่วนเดียวที่ต้องเปลี่ยนถ้าเลิกใช้ LINE) =====
+// ส่ง ID token ไปทุกคำขอ ให้ Apps Script ตรวจกับ LINE เอง ไม่ส่ง userId
+async function api(action, data) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // text/plain เลี่ยง CORS preflight ที่ Apps Script ไม่รองรับ
+    body: JSON.stringify(Object.assign({ action, idToken: liff.getIDToken() }, data)),
+  });
+  return res.json();
+}
+
+// ย่อรูปให้ด้านยาวไม่เกิน 1280 px แล้วเป็น JPEG (เหมือนต้นแบบ)
+function resizeImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/jpeg', PHOTO_QUALITY));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('เปิดรูปไม่ได้')); };
+    img.src = url;
+  });
+}
+
+function readGps() {
+  $('gps').innerHTML = '<small>กำลังอ่าน GPS...</small>';
+  if (!navigator.geolocation) return $('gps').textContent = 'เครื่องนี้ไม่มี GPS';
+  navigator.geolocation.getCurrentPosition(p => {
+    pos = { lat: p.coords.latitude, lng: p.coords.longitude };
+    $('gps').innerHTML = '';
+    const a = $('gps').appendChild(document.createElement('a'));
+    a.href = 'https://www.google.com/maps?q=' + pos.lat + ',' + pos.lng;
+    a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = pos.lat.toFixed(6) + ', ' + pos.lng.toFixed(6) + ' (±' + Math.round(p.coords.accuracy) + ' ม.)';
+  }, err => {
+    pos = null;
+    $('gps').textContent = 'อ่าน GPS ไม่ได้: ' + err.message + ' — เปิด Location ให้ LINE แล้วกดเข้า/ออกงานอีกครั้ง';
+  }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+}
+
+function showCheckin(r) {
+  $('registerBox').hidden = true;
+  $('who').textContent = r.employee.Name + ' (' + r.employee.EmployeeID + ')';
+  $('project').length = 0;
+  r.projects.forEach(p => $('project').add(new Option(p.ProjectID + ' ' + p.ProjectName, p.ProjectID)));
+  if (!r.projects.length) return status('ยังไม่มีหน้างานที่ได้รับมอบหมายวันนี้ ติดต่อแอดมิน', 'warn');
+  $('checkinBox').hidden = false;
+  status('พร้อมลงเวลา', 'ok');
+  readGps();
+}
+
+$('photo').onchange = async () => {
+  const f = $('photo').files[0];
+  photoBase64 = null; $('preview').hidden = true;
+  if (!f) return;
+  try {
+    const dataUrl = await resizeImage(f);
+    photoBase64 = dataUrl.split(',')[1];
+    $('preview').src = dataUrl; $('preview').hidden = false;
+  } catch (e) { status(e.message, 'warn'); }
+};
+
+async function press(type) {
+  if (!pos) { readGps(); return status('ยังไม่มีพิกัด GPS รอสักครู่แล้วกดใหม่', 'warn'); }
+  if (!photoBase64) return status('ถ่ายรูปยืนยันหน้างานก่อน', 'warn');
+  $('btnIn').disabled = $('btnOut').disabled = true; // กันกดซ้ำ
+  status('กำลังบันทึก...');
+  try {
+    const r = await api('checkin', { type, projectId: $('project').value, lat: pos.lat, lng: pos.lng, photoBase64 });
+    if (!r.ok) return status(r.message, 'warn');
+    const label = { OK: 'ปกติ', Late: 'มาสาย', EarlyLeave: 'กลับก่อน', OutOfArea: 'อยู่นอกพื้นที่' }[r.flag];
+    status('บันทึกแล้ว ' + (type === 'In' ? 'เข้างาน' : 'ออกงาน') + ' ' + r.timestamp.slice(11, 16) + ' น.\n' +
+      r.projectId + ' ห่างหน้างาน ' + r.distanceM + ' ม. (รัศมี ' + r.radiusM + ' ม.)\nสถานะ: ' + label,
+      r.flag === 'OK' ? 'ok' : 'warn');
+    $('photo').value = ''; photoBase64 = null; $('preview').hidden = true;
+  } catch (e) {
+    status('ส่งข้อมูลไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่', 'warn');
+  } finally {
+    $('btnIn').disabled = $('btnOut').disabled = false;
+  }
+}
+$('btnIn').onclick = () => press('In');
+$('btnOut').onclick = () => press('Out');
+
+$('btnRegister').onclick = async () => {
+  $('btnRegister').disabled = true;
+  status('กำลังลงทะเบียน...');
+  try {
+    const r = await api('register', { employeeId: $('regId').value, phone: $('regPhone').value });
+    if (!r.ok) return status(r.message, 'warn');
+    showCheckin(r);
+  } catch (e) {
+    status('ส่งข้อมูลไม่สำเร็จ ลองใหม่', 'warn');
+  } finally {
+    $('btnRegister').disabled = false;
+  }
+};
+
+(async () => {
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    if (!liff.isLoggedIn()) return liff.login();
+    const r = await api('me', {});
+    if (!r.ok) return status(r.message, 'warn');
+    if (!r.registered) { $('registerBox').hidden = false; return status('ยังไม่ได้ลงทะเบียน กรอกรหัสพนักงานและเบอร์โทร', 'info'); }
+    showCheckin(r);
+  } catch (e) {
+    status('เปิดไม่สำเร็จ: ' + e.message + '\nปิดหน้านี้แล้วเปิดใหม่จาก LINE', 'warn');
+  }
+})();
+</script>
+</body>
+</html>
