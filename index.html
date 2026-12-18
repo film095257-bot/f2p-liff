@@ -96,22 +96,27 @@ function resizeImage(file) {
 }
 
 // ลองแบบละเอียด (ดาวเทียม) ก่อน ถ้าไม่ได้ลองแบบ Wi-Fi/เสาสัญญาณ (ในอาคาร, คอมพิวเตอร์)
+// คืน Promise ของพิกัด (null ถ้าอ่านไม่ได้)
 function readGps(precise = true) {
   $('gps').innerHTML = '<small>กำลังอ่าน GPS...</small>';
-  if (!navigator.geolocation) return $('gps').textContent = 'เครื่องนี้ไม่มี GPS';
-  navigator.geolocation.getCurrentPosition(p => {
-    pos = { lat: p.coords.latitude, lng: p.coords.longitude };
-    $('gps').innerHTML = '';
-    const a = $('gps').appendChild(document.createElement('a'));
-    a.href = 'https://www.google.com/maps?q=' + pos.lat + ',' + pos.lng;
-    a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = pos.lat.toFixed(6) + ', ' + pos.lng.toFixed(6) + ' (±' + Math.round(p.coords.accuracy) + ' ม.)';
-  }, err => {
-    pos = null;
-    if (precise && err.code !== err.PERMISSION_DENIED) return readGps(false);
-    $('gps').textContent = 'อ่าน GPS ไม่ได้: ' + err.message + ' — เปิด Location ให้ LINE แล้วกดเข้า/ออกงานอีกครั้ง';
-  }, precise ? { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
-             : { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 });
+  return new Promise(resolve => {
+    if (!navigator.geolocation) { $('gps').textContent = 'เครื่องนี้ไม่มี GPS'; return resolve(pos = null); }
+    navigator.geolocation.getCurrentPosition(p => {
+      pos = { lat: p.coords.latitude, lng: p.coords.longitude };
+      $('gps').innerHTML = '';
+      const a = $('gps').appendChild(document.createElement('a'));
+      a.href = 'https://www.google.com/maps?q=' + pos.lat + ',' + pos.lng;
+      a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = pos.lat.toFixed(6) + ', ' + pos.lng.toFixed(6) + ' (±' + Math.round(p.coords.accuracy) + ' ม.)';
+      resolve(pos);
+    }, err => {
+      pos = null;
+      if (precise && err.code !== err.PERMISSION_DENIED) return resolve(readGps(false));
+      $('gps').textContent = 'อ่าน GPS ไม่ได้: ' + err.message + ' — เปิด Location ให้ LINE แล้วกดเข้า/ออกงานอีกครั้ง';
+      resolve(null);
+    }, precise ? { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+               : { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 });
+  });
 }
 
 function showCheckin(r) {
@@ -137,11 +142,13 @@ $('photo').onchange = async () => {
 };
 
 async function press(type) {
-  if (!pos) { readGps(); return status('ยังไม่มีพิกัด GPS รอสักครู่แล้วกดใหม่', 'warn'); }
   if (!photoBase64) return status('ถ่ายรูปยืนยันหน้างานก่อน', 'warn');
   $('btnIn').disabled = $('btnOut').disabled = true; // กันกดซ้ำ
-  status('กำลังบันทึก...');
   try {
+    // อ่าน GPS ใหม่ทุกครั้งที่กด: ถ้าเปิดหน้าค้างไว้ พิกัดตอนเปิดหน้าอาจเป็นที่อื่นแล้ว
+    status('กำลังอ่าน GPS...');
+    if (!await readGps()) return status('อ่าน GPS ไม่ได้ เปิด Location ให้ LINE แล้วกดใหม่', 'warn');
+    status('กำลังบันทึก...');
     const r = await api('checkin', { type, projectId: $('project').value, lat: pos.lat, lng: pos.lng, photoBase64 });
     if (!r.ok) return status(r.message, 'warn');
     const label = { OK: 'ปกติ', Late: 'มาสาย', EarlyLeave: 'กลับก่อน', OutOfArea: 'อยู่นอกพื้นที่' }[r.flag];
