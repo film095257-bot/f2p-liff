@@ -60,7 +60,7 @@ const API_URL = 'https://script.google.com/macros/s/AKfycbxb5fz74yqU4OT0G6rxZQ16
 const PHOTO_MAX_SIDE = 1280, PHOTO_QUALITY = 0.7;
 
 const $ = id => document.getElementById(id);
-let pos = null, photoBase64 = null;
+let pos = null, photoBase64 = null, idToken = null;
 
 function show(el, text, kind) { el.className = 'msg ' + kind; el.textContent = text; }
 const status = (t, k) => show($('status'), t, k || 'info');
@@ -71,7 +71,8 @@ async function api(action, data) {
   const res = await fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // text/plain เลี่ยง CORS preflight ที่ Apps Script ไม่รองรับ
-    body: JSON.stringify(Object.assign({ action, idToken: liff.getIDToken() }, data)),
+    // เก็บ token ไว้ตั้งแต่เปิดหน้า: บน iPhone หลังกลับจากกล้อง getIDToken() อาจคืนค่าว่าง
+    body: JSON.stringify(Object.assign({ action, idToken: liff.getIDToken() || idToken }, data)),
   });
   return res.json();
 }
@@ -174,6 +175,7 @@ $('btnRegister').onclick = async () => {
 (async () => {
   try {
     await liff.init({ liffId: LIFF_ID });
+    idToken = liff.getIDToken();
     if (!liff.isLoggedIn()) return liff.login();
     const r = await api('me', {});
     if (!r.ok) return status(r.message, 'warn');
