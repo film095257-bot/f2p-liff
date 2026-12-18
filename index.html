@@ -94,7 +94,8 @@ function resizeImage(file) {
   });
 }
 
-function readGps() {
+// ลองแบบละเอียด (ดาวเทียม) ก่อน ถ้าไม่ได้ลองแบบ Wi-Fi/เสาสัญญาณ (ในอาคาร, คอมพิวเตอร์)
+function readGps(precise = true) {
   $('gps').innerHTML = '<small>กำลังอ่าน GPS...</small>';
   if (!navigator.geolocation) return $('gps').textContent = 'เครื่องนี้ไม่มี GPS';
   navigator.geolocation.getCurrentPosition(p => {
@@ -106,8 +107,10 @@ function readGps() {
     a.textContent = pos.lat.toFixed(6) + ', ' + pos.lng.toFixed(6) + ' (±' + Math.round(p.coords.accuracy) + ' ม.)';
   }, err => {
     pos = null;
+    if (precise && err.code !== err.PERMISSION_DENIED) return readGps(false);
     $('gps').textContent = 'อ่าน GPS ไม่ได้: ' + err.message + ' — เปิด Location ให้ LINE แล้วกดเข้า/ออกงานอีกครั้ง';
-  }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 });
+  }, precise ? { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+             : { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 });
 }
 
 function showCheckin(r) {
