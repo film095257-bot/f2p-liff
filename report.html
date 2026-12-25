@@ -22,6 +22,7 @@
   .thumbs img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; margin: 4px 4px 0 0; }
   .msg { padding: 12px; border-radius: 8px; margin-top: 12px; white-space: pre-line; }
   .ok { background: #e6f7ec; color: #11633a; } .warn { background: #fdecea; color: #8a1c10; } .info { background: #eef3fb; color: #1d3f73; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; } fieldset:disabled { opacity: .6; }
   [hidden] { display: none !important; }
   small { color: #666; }
 </style>
@@ -34,7 +35,7 @@
   <div id="status" class="msg info">กำลังเปิด...</div>
 </div>
 
-<div id="form" hidden>
+<fieldset id="form" hidden>
   <div class="card">
     <label for="project">หน้างาน</label>
     <select id="project"></select>
@@ -59,9 +60,11 @@
   <div class="card">
     <label for="plan">แผนพรุ่งนี้</label>
     <textarea id="plan" maxlength="2000"></textarea>
-    <button id="btnSubmit">ส่งรายงาน</button>
-    <div id="result"></div>
   </div>
+</fieldset>
+<div class="card" id="sendCard" hidden>
+  <button id="btnSubmit">ส่งรายงาน</button>
+  <div id="result"></div>
 </div>
 
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
@@ -78,9 +81,70 @@ const $ = id => document.getElementById(id);
 const el = (tag, props, kids) => { const e = Object.assign(document.createElement(tag), props || {}); (kids || []).forEach(k => e.append(k)); return e; };
 let idToken = null, form = null;
 let photos = []; // { zoneId, stage, photoBase64 }
+// รหัสคำขอ: ใช้ตัวเดิมเมื่อกดส่งซ้ำ เซิร์ฟเวอร์จึงไม่สร้างรายงานซ้ำ
+const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+let requestId = newId();
 
 function show(box, text, kind) { box.className = 'msg ' + kind; box.textContent = text; }
 const status = (t, k) => show($('status'), t, k || 'info');
+// ล็อกทั้งฟอร์มระหว่างเตรียมรูปหรือส่ง
+function setBusy(on) { $('form').disabled = $('btnSubmit').disabled = on; }
+
+// ===== ฉบับร่างในเครื่อง: ปิดหน้าแล้วเปิดใหม่ข้อมูลยังอยู่ (IndexedDB เพราะรูปใหญ่เกิน localStorage) =====
+const db = new Promise((ok, no) => {
+  const r = indexedDB.open('f2p-report', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('draft');
+  r.onsuccess = () => ok(r.result);
+  r.onerror = () => no(r.error);
+});
+let draftOk = false; // บันทึกร่างล่าสุดสำเร็จไหม
+// ถ้าเครื่องใช้ IndexedDB ไม่ได้หรือค้าง หน้ารายงานต้องยังใช้ได้ จึงไม่โยน error
+async function draft(mode, run) {
+  try {
+    const value = await Promise.race([
+      db.then(d => new Promise((ok, no) => {
+        const t = d.transaction('draft', mode), q = run(t.objectStore('draft'));
+        t.oncomplete = () => ok(q.result);
+        t.onerror = t.onabort = () => no(t.error);
+      })),
+      new Promise((_, no) => setTimeout(() => no(new Error('IndexedDB ไม่ตอบ')), 5000)),
+    ]);
+    draftOk = true;
+    return value;
+  } catch (e) { draftOk = false; console.warn(e); }
+}
+const saveText = () => draft('readwrite', s => s.put(Object.assign({ requestId, employeeId: form.employee.EmployeeID,
+  date: form.attendance.date }, collect()), 'text'));
+const savePhotos = () => draft('readwrite', s => s.put({ requestId, photos }, 'photos'));
+const clearDraft = () => draft('readwrite', s => s.clear());
+
+// ข้อมูลในฟอร์ม (ไม่รวมรูป) ใช้ทั้งส่งและเก็บร่าง
+function collect() {
+  return {
+    projectId: $('project').value, workDone: $('workDone').value, progressPct: $('pct').value, planTomorrow: $('plan').value,
+    zones: Array.from(document.querySelectorAll('.zone')).map(z => ({
+      zoneId: z.querySelector('.sqm').dataset.zone, sqmDone: z.querySelector('.sqm').value, pointsDone: z.querySelector('.pts').value,
+    })).filter(z => z.sqmDone !== '' || z.pointsDone !== ''),
+    issues: Array.from(document.querySelectorAll('.issue')).map(i => ({
+      category: i.querySelector('.cat').value, description: i.querySelector('.desc').value,
+      workStopped: i.querySelector('.stop').checked, affects: i.querySelector('.aff').checked,
+    })),
+  };
+}
+
+function restore(d, savedPhotos) {
+  requestId = d.requestId;
+  $('workDone').value = d.workDone; $('pct').value = d.progressPct; $('plan').value = d.planTomorrow;
+  d.issues.forEach(addIssue);
+  if (!form.projects.some(p => p.ProjectID === d.projectId)) return; // หน้างานเดิมไม่ได้มอบหมายแล้ว
+  $('project').value = d.projectId;
+  renderZones();
+  document.querySelectorAll('.zone').forEach(box => {
+    const z = d.zones.find(x => x.zoneId === box.querySelector('.sqm').dataset.zone);
+    if (z) { box.querySelector('.sqm').value = z.sqmDone; box.querySelector('.pts').value = z.pointsDone; }
+  });
+  savedPhotos.forEach(addThumb);
+}
 
 // ===== ชั้นช่องทาง: LINE (เหมือน index.html) =====
 async function api(action, data) {
@@ -140,31 +204,47 @@ function renderZones() {
     STAGES.forEach(([stage, name]) => {
       const input = el('input', { type: 'file', accept: 'image/*', multiple: true });
       const thumbs = el('div', { className: 'thumbs' });
-      input.onchange = () => addPhotos(input, z.ZoneID, stage, thumbs);
+      thumbs.dataset.key = z.ZoneID + '|' + stage;
+      input.onchange = () => addPhotos(input, z.ZoneID, stage);
       zoneBox.append(el('label', { textContent: 'รูป' + name }), input, thumbs);
     });
     box.append(zoneBox);
   });
 }
 
-async function addPhotos(input, zoneId, stage, thumbs) {
+// เพิ่มรูปเข้ารายงานพร้อมภาพย่อ แตะภาพเพื่อลบ
+function addThumb(p) {
+  const thumbs = Array.from(document.querySelectorAll('.thumbs')).find(t => t.dataset.key === p.zoneId + '|' + p.stage);
+  if (!thumbs) return; // Zone ถูกลบจากชีตแล้ว
+  photos.push(p);
+  const img = el('img', { src: 'data:image/jpeg;base64,' + p.photoBase64, alt: 'แตะเพื่อลบ' });
+  img.onclick = () => {
+    if ($('form').disabled) return;
+    photos = photos.filter(x => x !== p); img.remove(); savePhotos();
+  };
+  thumbs.append(img);
+}
+
+async function addPhotos(input, zoneId, stage) {
+  setBusy(true);
+  status('กำลังเตรียมรูป...');
+  let warn = '';
   for (const f of Array.from(input.files)) {
-    if (photos.length >= MAX_PHOTOS) { status('รูปครบ ' + MAX_PHOTOS + ' รูปแล้ว', 'warn'); break; }
+    if (photos.length >= MAX_PHOTOS) { warn = 'รูปครบ ' + MAX_PHOTOS + ' รูปแล้ว'; break; }
     try {
       const dataUrl = await resizeImage(f);
-      const p = { zoneId, stage, photoBase64: dataUrl.split(',')[1] };
-      photos.push(p);
-      // แตะรูปเพื่อลบ
-      const img = el('img', { src: dataUrl, alt: 'แตะเพื่อลบ' });
-      img.onclick = () => { photos = photos.filter(x => x !== p); img.remove(); };
-      thumbs.append(img);
-    } catch (e) { status(e.message, 'warn'); }
+      addThumb({ zoneId, stage, photoBase64: dataUrl.split(',')[1] });
+    } catch (e) { warn = e.message; }
   }
   input.value = '';
+  await saveText();
+  await savePhotos();
+  setBusy(false);
+  status(warn || 'รูปพร้อมส่ง ' + photos.length + ' รูป', warn ? 'warn' : 'ok');
 }
 
 // ===== ปัญหา =====
-function addIssue() {
+function addIssue(saved) {
   const cat = el('select');
   cat.add(new Option('เลือกประเภท', ''));
   CATEGORIES.forEach(([v, name]) => cat.add(new Option(name, v)));
@@ -176,39 +256,39 @@ function addIssue() {
     cat, el('label', { textContent: 'รายละเอียด' }), desc,
     el('label', { className: 'check' }, [stop, 'งานต้องหยุด']),
     el('label', { className: 'check' }, [aff, 'กระทบราคาหรือกำหนดส่ง']),
-    el('button', { type: 'button', className: 'del', textContent: 'ลบปัญหานี้', onclick: () => box.remove() }),
+    el('button', { type: 'button', className: 'del', textContent: 'ลบปัญหานี้', onclick: () => { box.remove(); saveText(); } }),
   ]);
+  if (saved) { cat.value = saved.category; desc.value = saved.description; stop.checked = saved.workStopped; aff.checked = saved.affects; }
   $('issues').append(box);
 }
-$('btnAddIssue').onclick = addIssue;
+$('btnAddIssue').onclick = () => addIssue();
+$('form').addEventListener('input', saveText);
 
 $('btnSubmit').onclick = async () => {
-  const zones = Array.from(document.querySelectorAll('.zone')).map(z => ({
-    zoneId: z.querySelector('.sqm').dataset.zone, sqmDone: z.querySelector('.sqm').value, pointsDone: z.querySelector('.pts').value,
-  })).filter(z => z.sqmDone !== '' || z.pointsDone !== '');
-  const issues = Array.from(document.querySelectorAll('.issue')).map(i => ({
-    category: i.querySelector('.cat').value, description: i.querySelector('.desc').value,
-    workStopped: i.querySelector('.stop').checked, affects: i.querySelector('.aff').checked,
-  }));
-  if (!$('workDone').value.trim()) return show($('result'), 'กรอกงานที่ทำวันนี้', 'warn');
-  if ($('pct').value === '') return show($('result'), 'กรอกความคืบหน้าทั้งงาน (%)', 'warn');
-  if (issues.some(i => !i.category || !i.description.trim())) return show($('result'), 'ปัญหาแต่ละข้อต้องเลือกประเภทและกรอกรายละเอียด', 'warn');
+  const data = collect();
+  if (!data.workDone.trim()) return show($('result'), 'กรอกงานที่ทำวันนี้', 'warn');
+  if (data.progressPct === '') return show($('result'), 'กรอกความคืบหน้าทั้งงาน (%)', 'warn');
+  if (data.issues.some(i => !i.category || !i.description.trim())) return show($('result'), 'ปัญหาแต่ละข้อต้องเลือกประเภทและกรอกรายละเอียด', 'warn');
 
-  $('btnSubmit').disabled = true; // กันกดซ้ำ
+  setBusy(true);
   show($('result'), 'กำลังส่ง' + (photos.length ? ' (รูป ' + photos.length + ' รูป อาจใช้เวลาสักครู่)' : '') + '...', 'info');
   try {
-    const r = await api('submitReport', { projectId: $('project').value, workDone: $('workDone').value,
-      progressPct: $('pct').value, planTomorrow: $('plan').value, zones, photos, issues });
-    if (!r.ok) return show($('result'), r.message, 'warn');
-    show($('result'), 'ส่งแล้ว รายงาน ' + r.reportId + ' (' + r.projectId + ') ' + r.timestamp.slice(11, 16) + ' น.\n' +
+    await saveText(); await savePhotos(); // เก็บรหัสคำขอก่อนส่ง ถ้าหน้าถูกปิดกลางทาง ตอนเปิดใหม่จะถามเซิร์ฟเวอร์ได้ว่าบันทึกแล้วหรือยัง
+    const r = await api('submitReport', Object.assign(data, { requestId, photos }));
+    setBusy(false);
+    if (!r.ok) return show($('result'), r.message + (draftOk ? '\nข้อมูลและรูปที่กรอกไว้เก็บอยู่ในเครื่องนี้แล้ว' : ''), 'warn');
+    if (r.duplicate) show($('result'), 'รายงานนี้บันทึกไว้แล้วตั้งแต่ครั้งก่อน เป็น ' + r.reportId + ' (' + r.projectId + ')\nถ้าแก้ข้อมูลหลังจากนั้น ให้แจ้งแอดมิน', 'ok');
+    else show($('result'), 'ส่งแล้ว รายงาน ' + r.reportId + ' (' + r.projectId + ') ' + r.timestamp.slice(11, 16) + ' น.\n' +
       'Zone ' + r.zones + ' · รูป ' + r.photos + ' · ปัญหา ' + r.issues + '\nรอแอดมินตรวจ', 'ok');
     $('workDone').value = $('pct').value = $('plan').value = '';
     $('issues').textContent = '';
     renderZones();
+    requestId = newId();
+    await clearDraft();
   } catch (e) {
-    show($('result'), 'ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดส่งอีกครั้ง (ข้อมูลยังอยู่ในหน้านี้)', 'warn');
-  } finally {
+    // ไม่รู้ว่าเซิร์ฟเวอร์บันทึกแล้วหรือยัง: ล็อกฟอร์มไว้ ให้ส่งซ้ำได้เฉพาะข้อมูลชุดเดิม
     $('btnSubmit').disabled = false;
+    show($('result'), 'ยังไม่ได้รับคำตอบจากระบบ ตรวจอินเทอร์เน็ตแล้วกดส่งอีกครั้ง (กดซ้ำได้ ไม่เกิดรายงานซ้ำ)', 'warn');
   }
 };
 
@@ -217,17 +297,28 @@ $('btnSubmit').onclick = async () => {
     await liff.init({ liffId: LIFF_ID });
     idToken = liff.getIDToken();
     if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
-    form = await api('reportForm', {});
+    const saved = await draft('readonly', s => s.get('text'));
+    const savedPhotos = await draft('readonly', s => s.get('photos'));
+    form = await api('reportForm', { requestId: saved && saved.requestId });
     if (!form.ok) return status(form.message, 'warn');
     if (!form.registered) return status('ยังไม่ได้ลงทะเบียน เปิดหน้าลงเวลาเพื่อลงทะเบียนก่อน', 'warn');
     $('who').textContent = form.employee.Name + ' (' + form.employee.EmployeeID + ')';
     showAttendance(form.attendance);
     if (!form.projects.length) return status('ยังไม่มีหน้างานที่ได้รับมอบหมายวันนี้ ติดต่อแอดมิน', 'warn');
     form.projects.forEach(p => $('project').add(new Option(p.ProjectID + ' ' + p.ProjectName, p.ProjectID)));
-    $('project').onchange = renderZones;
+    $('project').onchange = () => { renderZones(); saveText(); savePhotos(); };
     renderZones();
-    $('form').hidden = false;
-    status('พร้อมส่งรายงาน', 'ok');
+    let msg = 'พร้อมส่งรายงาน';
+    if (form.savedReportId) {
+      msg = 'รายงานที่ส่งครั้งก่อนบันทึกแล้ว เป็น ' + form.savedReportId;
+      await clearDraft();
+    } else if (saved && saved.employeeId === form.employee.EmployeeID && (saved.date === form.attendance.date ||
+        confirm('มีข้อมูลค้างของวันที่ ' + saved.date + ' ยังไม่ได้ส่ง\nถ้าใช้ต่อแล้วส่ง จะเป็นรายงานของวันนี้\nกดตกลงเพื่อใช้ต่อ หรือยกเลิกเพื่อลบทิ้ง'))) {
+      restore(saved, savedPhotos && savedPhotos.requestId === saved.requestId ? savedPhotos.photos : []);
+      msg = 'เปิดข้อมูลที่กรอกค้างไว้ให้แล้ว รูป ' + photos.length + ' รูป ตรวจก่อนส่ง';
+    } else if (saved) await clearDraft();
+    $('form').hidden = $('sendCard').hidden = false;
+    status(msg, 'ok');
   } catch (e) {
     status('เปิดไม่สำเร็จ: ' + e.message + '\nปิดหน้านี้แล้วเปิดใหม่จาก LINE', 'warn');
   }
