@@ -186,6 +186,9 @@
 
       <p class="hint">ย้ายหน้างานระหว่างวัน: กด "ออกงาน" ที่หน้างานเดิม แล้ว "เข้างาน" ที่หน้างานใหม่</p>
     </div>
+
+    <!-- ซ่อนปุ่มเพื่อความสะดวกเท่านั้น สิทธิ์จริงตรวจใน admin_ ของ Code.gs -->
+    <a class="btn" id="adminLink" href="admin.html" hidden style="background:var(--card);color:var(--foreground);text-decoration:none">หน้าแอดมิน</a>
   </main>
 </div>
 
@@ -307,12 +310,20 @@ function showCheckin(r) {
   $('avatar').textContent = String(r.employee.Name || '?').slice(0, 2);
   $('pName').textContent = r.employee.Name;
   $('pId').textContent = 'รหัสช่าง ' + r.employee.EmployeeID;
+  $('adminLink').hidden = r.employee.Role !== 'Owner' && r.employee.Role !== 'Admin';
   $('project').length = 0;
   r.projects.forEach(p => $('project').add(new Option(p.ProjectID + ' ' + p.ProjectName, p.ProjectID)));
   if (!r.projects.length) return status('ยังไม่มีหน้างานที่ได้รับมอบหมายวันนี้ ติดต่อแอดมิน', 'warn');
   $('checkinBox').hidden = false;
   setPill('พร้อมลงเวลา'); setStep(1); status('');
   readGps();
+}
+
+// ผลจาก me/register: เข้าหน้าลงเวลา รอแอดมินอนุมัติ หรือยังไม่ลงทะเบียน
+function enter(r) {
+  if (r.registered) return showCheckin(r);
+  $('registerBox').hidden = !!r.pending;
+  status(r.pending ? 'ลงทะเบียนแล้ว รอแอดมินอนุมัติ\nรหัสยืนยันของคุณ: ' + r.code + '\nบอกรหัสนี้กับแอดมินด้วยตัวเอง เมื่ออนุมัติแล้วปิดหน้านี้แล้วเปิดใหม่' : 'ยังไม่ได้ลงทะเบียน กรอกรหัสพนักงานและเบอร์โทร', 'info');
 }
 
 function openSheet(type, r) {
@@ -375,7 +386,7 @@ $('btnRegister').onclick = async () => {
   try {
     const r = await api('register', { employeeId: $('regId').value, phone: $('regPhone').value });
     if (!r.ok) return status(r.message, 'warn');
-    showCheckin(r);
+    enter(r);
   } catch (e) {
     status('ส่งข้อมูลไม่สำเร็จ ลองใหม่', 'warn');
   } finally {
@@ -390,8 +401,7 @@ $('btnRegister').onclick = async () => {
     if (!liff.isLoggedIn()) return liff.login();
     const r = await api('me', {});
     if (!r.ok) return status(r.message, 'warn');
-    if (!r.registered) { $('registerBox').hidden = false; return status('ยังไม่ได้ลงทะเบียน กรอกรหัสพนักงานและเบอร์โทร', 'info'); }
-    showCheckin(r);
+    enter(r);
   } catch (e) {
     status('เปิดไม่สำเร็จ: ' + e.message + '\nปิดหน้านี้แล้วเปิดใหม่จาก LINE', 'warn');
   }

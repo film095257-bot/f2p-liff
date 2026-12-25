@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>F2P แอดมิน</title>
+<style>
+  /* โทนเดียวกับ index.html (ERP-9) */
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: "Noto Sans Thai", -apple-system, system-ui, sans-serif; background: #fcfcfc; color: #000; font-size: 17px; line-height: 1.45; -webkit-text-size-adjust: 100%; }
+  header { position: sticky; top: 0; z-index: 5; background: #fcfcfc; border-bottom: 1px solid #e5e5e5; padding: 12px 14px; }
+  header > *, main { max-width: 460px; margin: 0 auto; }
+  h1 { font-size: 18px; margin-bottom: 8px; } h2 { font-size: 18px; } h3 { font-size: 15px; margin-top: 10px; }
+  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .tabs button { min-height: 44px; padding: 6px 2px; font-size: 15px; background: #f5f5f5; color: #525252; border-color: #e5e5e5; }
+  .tabs button[aria-pressed=true] { background: #000; color: #fff; border-color: #000; }
+  main { padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
+  #view { display: flex; flex-direction: column; gap: 12px; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .tiles div { background: #000; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #a3a3a3; }
+  .tiles b { display: block; font-size: 28px; line-height: 1.2; color: #fff; }
+  .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 14px 16px; }
+  .item { display: block; width: 100%; text-align: left; font-weight: 400; font-size: 17px; background: none; color: #000; border: 0; border-top: 1px solid #e5e5e5; border-radius: 0; padding: 12px 0; margin-top: 10px; }
+  .item + .item { margin-top: 0; } .item:last-child { padding-bottom: 0; }
+  .line { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+  .time { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .muted { font-size: 14px; color: #525252; }
+  .text { white-space: pre-line; overflow-wrap: anywhere; }
+  .tag { display: inline-block; margin: 6px 6px 0 0; padding: 2px 10px; border-radius: 999px; font-size: 14px; font-weight: 600; background: #fff3dc; color: #7a4b00; }
+  .msg { padding: 12px 14px; border-radius: 8px; border: 1px solid #e5e5e5; background: #fff; font-weight: 600; white-space: pre-line; }
+  .msg.warn { border-color: #e5484d; color: #b4232a; background: #fff5f5; }
+  button, select, input { width: 100%; min-height: 48px; font: inherit; font-size: 17px; border-radius: 8px; padding: 8px 12px; }
+  button { font-weight: 700; border: 1px solid #000; background: #000; color: #fff; }
+  button.light { background: #fff; color: #000; }
+  button:disabled, select:disabled { opacity: .45; }
+  select, input { border: 1px solid #d4d4d4; background: #fff; color: #000; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  figure { margin-top: 10px; } figure img { display: block; width: 100%; border-radius: 8px; border: 1px solid #e5e5e5; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>F2P แอดมิน</h1>
+  <nav class="tabs" id="tabs">
+    <button data-tab="day">ลงเวลา</button><button data-tab="reports">รายงาน</button><button data-tab="issues">ปัญหา</button><button data-tab="users">ผู้ใช้</button>
+  </nav>
+</header>
+<main>
+  <input type="date" id="date" aria-label="วันที่" hidden>
+  <div id="status" class="msg" role="status">กำลังเปิด...</div>
+  <div id="view"></div>
+  <button class="light" id="btnReload" hidden>โหลดใหม่</button>
+</main>
+
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+// ===== ตั้งค่า: ค่าเดียวกับ index.html (ไม่ใช่ความลับ) =====
+const LIFF_ID = '2013277949-RhVr6EP5';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxb5fz74yqU4OT0G6rxZQ16G6fCbYFm8_sO4xTQjFH6rswUME6uFuxP3SfNRl7nGZob/exec';
+const STAGES = { Before: 'ก่อนทำ', During: 'ระหว่างทำ', After: 'หลังทำ' };
+const CATEGORIES = { Weather: 'สภาพอากาศ', Client: 'ลูกค้า', Material: 'วัสดุ', Labour: 'แรงงาน', Technical: 'เทคนิค/หน้างาน', Safety: 'ความปลอดภัย' };
+const ROLES = { Admin: 'แอดมิน', Foreman: 'หัวหน้าช่าง', Worker: 'ช่าง' };
+
+const $ = id => document.getElementById(id);
+// แสดงข้อความด้วย textContent เสมอ (กันข้อความจากชีตกลายเป็น HTML)
+const el = (tag, className, text, kids) => { const e = document.createElement(tag); e.className = className; e.textContent = text == null ? '' : text; e.append(...(kids || [])); return e; };
+function status(text, kind) { $('status').className = 'msg ' + (kind || ''); $('status').textContent = text; $('status').hidden = !text; }
+
+// ===== ชั้นช่องทาง: LINE (เหมือน index.html) =====
+async function api(action, data) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // text/plain เลี่ยง CORS preflight ที่ Apps Script ไม่รองรับ
+    body: JSON.stringify(Object.assign({ action, idToken: liff.getIDToken() }, data)),
+  });
+  return res.json();
+}
+
+const thDate = d => new Date(d + 'T12:00:00+07:00').toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short', year: '2-digit', timeZone: 'Asia/Bangkok' });
+const site = (r, id) => r.projects[id] || id;
+const tags = list => list.filter(Boolean).map(t => el('span', 'tag', t));
+const card = (title, kids) => el('section', 'card', '', [el('h2', '', title)].concat(kids));
+
+// ===== ลงเวลา =====
+const cameOn = p => p.firstIn || p.lastOut;
+const timeText = p => (cameOn(p) ? (p.firstIn || '--:--') + ' – ' + (p.lastOut || 'ยังไม่ออก') : '');
+const dayTags = p => tags([p.late && 'มาสาย', p.earlyLeave && 'กลับก่อน', p.outOfArea && 'นอกพื้นที่']);
+
+function renderDay(r) {
+  const came = r.people.filter(cameOn).sort((a, b) => a.firstIn.localeCompare(b.firstIn)), missing = r.people.filter(p => !cameOn(p));
+  const row = p => {
+    const b = el('button', 'item', '', [
+      el('div', 'line', '', [el('b', '', p.Name), el('span', 'time', timeText(p))]),
+      el('div', 'muted', [p.EmployeeID].concat(p.projectIds.map(id => site(r, id))).join(' · ')),
+    ].concat(dayTags(p)));
+    b.onclick = () => { person = p; load(); };
+    return b;
+  };
+  const tile = (name, n) => el('div', '', name, [el('b', '', n)]);
+  return [
+    el('div', 'tiles', '', [tile('มาแล้ว', came.length), tile('มาสาย', came.filter(p => p.late).length), tile('ไม่ได้ลงเวลา', missing.length)]),
+    came.length && card('มาแล้ว', came.map(row)),
+    missing.length && card('ไม่ได้ลงเวลา', missing.map(row)),
+    el('p', 'muted', 'ข้อมูลเมื่อ ' + r.timestamp.slice(11, 16) + ' น. แตะชื่อเพื่อดูประวัติ'),
+  ];
+}
+
+function renderPerson(r) {
+  const back = el('button', 'light', '← กลับ');
+  back.onclick = () => { person = null; load(); };
+  return [back, card(person.Name, r.days.length ? r.days.map(d => el('div', 'item', '', [
+    el('div', 'line', '', [el('b', '', thDate(d.date)), el('span', 'time', timeText(d))]),
+    el('div', 'muted', d.projectIds.map(id => site(r, id)).join(' · ')),
+  ].concat(dayTags(d)))) : [el('p', 'muted', 'ยังไม่เคยลงเวลา')])];
+}
+
+// ===== รายงานและปัญหา =====
+const issueRow = (i, extra) => el('div', 'item', '', [
+  el('b', '', CATEGORIES[i.Category] || i.Category), el('div', 'text', i.Description), el('div', 'muted', extra || ''),
+].concat(tags([i.WorkStopped && 'งานหยุด', i.Affects && 'กระทบราคา/กำหนดส่ง'])));
+
+function photoButton(photos) {
+  const box = el('div', '');
+  const btn = el('button', 'light', 'ดูรูป ' + photos.length + ' รูป');
+  btn.onclick = async () => {
+    btn.remove();
+    for (const p of photos) { // ทีละรูป: ขอพร้อมกันหลายรูปอาจแย่งคิวกับช่างที่กำลังลงเวลา
+      const cap = (STAGES[p.Stage] || p.Stage) + ' · ' + p.zone, note = el('figcaption', 'muted', cap + ' กำลังโหลด...');
+      const fig = el('figure', '', '', [note]);
+      box.append(fig);
+      try {
+        const r = await api('adminPhoto', { photoId: p.PhotoID });
+        if (!r.ok) throw new Error(r.message);
+        const img = el('img', '');
+        img.alt = cap; img.src = 'data:image/jpeg;base64,' + r.photoBase64;
+        fig.prepend(img); note.textContent = cap;
+      } catch (e) { note.textContent = cap + ' เปิดรูปไม่ได้ กดโหลดใหม่'; }
+    }
+  };
+  box.append(btn);
+  return box;
+}
+
+function renderReports(r) {
+  if (!r.reports.length) return [el('div', 'msg', 'วันที่ ' + thDate(r.date) + ' ยังไม่มีรายงาน')];
+  return r.reports.map(x => card(site(r, x.ProjectID), [
+    el('div', 'muted', x.ReportID + ' · ' + x.by + ' · ความคืบหน้า ' + x.ProgressPct + '%'),
+    el('h3', '', 'งานที่ทำ'), el('div', 'text', x.WorkDone),
+    ...x.zones.map(z => el('div', 'muted', z.name + ': ' + [z.SqmDone !== '' && z.SqmDone + ' ตร.ม.', z.PointsDone !== '' && z.PointsDone + ' จุด'].filter(Boolean).join(' · '))),
+    ...(x.PlanTomorrow ? [el('h3', '', 'แผนพรุ่งนี้'), el('div', 'text', x.PlanTomorrow)] : []),
+    ...x.issues.map(i => issueRow(i)),
+    ...(x.photos.length ? [el('h3', '', 'รูปหน้างาน'), photoButton(x.photos)] : []),
+  ]));
+}
+
+function renderIssues(r) {
+  if (!r.issues.length) return [el('div', 'msg', 'ไม่มีปัญหาที่ยังเปิดอยู่')];
+  return [card('ปัญหาที่ยังเปิดอยู่', r.issues.map(i => issueRow(i, [thDate(i.date), site(r, i.ProjectID), i.by].join(' · '))))];
+}
+
+// ===== ผู้ใช้ =====
+async function setUser(data, question) {
+  if (question && !confirm(question)) return load();
+  let r;
+  await load(async () => (r = await api('adminSetUser', data)));
+  if (r && !r.ok) { await load(); status(r.message, 'warn'); } // แสดงรายชื่อเดิมใต้ข้อความ จะได้แก้รหัสหรือกดไม่อนุมัติต่อได้เลย
+}
+
+const roleName = u => ROLES[u.Role] || (u.Role === 'Owner' ? 'เจ้าของ' : u.Role || 'ยังไม่กำหนด');
+function renderUsers(r) {
+  const waiting = r.users.filter(u => u.line === 'pending');
+  const ask = u => {
+    const yes = el('button', '', 'อนุมัติ'), no = el('button', 'light', 'ไม่อนุมัติ'), name = u.Name + ' (' + u.EmployeeID + ')';
+    const code = el('input', '');
+    code.inputMode = 'numeric'; code.maxLength = 4; code.placeholder = 'รหัส 4 หลักจากจอของเจ้าตัว';
+    code.setAttribute('aria-label', 'รหัสยืนยันของ ' + name);
+    yes.disabled = true;
+    code.oninput = () => { yes.disabled = !/^\d{4}$/.test(code.value); };
+    yes.onclick = () => setUser({ employeeId: u.EmployeeID, op: 'approve', code: code.value });
+    no.onclick = () => setUser({ employeeId: u.EmployeeID, op: 'reject' }, 'ไม่อนุมัติ ' + name + '?\nคนนี้จะต้องลงทะเบียนใหม่');
+    return el('div', 'item', '', [el('b', '', name), el('div', 'muted', roleName(u)), code, el('div', 'two', '', [no, yes])]);
+  };
+  const row = u => {
+    const sel = el('select', '');
+    sel.setAttribute('aria-label', 'สิทธิ์ของ ' + u.Name);
+    if (!ROLES[u.Role]) sel.add(new Option(roleName(u), u.Role));
+    Object.keys(ROLES).forEach(k => sel.add(new Option(ROLES[k], k)));
+    sel.value = u.Role;
+    sel.disabled = u.Role === 'Owner' || u.EmployeeID === r.me;
+    sel.onchange = () => setUser({ employeeId: u.EmployeeID, op: 'role', role: sel.value }, 'เปลี่ยน ' + u.Name + ' เป็น' + ROLES[sel.value] + '?' +
+      (sel.value === 'Admin' ? '\nแอดมินเห็นข้อมูลของทุกคน และอนุมัติผู้ใช้ได้' : ''));
+    return el('div', 'item', '', [
+      el('div', 'line', '', [el('b', '', u.Name + (u.EmployeeID === r.me ? ' (คุณ)' : '')), el('span', 'muted', u.EmployeeID)]),
+      el('div', 'muted', { ok: 'ผูก LINE แล้ว', pending: 'รออนุมัติ', none: 'ยังไม่ลงทะเบียน' }[u.line]), sel,
+    ]);
+  };
+  return [waiting.length && card('รออนุมัติ', waiting.map(ask)), card('ผู้ใช้ทั้งหมด', r.users.map(row))];
+}
+
+// ===== สลับแท็บ =====
+const VIEWS = {
+  day: { get: () => api('adminDay', { date: $('date').value }), render: renderDay, date: true },
+  person: { get: () => api('adminPerson', { employeeId: person.EmployeeID }), render: renderPerson },
+  reports: { get: () => api('adminReports', { date: $('date').value }), render: renderReports, date: true },
+  issues: { get: () => api('adminIssues'), render: renderIssues },
+  users: { get: () => api('adminUsers'), render: renderUsers },
+};
+let tab = 'day', person = null, seq = 0;
+
+async function load(get) {
+  const mine = ++seq, v = VIEWS[person ? 'person' : tab]; // seq: คำตอบของแท็บที่ออกไปแล้วต้องไม่ทับแท็บใหม่
+  Array.from($('tabs').children).forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
+  $('date').hidden = !v.date; $('btnReload').hidden = true;
+  $('view').replaceChildren();
+  status('กำลังโหลด...');
+  try {
+    const r = await (get || v.get)();
+    if (mine !== seq) return;
+    if (!r.ok) return status(r.message, 'warn');
+    if (v.date) { $('date').value = r.date; $('date').max = r.timestamp.slice(0, 10); }
+    $('view').replaceChildren(...v.render(r).filter(Boolean));
+    status('');
+  } catch (e) {
+    if (mine === seq) status('โหลดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดโหลดใหม่', 'warn');
+  } finally {
+    if (mine === seq) $('btnReload').hidden = false;
+  }
+}
+$('tabs').onclick = e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; person = null; load(); } };
+$('date').onchange = () => load();
+$('btnReload').onclick = () => load();
+
+(async () => {
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
+    await load();
+  } catch (e) {
+    status('เปิดไม่สำเร็จ: ' + e.message + '\nปิดหน้านี้แล้วเปิดใหม่จาก LINE', 'warn');
+  }
+})();
+</script>
+</body>
+</html>
