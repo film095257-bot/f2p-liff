@@ -11,8 +11,8 @@
   header { position: sticky; top: 0; z-index: 5; background: #fcfcfc; border-bottom: 1px solid #e5e5e5; padding: 12px 14px; }
   header > *, main { max-width: 460px; margin: 0 auto; }
   h1 { font-size: 18px; margin-bottom: 8px; } h2 { font-size: 18px; } h3 { font-size: 15px; margin-top: 10px; }
-  .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .tabs button { min-height: 44px; padding: 6px 2px; font-size: 15px; background: #f5f5f5; color: #525252; border-color: #e5e5e5; }
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  .tabs button { min-height: 44px; padding: 6px 0; font-size: 14px; background: #f5f5f5; color: #525252; border-color: #e5e5e5; }
   .tabs button[aria-pressed=true] { background: #000; color: #fff; border-color: #000; }
   main { padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
   #view { display: flex; flex-direction: column; gap: 12px; }
@@ -34,6 +34,9 @@
   button.light { background: #fff; color: #000; }
   button:disabled, select:disabled { opacity: .45; }
   select, input { border: 1px solid #d4d4d4; background: #fff; color: #000; }
+  input[type=checkbox] { width: 24px; min-height: 24px; flex: none; accent-color: #000; }
+  .field { display: block; margin: 14px 0 6px; font-weight: 600; font-size: 15px; } .check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+  .item input + input { margin-top: 8px; } a:not([hidden]) { display: block; padding: 10px 0; color: #000; font-weight: 600; } .item + button, .item > .muted + button { margin-top: 12px; }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
   figure { margin-top: 10px; } figure img { display: block; width: 100%; border-radius: 8px; border: 1px solid #e5e5e5; }
   [hidden] { display: none !important; }
@@ -43,7 +46,7 @@
 <header>
   <h1>F2P แอดมิน</h1>
   <nav class="tabs" id="tabs">
-    <button data-tab="day">ลงเวลา</button><button data-tab="reports">รายงาน</button><button data-tab="issues">ปัญหา</button><button data-tab="users">ผู้ใช้</button>
+    <button data-tab="day">ลงเวลา</button><button data-tab="reports">รายงาน</button><button data-tab="issues">ปัญหา</button><button data-tab="sites">หน้างาน</button><button data-tab="users">ผู้ใช้</button>
   </nav>
 </header>
 <main>
@@ -159,6 +162,84 @@ function renderIssues(r) {
   return [card('ปัญหาที่ยังเปิดอยู่', r.issues.map(i => issueRow(i, [thDate(i.date), site(r, i.ProjectID), i.by].join(' · '))))];
 }
 
+// ===== หน้างาน (ERP-20) =====
+const SITE_STATUS = { Planned: 'เตรียมงาน', Active: 'กำลังทำ', Handover: 'ส่งมอบ', Closed: 'ปิดงาน' };
+// พิกัดที่คัดลอกจาก Google Maps: "7.8804, 98.3923" คืน [] ถ้าไม่ใช่ตัวเลข 2 ตัว
+const pair = t => (t.match(/^\s*\(?(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)\)?\s*$/) || []).slice(1).map(Number);
+
+function renderSites(r) {
+  const add = el('button', '', '+ เพิ่มหน้างาน');
+  add.onclick = () => openSite(r, { ProjectName: '', SiteAddress: '', Status: 'Active', radius: r.radius, points: [], workers: [] });
+  return [add, card('หน้างานทั้งหมด', r.sites.slice().reverse().map(s => {
+    const b = el('button', 'item', '', [
+      el('div', 'line', '', [el('b', '', s.ProjectName), el('span', 'muted', s.ProjectID)]),
+      el('div', 'muted', [SITE_STATUS[s.Status] || s.Status || 'ยังไม่กำหนดสถานะ', s.points.length + ' จุดลงเวลา', 'รัศมี ' + s.radius + ' ม.', 'ช่าง ' + s.workers.length + ' คน'].join(' · ')),
+    ].concat(tags([!s.points.length && 'ยังไม่มีพิกัด'])));
+    b.onclick = () => openSite(r, s);
+    return b;
+  })), el('p', 'muted', 'แตะหน้างานเพื่อแก้ ช่างลงเวลาได้เฉพาะหน้างานที่ "กำลังทำ"')];
+}
+
+function pointRow(p, first) {
+  const name = el('input', ''), at = el('input', ''), here = el('button', 'light', 'ใช้จุดที่ยืนอยู่'), del = el('button', 'light', 'ลบจุดนี้');
+  const note = el('div', 'muted'), map = el('a', '', 'ดูจุดนี้ในแผนที่');
+  name.value = p.name || ''; name.placeholder = 'ชื่อจุด เช่น ที่จอดรถ'; name.maxLength = 60; name.setAttribute('aria-label', 'ชื่อจุดลงเวลา');
+  at.value = p.lat == null ? '' : p.lat + ', ' + p.lng; at.placeholder = 'พิกัด เช่น 7.8804, 98.3923'; at.setAttribute('aria-label', 'พิกัด');
+  map.target = '_blank'; map.rel = 'noopener';
+  at.oninput = () => { const c = pair(at.value); map.hidden = !c.length; map.href = 'https://www.google.com/maps?q=' + c.join(','); };
+  at.oninput();
+  here.onclick = () => {
+    if (!navigator.geolocation) { note.textContent = 'เครื่องนี้ไม่มี GPS'; return; }
+    here.disabled = true; note.textContent = 'กำลังอ่าน GPS...';
+    navigator.geolocation.getCurrentPosition(g => {
+      at.value = g.coords.latitude.toFixed(6) + ', ' + g.coords.longitude.toFixed(6); at.oninput(); here.disabled = false;
+      note.textContent = 'คลาดเคลื่อนราว ' + Math.round(g.coords.accuracy) + ' ม.' + (g.coords.accuracy > 50 ? ' ออกไปที่โล่งแล้วกดใหม่จะแม่นกว่านี้' : '');
+    }, () => { here.disabled = false; note.textContent = 'อ่าน GPS ไม่ได้ เปิด Location ให้ LINE แล้วกดใหม่'; }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+  };
+  const box = el('div', 'item', '', first ? [el('b', '', 'จุดหลัก'), at, map, note, here] : [name, at, map, note, el('div', 'two', '', [del, here])]);
+  del.onclick = () => box.remove();
+  box.read = () => { const c = pair(at.value); return { name: name.value, lat: c[0], lng: c[1] }; };
+  return box;
+}
+
+function openSite(r, s) {
+  const back = el('button', 'light', '← กลับ ไม่บันทึก'), save = el('button', '', 'บันทึก'), more = el('button', 'light', '+ เพิ่มจุดลงเวลา');
+  const field = (label, input) => { input.setAttribute('aria-label', label); return [el('label', 'field', label), input]; };
+  const input = v => { const e = el('input', ''); e.value = v; return e; };
+  const name = input(s.ProjectName), address = input(s.SiteAddress), radius = input(s.radius), stat = el('select', '');
+  radius.inputMode = 'numeric';
+  if (!SITE_STATUS[s.Status]) stat.add(new Option(s.Status || 'ยังไม่กำหนด', s.Status));
+  Object.keys(SITE_STATUS).forEach(k => stat.add(new Option(SITE_STATUS[k], k)));
+  stat.value = s.Status;
+  const points = el('div', '', '', (s.points.length ? s.points : [{}]).map((p, i) => pointRow(p, !i)));
+  more.onclick = () => points.append(pointRow({}));
+  const checks = r.people.map(p => { const c = el('input', ''); c.type = 'checkbox'; c.value = p.EmployeeID; c.checked = s.workers.indexOf(p.EmployeeID) >= 0; return c; });
+  back.onclick = () => load();
+  save.onclick = async () => {
+    const mine = seq;
+    save.disabled = true; status('กำลังบันทึก...');
+    try {
+      const x = await api('adminSaveSite', { projectId: s.ProjectID, name: name.value, address: address.value, radius: radius.value, status: stat.value,
+        points: Array.from(points.children).map(b => b.read()), workers: checks.filter(c => c.checked).map(c => c.value) });
+      if (mine !== seq) return; // เปลี่ยนแท็บไปแล้ว
+      if (x.ok) { $('view').replaceChildren(...renderSites(x)); $('btnReload').hidden = false; }
+      status(x.ok ? 'บันทึก ' + x.savedId + ' แล้ว' : x.message, x.ok ? '' : 'warn');
+    } catch (e) {
+      if (mine === seq) status('ส่งข้อมูลไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดบันทึกอีกครั้ง', 'warn');
+    }
+    save.disabled = false; scrollTo(0, 0);
+  };
+  $('btnReload').hidden = true; status(''); // โหลดใหม่จะล้างข้อมูลที่กรอกไว้
+  $('view').replaceChildren(back, card(s.ProjectID ? 'แก้หน้างาน ' + s.ProjectID : 'เพิ่มหน้างาน', [
+    ...field('ชื่อหน้างาน', name), ...field('ที่อยู่ (ไม่ใส่ก็ได้)', address), ...field('สถานะ', stat),
+  ]), card('จุดลงเวลา', [
+    el('p', 'muted', 'ใน Google Maps กดค้างที่จุดนั้น (คอม: คลิกขวา) แตะตัวเลขพิกัดเพื่อคัดลอก แล้ววางในช่องพิกัด'), points, el('div', 'item', '', [more]),
+    ...field('รัศมีรอบแต่ละจุด (เมตร)', radius), el('p', 'muted', 'ช่างอยู่ในรัศมีของจุดใดจุดหนึ่ง = อยู่ในพื้นที่'),
+  ]), card('ช่างที่ลงเวลาที่นี่ได้', r.people.length ? r.people.map((p, i) => el('label', 'check', '', [checks[i], el('span', '', p.Name + ' (' + p.EmployeeID + ')')]))
+    .concat(el('p', 'muted', 'คนที่เอาออกยังลงเวลาที่นี่ได้ถึงสิ้นวันนี้ แอดมินและเจ้าของลงเวลาได้ทุกหน้างาน')) : [el('p', 'muted', 'ยังไม่มีช่างในระบบ')]), save);
+  scrollTo(0, 0);
+}
+
 // ===== ผู้ใช้ =====
 async function setUser(data, question) {
   if (question && !confirm(question)) return load();
@@ -195,7 +276,18 @@ function renderUsers(r) {
       el('div', 'muted', { ok: 'ผูก LINE แล้ว', pending: 'รออนุมัติ', none: 'ยังไม่ลงทะเบียน' }[u.line]), sel,
     ]);
   };
-  return [waiting.length && card('รออนุมัติ', waiting.map(ask)), card('ผู้ใช้ทั้งหมด', r.users.map(row))];
+  const log = el('button', 'light', 'ประวัติการแก้ไขของแอดมิน');
+  log.onclick = () => { tab = 'log'; load(); };
+  return [waiting.length && card('รออนุมัติ', waiting.map(ask)), log, card('ผู้ใช้ทั้งหมด', r.users.map(row))];
+}
+
+// ===== ประวัติการแก้ไขของแอดมิน (ERP-21) =====
+function renderLog(r) {
+  const back = el('button', 'light', '← กลับไปผู้ใช้');
+  back.onclick = () => { tab = 'users'; load(); };
+  return [back, card('ประวัติการแก้ไข', r.log.length ? r.log.map(x => el('div', 'item', '', [
+    el('div', 'muted', thDate(x.time.slice(0, 10)) + ' ' + x.time.slice(11, 16) + ' น.'), el('b', '', x.by), el('div', 'text', x.Detail),
+  ])) : [el('p', 'muted', 'ยังไม่มีการแก้ไข')]), el('p', 'muted', 'แสดง 100 รายการล่าสุด ทั้งหมดอยู่ในชีต AdminLog')];
 }
 
 // ===== สลับแท็บ =====
@@ -204,7 +296,9 @@ const VIEWS = {
   person: { get: () => api('adminPerson', { employeeId: person.EmployeeID }), render: renderPerson },
   reports: { get: () => api('adminReports', { date: $('date').value }), render: renderReports, date: true },
   issues: { get: () => api('adminIssues'), render: renderIssues },
+  sites: { get: () => api('adminSites'), render: renderSites },
   users: { get: () => api('adminUsers'), render: renderUsers },
+  log: { get: () => api('adminLog'), render: renderLog },
 };
 let tab = 'day', person = null, seq = 0;
 
