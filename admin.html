@@ -477,7 +477,7 @@ function openSite(r, s) {
     const mine = seq;
     save.disabled = true; status('กำลังบันทึก...');
     try {
-      const x = await api('adminSaveSite', { projectId: s.ProjectID, name: name.value, address: address.value, radius: radius.value, status: stat.value,
+      const x = await api('adminSaveSite', { projectId: s.ProjectID, rev: s.rev, name: name.value, address: address.value, radius: radius.value, status: stat.value,
         points: Array.from(points.children).map(b => b.read()), workers: checks.filter(c => c.checked).map(c => c.value) });
       if (mine !== seq) return; // เปลี่ยนแท็บไปแล้ว
       if (x.ok) { $('view').replaceChildren(...renderSites(x)); $('btnReload').hidden = false; }
