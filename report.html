@@ -396,7 +396,9 @@ function resizeImage(file) {
 
 function showAttendance(a) {
   const parts = [];
-  parts.push(a.firstIn ? 'เข้างาน ' + a.firstIn + (a.late ? ' (มาสาย)' : '') : 'วันนี้ยังไม่ได้ลงเวลาเข้างาน');
+  const late = a.late ? ' (มาสาย)' : '';
+  if (a.officeIn) parts.push('เข้าออฟฟิศ ' + a.officeIn + late);
+  parts.push(a.firstIn ? (a.officeIn ? 'ถึงหน้างาน ' + a.firstIn : 'เข้างาน ' + a.firstIn + late) : 'วันนี้ยังไม่ได้ลงเวลาถึงหน้างาน');
   if (a.lastOut) parts.push('ออกงาน ' + a.lastOut + (a.earlyLeave ? ' (กลับก่อน)' : ''));
   $('attendance').textContent = parts.join(' · ');
 }

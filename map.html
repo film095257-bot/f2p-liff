@@ -585,7 +585,7 @@ function render(r) {
     tile('เช็กอินแล้ว', cameList.length),
     tile('สาย/นอกพื้นที่', flaggedCount),
     tile('แจ้งลา', filter === 'ALL' ? leaveList.length : '-'),
-    tile('ยังไม่ลงเวลา', filter === 'ALL' ? missingList.length : '-'),
+    tile('ยังไม่ถึงหน้างาน', filter === 'ALL' ? missingList.length : '-'),
   );
 
   const cards = [];
@@ -599,7 +599,7 @@ function render(r) {
         const tagEls = [];
         const outLog = logs.find(l => l.flag === 'OutOfArea');
         if (outLog) tagEls.push(el('span', 'tag out', 'นอกพื้นที่' + (outLog.distanceM != null ? ' (' + outLog.distanceM + ' ม.)' : '')));
-        if (logs.some(l => l.flag === 'Late')) tagEls.push(el('span', 'tag late', 'มาสาย'));
+        if (p.late || logs.some(l => l.flag === 'Late')) tagEls.push(el('span', 'tag late', 'มาสาย'));
         if (logs.some(l => l.flag === 'EarlyLeave')) tagEls.push(el('span', 'tag late', 'กลับก่อน'));
         if (!workerMarkers[p.EmployeeID]) tagEls.push(el('span', 'tag', 'ไม่มีพิกัด'));
         if (!tagEls.length) tagEls.push(el('span', 'tag ok', 'ปกติ'));
@@ -637,9 +637,9 @@ function render(r) {
 
   if (filter === 'ALL' && missingList.length) {
     cards.push(el('section', 'card', '', [
-      el('h2', '', 'ยังไม่ลงเวลา (' + missingList.length + ')'),
+      el('h2', '', 'ยังไม่ถึงหน้างาน (' + missingList.length + ')'),
       ...missingList.map(p => el('div', 'item', '', [
-        el('div', 'line', '', [el('b', '', p.Name), el('span', 'muted', p.EmployeeID)]),
+        el('div', 'line', '', [el('b', '', p.Name), el('span', 'muted', p.officeIn ? 'เข้าออฟฟิศ ' + p.officeIn + (p.late ? ' (สาย)' : '') : p.EmployeeID)]),
       ])),
     ]));
   }
