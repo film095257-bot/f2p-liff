@@ -469,7 +469,7 @@ const $ = id => document.getElementById(id);
 let pos = null, photoBase64 = null, idToken = null;
 // today = สถานะของวันนี้จากเซิร์ฟเวอร์ ปิดหน้าแล้วเปิดใหม่ก็ต่อจากขั้นเดิม
 let today = { date: '', office: '', open: null, visits: [] };
-let skipOffice = false, busy = false, requestId = '', shots = [], uploading = false;
+let skipOffice = false, busy = false, requestId = '', shots = [], uploading = false, resizing = 0;
 
 // แสดงข้อความด้วย textContent เสมอ (กันข้อความจากเซิร์ฟเวอร์กลายเป็น HTML)
 function status(text, kind) {
@@ -534,17 +534,17 @@ function render() {
   $('badge2').textContent = has ? '✓' : m === 'office' ? '1' : '2';
   $('cameraLabel').hidden = has; $('previewBox').hidden = !has;
 
-  const failed = shots.filter(p => p.failed).length;
+  const failed = shots.filter(p => p.failed).length, sending = uploading || resizing > 0;
   $('badge4').textContent = sentShots() ? '✓' : '2';
   $('shotCount').textContent = leave ? 'ส่งแล้ว ' + sentShots() + ' รูป' : '';
   $('btnRetry').hidden = !failed || uploading;
   $('badge3').textContent = m === 'office' ? '2' : '3';
   $('pressTitle').textContent = 'กดลงเวลา';
   $('step3').className = 'card' + ((leave ? sentShots() : has) ? ' active' : '');
-  $('btnMain').replaceChildren(t.press, el('small', '', uploading ? 'กำลังส่งรูป...' : leave && !sentShots() ? 'เพิ่มรูปความคืบหน้าก่อน' : noSite ? 'ยังไม่มีหน้างาน ติดต่อแอดมิน' : t.small));
-  $('btnMain').disabled = busy || uploading || noSite || !(leave ? sentShots() && !failed : has);
+  $('btnMain').replaceChildren(t.press, el('small', '', sending ? 'กำลังส่งรูป...' : leave && !sentShots() ? 'เพิ่มรูปความคืบหน้าก่อน' : noSite ? 'ยังไม่มีหน้างาน ติดต่อแอดมิน' : t.small));
+  $('btnMain').disabled = busy || sending || noSite || !(leave ? sentShots() && !failed : has);
   $('btnNoPhoto').hidden = $('btnChange').hidden = !leave;
-  $('btnNoPhoto').disabled = $('btnChange').disabled = busy || uploading;
+  $('btnNoPhoto').disabled = $('btnChange').disabled = busy || sending;
   $('btnSkip').hidden = m !== 'office' || !$('project').length;
   $('btnOffice').hidden = !(m === 'arrive' && !today.office && !today.visits.length);
   $('btnSkip').disabled = $('btnOffice').disabled = busy;
@@ -604,10 +604,11 @@ $('shots').onchange = async () => {
   $('shots').value = '';
   const list = shots;
   status('');
+  resizing++; render(); // ปุ่มออกงานต้องรอจนย่อครบ ไม่งั้นรูปที่เหลือหาย
   for (const f of files) { // ย่อทีละรูป กันมือถือหน่วยความจำเต็ม
     try {
       const url = await resizeImage(f);
-      if (list !== shots) return;
+      if (list !== shots) break;
       const img = el('img'), note = el('figcaption', '', 'รอส่ง');
       img.src = url; img.alt = 'รูปความคืบหน้า';
       $('shotList').append(el('figure', '', '', [img, note]));
@@ -615,6 +616,7 @@ $('shots').onchange = async () => {
       sendShots();
     } catch (e) { status(e.message, 'warn'); }
   }
+  resizing--; render();
 };
 $('btnRetry').onclick = () => { shots.forEach(p => { if (p.failed) { p.failed = false; p.note.textContent = 'รอส่ง'; } }); status(''); sendShots(); };
 function setPill(text, kind) { $('pillText').textContent = text; $('pill').className = 'pill ' + (kind || ''); }
@@ -700,13 +702,13 @@ function enter(r) {
 
 function openSheet(type, r) {
   const late = r.flag !== 'OK';
-  const visit = type === 'Office' ? null : r.today.visits.filter(v => v.projectId === r.projectId).pop();
   $('sheet').className = 'sheet' + (late ? ' late' : '');
   $('sheetIcon').textContent = late ? '!' : '✓';
   $('sheetTitle').textContent = { Office: 'เช็กเข้าออฟฟิศแล้ว', In: 'บันทึกถึงหน้างานแล้ว', Out: 'บันทึกออกจากหน้างานแล้ว' }[type];
   $('sheetSub').textContent = late ? 'บันทึกแล้ว แต่มีหมายเหตุ'
-    : type === 'Out' ? (visit && visit.reason ? visit.reason : 'ส่งรูปความคืบหน้า ' + r.photos + ' รูป') : 'ระบบบันทึกเวลาและพิกัดเรียบร้อย';
-  $('rSite').textContent = visit ? visit.projectId + ' ' + visit.projectName : 'ออฟฟิศ';
+    : type === 'Out' ? r.reason || 'ส่งรูปความคืบหน้า ' + r.photos + ' รูป' : 'ระบบบันทึกเวลาและพิกัดเรียบร้อย';
+  // ใช้ชื่อจากคำตอบ: ออกหลังเที่ยงคืนแล้ว รายการ "วันนี้" ขึ้นวันใหม่ ไม่มีหน้างานนั้นแล้ว
+  $('rSite').textContent = type === 'Office' ? 'ออฟฟิศ' : r.projectId + ' ' + r.projectName;
   $('rTime').textContent = r.timestamp.slice(11, 16) + ' น.';
   $('rDist').textContent = r.distanceM + ' ม. (รัศมี ' + r.radiusM + ' ม.)';
   $('rFlag').textContent = { OK: 'ปกติ', Late: 'มาสาย', OutOfArea: 'อยู่นอกพื้นที่' }[r.flag] || r.flag;
