@@ -514,7 +514,7 @@ const TEXT = {
 };
 
 function render() {
-  const m = mode(), t = TEXT[m], leave = m === 'leave', hasSite = leave || $('project').length > 0;
+  const m = mode(), t = TEXT[m], leave = m === 'leave', noSite = m === 'arrive' && !$('project').length;
   $('stepCount').textContent = t.n + '/3';
   $('stepSummary').textContent = t.next;
   Array.prototype.forEach.call($('ticks').children, (s, i) => s.classList.toggle('on', i < t.n - 1));
@@ -541,8 +541,8 @@ function render() {
   $('badge3').textContent = m === 'office' ? '2' : '3';
   $('pressTitle').textContent = 'กดลงเวลา';
   $('step3').className = 'card' + ((leave ? sentShots() : has) ? ' active' : '');
-  $('btnMain').replaceChildren(t.press, el('small', '', uploading ? 'กำลังส่งรูป...' : leave && !sentShots() ? 'เพิ่มรูปความคืบหน้าก่อน' : t.small));
-  $('btnMain').disabled = busy || uploading || !hasSite || !(leave ? sentShots() && !failed : has);
+  $('btnMain').replaceChildren(t.press, el('small', '', uploading ? 'กำลังส่งรูป...' : leave && !sentShots() ? 'เพิ่มรูปความคืบหน้าก่อน' : noSite ? 'ยังไม่มีหน้างาน ติดต่อแอดมิน' : t.small));
+  $('btnMain').disabled = busy || uploading || noSite || !(leave ? sentShots() && !failed : has);
   $('btnNoPhoto').hidden = $('btnChange').hidden = !leave;
   $('btnNoPhoto').disabled = $('btnChange').disabled = busy || uploading;
   $('btnSkip').hidden = m !== 'office' || !$('project').length;
