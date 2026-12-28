@@ -190,6 +190,7 @@ main .hero .date-pill{line-height:1.4}
 button:active:not(:disabled),a.btn:active{transform:scale(.975)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+.visit{border-left:2px solid var(--border);padding-left:10px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -307,20 +308,29 @@ const tags = list => list.filter(Boolean).map(t => el('span', 'tag', t));
 const card = (title, kids) => el('section', 'card', '', [el('h2', '', title)].concat(kids));
 
 // ===== ลงเวลา =====
-const cameOn = p => p.firstIn || p.lastOut;
-const timeText = p => (cameOn(p) ? (p.firstIn || '--:--') + ' – ' + (p.lastOut || 'ยังไม่ออก') : '');
-const dayTags = p => tags([p.late && 'มาสาย', p.earlyLeave && 'กลับก่อน', p.outOfArea && 'นอกพื้นที่',
+const cameOn = p => p.officeIn || p.firstIn || p.lastOut;
+const timeText = p => (cameOn(p) ? (p.officeIn ? 'ออฟฟิศ ' + p.officeIn : (p.firstIn || '--:--') + ' – ' + (p.lastOut || 'ยังไม่ออก')) : '');
+const dayTags = p => tags([p.late && 'มาสาย', p.earlyLeave && 'กลับก่อน', p.noOffice && 'ไม่ได้เช็กออฟฟิศ', p.outOfArea && 'นอกพื้นที่',
   p.leave === 'Approved' && 'ลางาน', p.leave === 'Pending' && 'แจ้งลา (รออนุมัติ)']);
+// เวลาแยกตามหน้างาน: ถึง – ออก เหตุผล และจำนวนรูปความคืบหน้า (เปิดดูรูปได้ในประวัติของคนนั้น)
+const visitRows = (r, p, open) => p.visits.map(v => {
+  const kids = [el('div', 'line', '', [el('span', '', site(r, v.projectId)), el('span', 'time', (v.in || '--:--') + ' – ' + (v.out || 'ยังไม่ออก'))])];
+  if (v.reason) kids.push(el('div', 'muted', v.reason));
+  if (v.photos.length && !open) kids.push(el('div', 'muted', 'รูปความคืบหน้า ' + v.photos.length + ' รูป'));
+  if (v.photos.length && open) kids.push(photoButton(v.photos.map(id => ({ PhotoID: id, zone: 'ความคืบหน้า' }))));
+  if (v.outOfArea) kids.push(...tags(['นอกพื้นที่']));
+  return el('div', 'visit', '', kids);
+});
 
 function renderDay(r) {
-  const came = r.people.filter(cameOn).sort((a, b) => a.firstIn.localeCompare(b.firstIn));
+  const came = r.people.filter(cameOn).sort((a, b) => (a.officeIn || a.firstIn).localeCompare(b.officeIn || b.firstIn));
   const notCame = r.people.filter(p => !cameOn(p));
   const onLeave = notCame.filter(p => !!p.leave), missing = notCame.filter(p => !p.leave);
   const row = p => {
     const b = el('button', 'item', '', [
       el('div', 'line', '', [el('b', '', p.Name), el('span', 'time', timeText(p))]),
-      el('div', 'muted', [p.EmployeeID].concat(p.projectIds.map(id => site(r, id))).join(' · ')),
-    ].concat(dayTags(p)));
+      el('div', 'muted', p.EmployeeID),
+    ].concat(visitRows(r, p, false), dayTags(p)));
     b.onclick = () => { person = p; load(); };
     return b;
   };
@@ -330,7 +340,7 @@ function renderDay(r) {
     came.length && card('มาแล้ว', came.map(row)),
     onLeave.length && card('แจ้งลาวันนี้', onLeave.map(row)),
     missing.length && card('ไม่ได้ลงเวลา', missing.map(row)),
-    el('p', 'muted', 'ข้อมูลเมื่อ ' + r.timestamp.slice(11, 16) + ' น. แตะชื่อเพื่อดูประวัติ'),
+    el('p', 'muted', 'ข้อมูลเมื่อ ' + r.timestamp.slice(11, 16) + ' น. แตะชื่อเพื่อดูประวัติและรูป'),
   ];
 }
 
@@ -339,8 +349,7 @@ function renderPerson(r) {
   back.onclick = () => { person = null; load(); };
   return [back, card(person.Name, r.days.length ? r.days.map(d => el('div', 'item', '', [
     el('div', 'line', '', [el('b', '', thDate(d.date)), el('span', 'time', timeText(d))]),
-    el('div', 'muted', d.projectIds.map(id => site(r, id)).join(' · ')),
-  ].concat(dayTags(d)))) : [el('p', 'muted', 'ยังไม่เคยลงเวลา')])];
+  ].concat(visitRows(r, d, true), dayTags(d)))) : [el('p', 'muted', 'ยังไม่เคยลงเวลา')])];
 }
 
 // ===== รายงานและปัญหา =====
@@ -354,7 +363,7 @@ function photoButton(photos) {
   btn.onclick = async () => {
     btn.remove();
     for (const p of photos) { // ทีละรูป: ขอพร้อมกันหลายรูปอาจแย่งคิวกับช่างที่กำลังลงเวลา
-      const cap = (STAGES[p.Stage] || p.Stage) + ' · ' + p.zone, note = el('figcaption', 'muted', cap + ' กำลังโหลด...');
+      const cap = [STAGES[p.Stage] || p.Stage, p.zone].filter(Boolean).join(' · '), note = el('figcaption', 'muted', cap + ' กำลังโหลด...');
       const fig = el('figure', '', '', [note]);
       box.append(fig);
       try {
@@ -370,16 +379,56 @@ function photoButton(photos) {
   return box;
 }
 
+// ===== อนุมัติรายงาน (ERP-5) =====
+const REPORT_STATUS = { Submitted: 'รออนุมัติ', Approved: 'อนุมัติแล้ว', Returned: 'ตีกลับแล้ว' };
+async function setReport(data, question) {
+  if (!confirm(question)) return;
+  let r;
+  await load(async () => (r = await api('adminSetReport', data)));
+  if (r && !r.ok) { await load(); status(r.message, 'warn'); }
+  else if (r && data.op === 'return' && !r.noticeSent) status('ตีกลับแล้ว แต่ส่ง LINE แจ้งคนเขียนไม่ได้ ช่วยบอกเจ้าตัวด้วย (ดูเหตุผลได้ในหน้ารายงานประจำวัน)', 'warn');
+}
+// ของตัวเอง: กดอนุมัติไม่ได้ (เซิร์ฟเวอร์ตรวจซ้ำ)
+function ownNote(yes, own) {
+  yes.disabled = own;
+  return own ? [el('div', 'muted', 'ของคุณเอง ต้องให้แอดมินคนอื่นหรือเจ้าของบริษัทอนุมัติ')] : [];
+}
+function review(x) {
+  const info = [...tags([REPORT_STATUS[x.Status] || x.Status]),
+    ...(x.ReviewedByName ? [el('div', 'muted', 'โดย ' + x.ReviewedByName)] : []),
+    ...(x.ReplacesID ? [el('div', 'muted', 'ส่งแทน ' + x.ReplacesID + ' ที่ถูกตีกลับ')] : []),
+    ...(x.Status === 'Returned' && x.ReviewNote ? [el('div', 'text', 'เหตุผล: ' + x.ReviewNote)] : [])];
+  if (x.Status !== 'Submitted') return info;
+  const yes = el('button', '', 'อนุมัติ'), no = el('button', 'light', 'ตีกลับ'), note = el('input', '');
+  note.maxLength = 300; note.placeholder = 'เหตุผล (ใส่เมื่อตีกลับ)';
+  note.setAttribute('aria-label', 'เหตุผลที่ตีกลับรายงาน ' + x.ReportID);
+  no.disabled = true;
+  note.oninput = () => { no.disabled = !note.value.trim(); };
+  yes.onclick = () => setReport({ reportId: x.ReportID, op: 'approve' }, 'อนุมัติรายงาน ' + x.ReportID + ' ของ ' + x.by + '?');
+  no.onclick = () => setReport({ reportId: x.ReportID, op: 'return', note: note.value }, 'ตีกลับรายงาน ' + x.ReportID + ' ของ ' + x.by + '?\nเหตุผล: ' + note.value);
+  return info.concat(ownNote(yes, !!x.own), note, el('div', 'two', '', [no, yes]));
+}
+function pendingCard(r) {
+  const rest = (r.pending || []).filter(p => p.date !== r.date); // หลังบ้านเวอร์ชันเก่าไม่ส่ง pending
+  if (!rest.length) return null;
+  return card('รออนุมัติ (' + rest.reduce((n, p) => n + p.count, 0) + ' รายงานจากวันอื่น)', rest.map(p => {
+    const b = el('button', 'item', thDate(p.date) + ' · ' + p.count + ' รายงาน');
+    b.onclick = () => { $('date').value = p.date; load(); };
+    return b;
+  }));
+}
+
 function renderReports(r) {
-  if (!r.reports.length) return [el('div', 'msg', 'วันที่ ' + thDate(r.date) + ' ยังไม่มีรายงาน')];
-  return r.reports.map(x => card(site(r, x.ProjectID), [
+  if (!r.reports.length) return [pendingCard(r), el('div', 'msg', 'วันที่ ' + thDate(r.date) + ' ยังไม่มีรายงาน')];
+  return [pendingCard(r)].concat(r.reports.map(x => card(site(r, x.ProjectID), [
     el('div', 'muted', x.ReportID + ' · ' + x.by + ' · ความคืบหน้า ' + x.ProgressPct + '%'),
     el('h3', '', 'งานที่ทำ'), el('div', 'text', x.WorkDone),
     ...x.zones.map(z => el('div', 'muted', z.name + ': ' + [z.SqmDone !== '' && z.SqmDone + ' ตร.ม.', z.PointsDone !== '' && z.PointsDone + ' จุด'].filter(Boolean).join(' · '))),
     ...(x.PlanTomorrow ? [el('h3', '', 'แผนพรุ่งนี้'), el('div', 'text', x.PlanTomorrow)] : []),
     ...x.issues.map(i => issueRow(i)),
     ...(x.photos.length ? [el('h3', '', 'รูปหน้างาน'), photoButton(x.photos)] : []),
-  ]));
+    ...review(x),
+  ])));
 }
 
 function renderIssues(r) {
@@ -406,6 +455,7 @@ function renderLeaves(r) {
       el('div', 'line', '', [el('b', '', who), el('span', 'muted', x.RequestID)]),
       el('div', 'muted', thDate(x.Date)),
       el('div', 'text', x.Reason),
+      ...ownNote(yes, x.EmployeeID === r.me),
       el('div', 'two', '', [no, yes]),
     ]);
   };

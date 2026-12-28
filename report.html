@@ -210,7 +210,7 @@ button:active:not(:disabled),a.btn:active{transform:scale(.975)}
         </svg>
       </div>
 
-<div class="date-pill" id="clockDate"></div><div class="clock" id="clock"></div><div class="pill" id="who"></div></section><div id="attendance"></div><div id="status" class="msg info">กำลังเปิด...</div></div><div class="content"><fieldset id="form" hidden>
+<div class="date-pill" id="clockDate"></div><div class="clock" id="clock"></div><div class="pill" id="who"></div></section><div id="attendance"></div><div id="status" class="msg info">กำลังเปิด...</div></div><div class="content"><div class="card" id="returned" hidden></div><fieldset id="form" hidden>
   <div class="card">
     <h2><svg aria-hidden="true" class="lucide lucide-clipboard-list" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /> </svg>  สรุปงานวันนี้</h2><label for="project">หน้างาน</label>
     <select id="project"></select>
@@ -304,6 +304,7 @@ let photos = []; // { zoneId, stage, photoBase64 }
 // รหัสคำขอ: ใช้ตัวเดิมเมื่อกดส่งซ้ำ เซิร์ฟเวอร์จึงไม่สร้างรายงานซ้ำ
 const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
 let requestId = newId();
+let replaces = null; // รายงานที่ถูกตีกลับซึ่งกำลังแก้เพื่อส่งแทน (ERP-5)
 
 function show(box, text, kind) { box.className = 'msg ' + kind; box.textContent = text; }
 const status = (t, k) => show($('status'), t, k || 'info');
@@ -341,22 +342,59 @@ const clearDraft = () => draft('readwrite', s => s.clear());
 // ข้อมูลในฟอร์ม (ไม่รวมรูป) ใช้ทั้งส่งและเก็บร่าง
 function collect() {
   return {
-    projectId: $('project').value, workDone: $('workDone').value, progressPct: $('pct').value, planTomorrow: $('plan').value,
+    replaces: replaces ? replaces.ReportID : '', projectId: $('project').value, workDone: $('workDone').value, progressPct: $('pct').value, planTomorrow: $('plan').value,
     zones: Array.from(document.querySelectorAll('.zone')).map(z => ({
       zoneId: z.querySelector('.sqm').dataset.zone, sqmDone: z.querySelector('.sqm').value, pointsDone: z.querySelector('.pts').value,
     })).filter(z => z.sqmDone !== '' || z.pointsDone !== ''),
-    issues: Array.from(document.querySelectorAll('.issue')).map(i => ({
+    issues: Array.from(document.querySelectorAll('#issues .issue')).map(i => ({
       category: i.querySelector('.cat').value, description: i.querySelector('.desc').value,
       workStopped: i.querySelector('.stop').checked, affects: i.querySelector('.aff').checked,
     })),
   };
 }
 
+function clearForm() {
+  $('workDone').value = $('pct').value = $('plan').value = '';
+  $('issues').textContent = '';
+  setReplaces(null);
+  requestId = newId();
+}
+
+// ===== รายงานที่ถูกตีกลับ (ERP-5): แก้แล้วส่งแทน ใช้หน้างานและวันที่เดิม =====
+const returned = () => form.returned || []; // หลังบ้านเวอร์ชันเก่าไม่ส่งมา
+const dmy = d => d.split('-').reverse().join('/');
+function setReplaces(r) {
+  replaces = r;
+  $('project').replaceChildren(...(r ? [r] : form.projects).map(p => new Option(p.ProjectID + ' ' + p.ProjectName, p.ProjectID)));
+  renderZones();
+  $('returned').hidden = !returned().length;
+  $('returned').replaceChildren(...(r ? [
+    el('b', { textContent: 'กำลังแก้รายงาน ' + r.ReportID + ' ของวันที่ ' + dmy(r.date) }),
+    el('div', { textContent: 'เหตุผลที่ตีกลับ: ' + r.note }), el('div', { textContent: 'รูปเดิมไม่ตามมา ต้องแนบรูปใหม่' }),
+    el('button', { type: 'button', className: 'light', textContent: 'ยกเลิก กลับไปเขียนรายงานวันนี้', onclick: async () => {
+      if ($('form').disabled || !confirm('ยกเลิกการแก้รายงาน ' + r.ReportID + '? ข้อมูลที่แก้ไว้จะหาย')) return;
+      clearForm(); await clearDraft();
+    } }),
+  ] : returned().map(x => el('div', { className: 'issue' }, [
+    el('b', { textContent: 'รายงาน ' + x.ReportID + ' ถูกตีกลับ' }), el('div', { textContent: x.ProjectName + ' · ' + dmy(x.date) }),
+    el('div', { textContent: 'เหตุผล: ' + x.note }),
+    el('button', { type: 'button', textContent: 'แก้แล้วส่งใหม่', onclick: async () => {
+      const d = collect();
+      if ($('form').disabled || ((d.workDone || d.progressPct || d.planTomorrow || d.zones.length || d.issues.length || photos.length) &&
+        !confirm('ข้อมูลที่กรอกค้างไว้จะหาย ต้องการแก้รายงาน ' + x.ReportID + '?'))) return;
+      clearForm();
+      setReplaces(x);
+      restore(Object.assign({}, x, { requestId, projectId: x.ProjectID }), []);
+      await saveText(); await savePhotos();
+    } }),
+  ]))));
+}
+
 function restore(d, savedPhotos) {
   requestId = d.requestId;
   $('workDone').value = d.workDone; $('pct').value = d.progressPct; $('plan').value = d.planTomorrow;
   d.issues.forEach(addIssue);
-  if (!form.projects.some(p => p.ProjectID === d.projectId)) return; // หน้างานเดิมไม่ได้มอบหมายแล้ว
+  if (!(replaces ? [replaces] : form.projects).some(p => p.ProjectID === d.projectId)) return; // หน้างานเดิมไม่ได้มอบหมายแล้ว
   $('project').value = d.projectId;
   renderZones();
   document.querySelectorAll('.zone').forEach(box => {
@@ -394,9 +432,14 @@ function resizeImage(file) {
   });
 }
 
+let shownDate = ''; // วันที่เริ่มกะที่แสดงบนจอ (มีเฉพาะเมื่อไม่ใช่วันนี้) ส่งไปให้บันทึกตรงกับที่เห็น
 function showAttendance(a) {
   const parts = [];
-  parts.push(a.firstIn ? 'เข้างาน ' + a.firstIn + (a.late ? ' (มาสาย)' : '') : 'วันนี้ยังไม่ได้ลงเวลาเข้างาน');
+  // หลังเที่ยงคืน เซิร์ฟเวอร์นับเป็นรายงานของวันที่เริ่มกะ ต้องบอกให้รู้ก่อนส่ง
+  if (a.date !== new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Bangkok' })) { shownDate = a.date; parts.push('รายงานของวันที่ ' + dmy(a.date)); }
+  const late = a.late ? ' (มาสาย)' : '';
+  if (a.officeIn) parts.push('เข้าออฟฟิศ ' + a.officeIn + late);
+  parts.push(a.firstIn ? (a.officeIn ? 'ถึงหน้างาน ' + a.firstIn : 'เข้างาน ' + a.firstIn + late) : 'วันนี้ยังไม่ได้ลงเวลาถึงหน้างาน');
   if (a.lastOut) parts.push('ออกงาน ' + a.lastOut + (a.earlyLeave ? ' (กลับก่อน)' : ''));
   $('attendance').textContent = parts.join(' · ');
 }
@@ -494,16 +537,14 @@ $('btnSubmit').onclick = async () => {
   show($('result'), 'กำลังส่ง' + (photos.length ? ' (รูป ' + photos.length + ' รูป อาจใช้เวลาสักครู่)' : '') + '...', 'info');
   try {
     await saveText(); await savePhotos(); // เก็บรหัสคำขอก่อนส่ง ถ้าหน้าถูกปิดกลางทาง ตอนเปิดใหม่จะถามเซิร์ฟเวอร์ได้ว่าบันทึกแล้วหรือยัง
-    const r = await api('submitReport', Object.assign(data, { requestId, photos }));
+    const r = await api('submitReport', Object.assign(data, { requestId, photos, shownDate }));
     setBusy(false);
     if (!r.ok) return show($('result'), r.message + (draftOk ? '\nข้อมูลและรูปที่กรอกไว้เก็บอยู่ในเครื่องนี้แล้ว' : ''), 'warn');
     if (r.duplicate) show($('result'), 'รายงานนี้บันทึกไว้แล้วตั้งแต่ครั้งก่อน เป็น ' + r.reportId + ' (' + r.projectId + ')\nถ้าแก้ข้อมูลหลังจากนั้น ให้แจ้งแอดมิน', 'ok');
-    else show($('result'), 'ส่งแล้ว รายงาน ' + r.reportId + ' (' + r.projectId + ') ' + r.timestamp.slice(11, 16) + ' น.\n' +
+    else show($('result'), 'ส่งแล้ว รายงาน ' + r.reportId + ' (' + r.projectId + ')' + (r.date ? ' ของวันที่ ' + dmy(r.date) : '') + ' เวลา ' + r.timestamp.slice(11, 16) + ' น.\n' +
       'Zone ' + r.zones + ' · รูป ' + r.photos + ' · ปัญหา ' + r.issues + '\nรอแอดมินตรวจ', 'ok');
-    $('workDone').value = $('pct').value = $('plan').value = '';
-    $('issues').textContent = '';
-    renderZones();
-    requestId = newId();
+    if (replaces) form.returned = returned().filter(x => x !== replaces);
+    clearForm();
     await clearDraft();
   } catch (e) {
     // ไม่รู้ว่าเซิร์ฟเวอร์บันทึกแล้วหรือยัง: ล็อกฟอร์มไว้ ให้ส่งซ้ำได้เฉพาะข้อมูลชุดเดิม
@@ -524,16 +565,17 @@ $('btnSubmit').onclick = async () => {
     if (!form.registered) return status('ยังไม่ได้ลงทะเบียน เปิดหน้าลงเวลาเพื่อลงทะเบียนก่อน', 'warn');
     $('who').textContent = form.employee.Name + ' (' + form.employee.EmployeeID + ')';
     showAttendance(form.attendance);
-    if (!form.projects.length) return status('ยังไม่มีหน้างานที่ได้รับมอบหมายวันนี้ ติดต่อแอดมิน', 'warn');
-    form.projects.forEach(p => $('project').add(new Option(p.ProjectID + ' ' + p.ProjectName, p.ProjectID)));
+    if (!form.projects.length && !returned().length) return status('ยังไม่มีหน้างานที่ได้รับมอบหมายวันนี้ ติดต่อแอดมิน', 'warn');
     $('project').onchange = () => { renderZones(); saveText(); savePhotos(); };
-    renderZones();
+    const fixing = saved && saved.replaces && returned().find(x => x.ReportID === saved.replaces);
+    setReplaces(null);
     let msg = 'พร้อมส่งรายงาน';
     if (form.savedReportId) {
       msg = 'รายงานที่ส่งครั้งก่อนบันทึกแล้ว เป็น ' + form.savedReportId;
       await clearDraft();
-    } else if (saved && saved.employeeId === form.employee.EmployeeID && (saved.date === form.attendance.date ||
+    } else if (saved && saved.employeeId === form.employee.EmployeeID && (saved.replaces ? fixing : saved.date === form.attendance.date ||
         confirm('มีข้อมูลค้างของวันที่ ' + saved.date + ' ยังไม่ได้ส่ง\nถ้าใช้ต่อแล้วส่ง จะเป็นรายงานของวันนี้\nกดตกลงเพื่อใช้ต่อ หรือยกเลิกเพื่อลบทิ้ง'))) {
+      if (fixing) setReplaces(fixing);
       restore(saved, savedPhotos && savedPhotos.requestId === saved.requestId ? savedPhotos.photos : []);
       msg = 'เปิดข้อมูลที่กรอกค้างไว้ให้แล้ว รูป ' + photos.length + ' รูป ตรวจก่อนส่ง';
     } else if (saved) await clearDraft();
