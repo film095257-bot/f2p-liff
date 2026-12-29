@@ -641,7 +641,7 @@ function render(r) {
     drawWorkers(true);
   }
 
-  const flaggedCount = cameList.filter(e => e.logs.some(l => l.flag && l.flag !== 'OK')).length;
+  const flaggedCount = cameList.filter(e => e.person.late || e.logs.some(l => l.flag && l.flag !== 'OK')).length;
   const tile = (name, val) => el('div', 'tile', '', [document.createTextNode(name), el('b', '', String(val))]);
   $('tiles').replaceChildren(
     tile('เช็กอินแล้ว', cameList.length),
@@ -662,6 +662,7 @@ function render(r) {
         const outLog = logs.find(l => l.flag === 'OutOfArea');
         if (outLog) tagEls.push(el('span', 'tag out', 'นอกพื้นที่' + (outLog.distanceM != null ? ' (' + outLog.distanceM + ' ม.)' : '')));
         if (p.late || logs.some(l => l.flag === 'Late')) tagEls.push(el('span', 'tag late', 'มาสาย'));
+        if (p.siteLate === 'Pending') tagEls.push(el('span', 'tag', 'แจ้งถึงช้า รอตัดสิน'));
         if (logs.some(l => l.flag === 'EarlyLeave')) tagEls.push(el('span', 'tag late', 'กลับก่อน'));
         if (!workerMarkers[p.EmployeeID]) tagEls.push(el('span', 'tag', 'ไม่มีพิกัด'));
         if (!tagEls.length) tagEls.push(el('span', 'tag ok', 'ปกติ'));

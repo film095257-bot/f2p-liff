@@ -339,7 +339,9 @@ const card = (title, kids) => el('section', 'card', '', [el('h2', '', title)].co
 // ===== ลงเวลา =====
 const cameOn = p => p.officeIn || p.firstIn || p.lastOut;
 const timeText = p => (cameOn(p) ? (p.officeIn ? 'ออฟฟิศ ' + p.officeIn : (p.firstIn || '--:--') + ' – ' + (p.lastOut || 'ยังไม่ออก')) : '');
-const dayTags = p => tags([p.late && 'มาสาย', p.earlyLeave && 'กลับก่อน', p.noOffice && 'ไม่ได้เช็กออฟฟิศ', p.outOfArea && 'นอกพื้นที่',
+const dayTags = p => tags([p.late && 'มาสาย' + (p.siteLate === 'Late' && p.arriveBy ? ' (ต้องถึงหน้างาน ' + p.arriveBy + ')' : ''),
+  p.siteLate === 'Pending' && 'แจ้งถึงช้า รอตัดสิน', p.siteLate === 'Excused' && 'แจ้งถึงช้า ไม่นับสาย', p.notice && !p.visits.length && 'แจ้งว่าจะถึงช้า',
+  p.earlyLeave && 'กลับก่อน', p.noOffice && 'ไม่ได้เช็กออฟฟิศ', p.outOfArea && 'นอกพื้นที่',
   p.leave === 'Approved' && 'ลางาน', p.leave === 'Pending' && 'แจ้งลา (รออนุมัติ)']);
 // เวลาแยกตามหน้างาน: ถึง – ออก เหตุผล และจำนวนรูปความคืบหน้า (เปิดดูรูปได้ในประวัติของคนนั้น)
 const dayTime = s => s.slice(8, 10) + '/' + s.slice(5, 7) + ' ' + s.slice(11, 16);
@@ -354,6 +356,31 @@ const visitRows = (r, p, open) => p.visits.map(v => {
   return el('div', 'visit', '', kids);
 });
 
+// แจ้งว่าจะถึงช้า: เหตุผล รูปหลักฐาน และเวลาถ่าย
+const NOTICE_STATUS = { Pending: 'รอตัดสิน', Counted: 'นับสาย', Excused: 'ไม่นับสาย' };
+const noticeInfo = (r, n) => [
+  el('div', 'muted', 'แจ้งว่าจะถึงช้า ' + dayTime(n.sentAt) + ' · ' + site(r, n.ProjectID)), el('div', 'text', n.Reason),
+  ...(n.photo ? [photoButton([{ PhotoID: n.NoticeID, zone: 'หลักฐาน · ' + shotText(n) }], 'ดูรูปหลักฐาน')] : [el('div', 'muted', 'ไม่มีรูป')]),
+];
+async function setNotice(p, op) {
+  if (!confirm((op === 'excuse' ? 'ไม่นับสาย ' : 'นับว่ามาสาย ') + p.Name + ' (' + p.EmployeeID + ')?')) return;
+  let r;
+  await load(async () => (r = await api('adminSetNotice', { noticeId: p.notice.NoticeID, status: p.notice.status, op })));
+  if (r && !r.ok) { await load(); status(r.message, 'warn'); }
+}
+function noticeRow(r, p) {
+  const n = p.notice, first = p.visits[0], kids = [
+    el('div', 'line', '', [el('b', '', p.Name + ' (' + p.EmployeeID + ')'), el('span', 'time', first ? 'ถึง ' + first.in : 'ยังไม่ถึง')]), ...noticeInfo(r, n)];
+  if (first && !p.siteLate) return el('div', 'item', '', kids.concat(tags(['ถึงทันเวลา ไม่ต้องตัดสิน'])));
+  const count = el('button', 'light', 'นับสาย'), excuse = el('button', '', 'ไม่นับสาย');
+  count.onclick = () => setNotice(p, 'count'); excuse.onclick = () => setNotice(p, 'excuse');
+  kids.push(...ownNote(excuse, p.EmployeeID === r.me, 'ของคุณเอง ต้องให้แอดมินคนอื่นหรือเจ้าของบริษัทตัดสิน'), el('div', 'two', '', [count, excuse]));
+  count.disabled = n.status === 'Counted'; excuse.disabled = excuse.disabled || n.status === 'Excused';
+  return el('div', 'item', '', kids.concat(tags([NOTICE_STATUS[n.status] || n.status])));
+}
+
+// "OT 7 ชม. 30 นาที" ตามเวลาจริง ไม่ปัดเศษ
+const otText = ot => 'OT ' + [ot.minutes || !ot.open ? Math.floor(ot.minutes / 60) + ' ชม. ' + ot.minutes % 60 + ' นาที' : '', ot.open ? 'ยังไม่กดออก' : ''].filter(Boolean).join(' + รอบที่');
 let dayFilter = ''; // การ์ดตัวเลขที่กดอยู่: came | late | missing, ว่าง = ทุกกลุ่ม
 function renderDay(r) {
   const came = r.people.filter(cameOn).sort((a, b) => (a.officeIn || a.firstIn).localeCompare(b.officeIn || b.firstIn));
@@ -362,7 +389,7 @@ function renderDay(r) {
   const row = p => {
     const b = el('button', 'item', '', [
       el('div', 'line', '', [el('b', '', p.Name, p.overtime ? [el('span', 'ot', 'OT')] : []), el('span', 'time', timeText(p))]),
-      el('div', 'muted', p.EmployeeID),
+      el('div', 'muted', p.EmployeeID + (p.overtime && p.ot ? ' · ' + otText(p.ot) : '')),
     ].concat(visitRows(r, p, false), dayTags(p)));
     b.onclick = () => { person = p; load(); };
     return b;
@@ -384,8 +411,9 @@ function renderDay(r) {
       : [section('มาแล้ว', came), section('แจ้งลาวันนี้', onLeave), section('ไม่ได้ลงเวลา', missing)]).filter(Boolean));
   };
   show();
+  const noticed = r.people.filter(p => p.notice);
   return [
-    el('div', 'tiles', '', tiles), list,
+    el('div', 'tiles', '', tiles), noticed.length && card('แจ้งว่าจะถึงช้า (' + noticed.length + ')', noticed.map(p => noticeRow(r, p))), list,
     el('p', 'muted', 'ข้อมูลเมื่อ ' + r.timestamp.slice(11, 16) + ' น. แตะชื่อเพื่อดูประวัติและรูป'),
   ];
 }
@@ -395,7 +423,7 @@ function renderPerson(r) {
   back.onclick = () => { person = null; load(); };
   return [back, card(person.Name, r.days.length ? r.days.map(d => el('div', 'item', '', [
     el('div', 'line', '', [el('b', '', thDate(d.date)), el('span', 'time', timeText(d))]),
-  ].concat(visitRows(r, d, true), dayTags(d)))) : [el('p', 'muted', 'ยังไม่เคยลงเวลา')])];
+  ].concat(visitRows(r, d, true), d.notice ? noticeInfo(r, d.notice) : [], dayTags(d)))) : [el('p', 'muted', 'ยังไม่เคยลงเวลา')])];
 }
 
 // ===== รายงานและปัญหา =====
@@ -529,11 +557,11 @@ const pair = t => (t.match(/^\s*\(?(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)
 
 function renderSites(r) {
   const add = el('button', '', '+ เพิ่มหน้างาน');
-  add.onclick = () => openSite(r, { ProjectName: '', SiteAddress: '', Status: 'Active', radius: r.radius, points: [], workers: [] });
+  add.onclick = () => openSite(r, { ProjectName: '', SiteAddress: '', Status: 'Active', radius: r.radius, arriveBy: r.arriveBy, points: [], workers: [] });
   return [add, card('หน้างานทั้งหมด', r.sites.slice().reverse().map(s => {
     const b = el('button', 'item', '', [
       el('div', 'line', '', [el('b', '', s.ProjectName), el('span', 'muted', s.ProjectID)]),
-      el('div', 'muted', [SITE_STATUS[s.Status] || s.Status || 'ยังไม่กำหนดสถานะ', s.points.length + ' จุดลงเวลา', 'รัศมี ' + s.radius + ' ม.', 'ช่าง ' + s.workers.length + ' คน'].join(' · ')),
+      el('div', 'muted', [SITE_STATUS[s.Status] || s.Status || 'ยังไม่กำหนดสถานะ', s.points.length + ' จุดลงเวลา', 'รัศมี ' + s.radius + ' ม.', 'ต้องถึงภายใน ' + s.arriveBy, 'ช่าง ' + s.workers.length + ' คน'].join(' · ')),
     ].concat(tags([!s.points.length && 'ยังไม่มีพิกัด'])));
     b.onclick = () => openSite(r, s);
     return b;
@@ -566,8 +594,8 @@ function openSite(r, s) {
   const back = el('button', 'light', '← กลับ ไม่บันทึก'), save = el('button', '', 'บันทึก'), more = el('button', 'light', '+ เพิ่มจุดลงเวลา');
   const field = (label, input) => { input.setAttribute('aria-label', label); return [el('label', 'field', label), input]; };
   const input = v => { const e = el('input', ''); e.value = v; return e; };
-  const name = input(s.ProjectName), address = input(s.SiteAddress), radius = input(s.radius), stat = el('select', '');
-  radius.inputMode = 'numeric';
+  const name = input(s.ProjectName), address = input(s.SiteAddress), radius = input(s.radius), arrive = input(s.arriveBy), stat = el('select', '');
+  radius.inputMode = 'numeric'; arrive.type = 'time'; arrive.value = s.arriveBy;
   if (!SITE_STATUS[s.Status]) stat.add(new Option(s.Status || 'ยังไม่กำหนด', s.Status));
   Object.keys(SITE_STATUS).forEach(k => stat.add(new Option(SITE_STATUS[k], k)));
   stat.value = s.Status;
@@ -579,7 +607,7 @@ function openSite(r, s) {
     const mine = seq;
     save.disabled = true; status('กำลังบันทึก...');
     try {
-      const x = await api('adminSaveSite', { projectId: s.ProjectID, rev: s.rev, name: name.value, address: address.value, radius: radius.value, status: stat.value,
+      const x = await api('adminSaveSite', { projectId: s.ProjectID, rev: s.rev, name: name.value, address: address.value, radius: radius.value, arriveBy: arrive.value, status: stat.value,
         points: Array.from(points.children).map(b => b.read()), workers: checks.filter(c => c.checked).map(c => c.value) });
       if (mine !== seq) return; // เปลี่ยนแท็บไปแล้ว
       if (x.ok) { $('view').replaceChildren(...renderSites(x)); $('btnReload').hidden = false; }
@@ -592,6 +620,7 @@ function openSite(r, s) {
   $('btnReload').hidden = true; status(''); // โหลดใหม่จะล้างข้อมูลที่กรอกไว้
   $('view').replaceChildren(back, card(s.ProjectID ? 'แก้หน้างาน ' + s.ProjectID : 'เพิ่มหน้างาน', [
     ...field('ชื่อหน้างาน', name), ...field('ที่อยู่ (ไม่ใส่ก็ได้)', address), ...field('สถานะ', stat),
+    ...field('เวลาต้องถึงหน้างาน', arrive), el('p', 'muted', 'ใช้กับหน้างานแรกของวัน ไม่ใช้กับ OT ถึงช้ากว่านี้โดยไม่แจ้ง = มาสาย เปลี่ยนแล้วมีผลกับการลงเวลาครั้งต่อไป'),
   ]), card('จุดลงเวลา', [
     el('p', 'muted', 'ใน Google Maps กดค้างที่จุดนั้น (คอม: คลิกขวา) แตะตัวเลขพิกัดเพื่อคัดลอก แล้ววางในช่องพิกัด'), points, el('div', 'item', '', [more]),
     ...field('รัศมีรอบแต่ละจุด (เมตร)', radius), el('p', 'muted', 'ช่างอยู่ในรัศมีของจุดใดจุดหนึ่ง = อยู่ในพื้นที่'),

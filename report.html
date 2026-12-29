@@ -444,9 +444,9 @@ function showAttendance(a) {
   const parts = [];
   // หลังเที่ยงคืน เซิร์ฟเวอร์นับเป็นรายงานของวันที่เริ่มกะ ต้องบอกให้รู้ก่อนส่ง
   if (a.date !== new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Bangkok' })) { shownDate = a.date; parts.push('รายงานของวันที่ ' + dmy(a.date)); }
-  const late = a.late ? ' (มาสาย)' : '';
-  if (a.officeIn) parts.push('เข้าออฟฟิศ ' + a.officeIn + late);
-  parts.push(a.firstIn ? (a.officeIn ? 'ถึงหน้างาน ' + a.firstIn : 'เข้างาน ' + a.firstIn + late) : 'วันนี้ยังไม่ได้ลงเวลาถึงหน้างาน');
+  const late = yes => (yes ? ' (มาสาย)' : '');
+  if (a.officeIn) parts.push('เข้าออฟฟิศ ' + a.officeIn + late(a.officeLate));
+  parts.push(a.firstIn ? (a.officeIn ? 'ถึงหน้างาน ' : 'เข้างาน ') + a.firstIn + late(a.siteLate === 'Late') : 'วันนี้ยังไม่ได้ลงเวลาถึงหน้างาน');
   if (a.lastOut) parts.push('ออกงาน ' + a.lastOut + (a.earlyLeave ? ' (กลับก่อน)' : ''));
   $('attendance').textContent = parts.join(' · ');
 }

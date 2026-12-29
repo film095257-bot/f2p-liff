@@ -388,6 +388,7 @@ button:active:not(:disabled),a.btn:active{transform:scale(.975)}
           <button type="button" class="btn" id="btnChange" hidden>ฝนตก / ติดต่อลูกค้าไม่ได้ → เปลี่ยนหน้างาน</button>
           <button type="button" class="btn" id="btnSkip" hidden>วันนี้ไม่ได้เข้าออฟฟิศ → ไปที่หน้างาน</button>
           <button type="button" class="btn" id="btnOffice" hidden>เช็กเข้าออฟฟิศ</button>
+          <button type="button" class="btn" id="btnLate" hidden>แจ้งว่าจะถึงหน้างานช้า</button>
         </div>
         <div class="gps"><span>📍 <span id="gps">กำลังอ่าน GPS...</span></span><span class="gps-badge" id="gpsBadge">GPS</span></div>
       </section>
@@ -400,6 +401,7 @@ button:active:not(:disabled),a.btn:active{transform:scale(.975)}
       </div>
       <a class="btn" href="report.html" style="background:var(--card);color:var(--foreground);text-decoration:none"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /> </svg> เขียนรายงานประจำวัน</a>
       <a class="btn" href="leave.html" style="background:var(--card);color:var(--foreground);text-decoration:none"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M8 2v3" /> <path d="M16 2v3" /> <rect x="3" y="3" width="18" height="18" rx="2" /> <path d="M3 9h18" /> <path d="M8 13h.01" /> <path d="M12 13h.01" /> <path d="M16 13h.01" /> <path d="M8 17h.01" /> <path d="M12 17h.01" /> <path d="M16 17h.01" /> </svg> แจ้งลา</a>
+      <a class="btn" href="profile.html" style="background:var(--card);color:var(--foreground);text-decoration:none"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /> <circle cx="12" cy="7" r="4" /> </svg> โปรไฟล์และสถิติของฉัน</a>
       <a class="btn" id="mapLink" href="map.html" hidden style="background:var(--card);color:var(--foreground);text-decoration:none"><svg aria-hidden="true" class="" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /> </svg> Live Map</a>
 
       <p class="hint">ย้ายหน้างานระหว่างวัน: กด "ออกงาน" ที่หน้างานเดิม แล้ว "เข้างาน" ที่หน้างานใหม่</p>
@@ -422,6 +424,20 @@ button:active:not(:disabled),a.btn:active{transform:scale(.975)}
     <div id="askChange">
       <button type="button" class="btn" id="btnRain">ฝนตก</button>
       <button type="button" class="btn" id="btnNoContact">ติดต่อลูกค้าไม่ได้</button>
+    </div>
+    <div id="askLate">
+      <label class="field" for="lateSite">หน้างานที่กำลังจะไป</label>
+      <select id="lateSite"></select>
+      <textarea id="lateReason" maxlength="300" aria-label="เหตุผลที่จะถึงช้า" placeholder="เหตุผลสั้นๆ เช่น รถติดอุบัติเหตุ" style="margin-top:12px;min-height:80px"></textarea>
+      <label class="camera" for="latePhoto" id="lateCamera">แตะเพื่อถ่ายหรือเลือกรูปหลักฐาน 1 รูป</label>
+      <input id="latePhoto" class="vh" type="file" accept="image/*">
+      <div class="preview" id="lateBox" hidden>
+        <img id="lateImg" alt="รูปหลักฐาน">
+        <span class="stamp" id="lateStamp"></span>
+        <label class="retake" for="latePhoto">เปลี่ยนรูป</label>
+      </div>
+      <p class="sheet-sub" id="lateNote" role="status"></p>
+      <button type="button" class="btn" id="btnSendLate" disabled>ส่งให้แอดมิน</button>
     </div>
     <button type="button" class="btn light" id="askCancel" style="margin-top:8px">ยกเลิก</button>
   </div>
@@ -471,6 +487,7 @@ const $ = id => document.getElementById(id);
 let pos = null, photoBase64 = null, idToken = null;
 // today = สถานะของวันนี้จากเซิร์ฟเวอร์ ปิดหน้าแล้วเปิดใหม่ก็ต่อจากขั้นเดิม
 let today = { date: '', office: '', open: null, visits: [] };
+let arriveBy = {}, latePhoto = null; // เวลาต้องถึงของแต่ละหน้างาน, รูปหลักฐานที่จะส่ง
 let skipOffice = false, busy = false, requestId = '', shots = [], uploading = false, resizing = 0;
 
 // แสดงข้อความด้วย textContent เสมอ (กันข้อความจากเซิร์ฟเวอร์กลายเป็น HTML)
@@ -509,6 +526,10 @@ const mode = () => (today.open ? 'leave' : !today.office && !today.visits.length
 const sentShots = () => (today.open ? today.open.photos : 0);
 const el = (tag, className, text, kids) => { const e = document.createElement(tag); e.className = className || ''; e.textContent = text == null ? '' : text; e.append(...(kids || [])); return e; };
 
+// เวลาต้องถึงใช้กับหน้างานแรกของวัน ไม่ใช้กับ OT
+const beforeFirst = () => !today.visits.length && !today.ot;
+const NOTICE = { Pending: 'รอแอดมินตัดสิน', Counted: 'แอดมินนับว่าสาย', Excused: 'แอดมินไม่นับสาย' };
+
 const TEXT = {
   office: { n: 1, next: 'เช็กเข้าออฟฟิศ', photo: 'ถ่ายรูปที่ออฟฟิศ', press: 'เช็กเข้าออฟฟิศ', small: 'ก่อน 08:00 น.' },
   arrive: { n: 2, next: 'ถึงหน้างาน', photo: 'ถ่ายรูปหน้างาน', press: 'ถึงหน้างานแล้ว', small: 'เริ่มงานที่นี่' },
@@ -544,18 +565,21 @@ function render() {
   $('badge3').textContent = { office: '2', arrive: '3', leave: '4' }[m];
   $('pressTitle').textContent = 'กดลงเวลา';
   $('step3').className = 'card' + (has && (!leave || sentShots()) ? ' active' : '');
-  $('btnMain').replaceChildren(t.press, el('small', '', sending ? 'กำลังส่งรูป...' : leave && !has ? 'ถ่ายรูปตัวเองก่อน' : leave && !sentShots() ? 'เพิ่มรูปความคืบหน้าก่อน' : noSite ? 'ยังไม่มีหน้างาน ติดต่อแอดมิน' : t.small));
+  $('btnMain').replaceChildren(t.press, el('small', '', sending ? 'กำลังส่งรูป...' : leave && !has ? 'ถ่ายรูปตัวเองก่อน' : leave && !sentShots() ? 'เพิ่มรูปความคืบหน้าก่อน' : noSite ? 'ยังไม่มีหน้างาน ติดต่อแอดมิน'
+    : m === 'arrive' && beforeFirst() ? 'ต้องถึงภายใน ' + arriveBy[$('project').value] + ' น.' : t.small));
   $('btnMain').disabled = busy || sending || noSite || !has || (leave && (!sentShots() || failed > 0));
   $('btnNoPhoto').hidden = !leave; $('btnChange').hidden = !leave || !SHOW_CHANGE;
   $('btnNoPhoto').disabled = $('btnChange').disabled = busy || sending;
   $('btnSkip').hidden = m !== 'office' || !$('project').length;
   $('btnOffice').hidden = !(m === 'arrive' && !today.office && !today.visits.length);
-  $('btnSkip').disabled = $('btnOffice').disabled = busy;
+  $('btnLate').hidden = !beforeFirst() || !!today.notice || !$('project').length;
+  $('btnSkip').disabled = $('btnOffice').disabled = $('btnLate').disabled = busy;
 
   const rows = today.visits.map(v => el('div', 'visit', '', [
     el('span', '', v.projectId + ' ' + v.projectName, v.reason ? [el('small', '', v.reason)] : []),
     el('b', '', (v.in || '--:--') + ' – ' + (v.out || 'ยังไม่ออก')),
   ]));
+  if (today.notice) rows.unshift(el('div', 'visit', '', [el('span', '', 'แจ้งว่าจะถึงช้า', [el('small', '', NOTICE[today.notice.status] || '')]), el('b', '', today.notice.time)]));
   if (today.office) rows.unshift(el('div', 'visit', '', [el('span', '', 'ออฟฟิศ'), el('b', '', today.office)]));
   $('visits').replaceChildren(...rows);
   $('visitsCard').hidden = !rows.length;
@@ -723,7 +747,11 @@ function showCheckin(r) {
   $('adminLink').hidden = r.employee.Role !== 'Owner' && r.employee.Role !== 'Admin';
   $('mapLink').hidden = false;
   $('project').length = 0;
-  r.projects.forEach(p => $('project').add(new Option(p.ProjectID + ' ' + p.ProjectName, p.ProjectID)));
+  $('lateSite').length = 0;
+  r.projects.forEach(p => {
+    arriveBy[p.ProjectID] = p.arriveBy;
+    ['project', 'lateSite'].forEach(id => $(id).add(new Option(p.ProjectID + ' ' + p.ProjectName, p.ProjectID)));
+  });
   $('checkinBox').hidden = false;
   status(r.projects.length ? '' : 'ยังไม่มีหน้างานที่ได้รับมอบหมายวันนี้ ติดต่อแอดมิน', 'warn');
   showWarnings(r.warnings);
@@ -749,7 +777,8 @@ function openSheet(type, r) {
   $('rSite').textContent = type === 'Office' ? 'ออฟฟิศ' : r.projectId + ' ' + r.projectName;
   $('rTime').textContent = r.timestamp.slice(11, 16) + ' น.';
   $('rDist').textContent = r.distanceM + ' ม. (รัศมี ' + r.radiusM + ' ม.)';
-  $('rFlag').textContent = { OK: 'ปกติ', Late: 'มาสาย', OutOfArea: 'อยู่นอกพื้นที่' }[r.flag] || r.flag;
+  const noticed = type === 'In' && r.today.visits.length === 1 && { Pending: 'ถึงช้า รอแอดมินตัดสิน', Excused: 'ถึงช้า แอดมินไม่นับสาย' }[r.today.siteLate];
+  $('rFlag').textContent = r.flag === 'OK' && noticed || { OK: 'ปกติ', Late: 'มาสาย', OutOfArea: 'อยู่นอกพื้นที่' }[r.flag] || r.flag;
   $('backdrop').classList.add('open');
 }
 const closeSheet = () => $('backdrop').classList.remove('open');
@@ -800,13 +829,13 @@ $('btnMain').onclick = () => press({ office: 'Office', arrive: 'In', leave: 'Out
 const goTo = skip => { skipOffice = skip; photoBase64 = null; requestId = ''; $('photo').value = ''; status(''); render(); };
 $('btnSkip').onclick = () => goTo(true);
 $('btnOffice').onclick = () => goTo(false); // กดข้ามผิด กลับไปเช็กออฟฟิศได้ถ้ายังไม่ได้ไปหน้างาน
-$('project').onchange = () => { requestId = ''; };
+$('project').onchange = () => { requestId = ''; render(); };
 
 const closeAsk = () => $('ask').classList.remove('open');
 function ask(kind) {
-  $('askTitle').textContent = kind === 'photo' ? 'ไม่แนบรูปเพราะอะไร' : 'เปลี่ยนหน้างานเพราะอะไร';
-  $('askSub').textContent = kind === 'photo' ? 'แอดมินจะเห็นเหตุผลนี้' : 'บันทึกเป็นออกจากหน้างานนี้ ไม่ต้องแนบรูป';
-  $('askNoPhoto').hidden = kind !== 'photo'; $('askChange').hidden = kind === 'photo';
+  $('askTitle').textContent = { photo: 'ไม่แนบรูปเพราะอะไร', change: 'เปลี่ยนหน้างานเพราะอะไร', late: 'แจ้งว่าจะถึงหน้างานช้า' }[kind];
+  $('askSub').textContent = { photo: 'แอดมินจะเห็นเหตุผลนี้', change: 'บันทึกเป็นออกจากหน้างานนี้ ไม่ต้องแนบรูป', late: 'แจ้งได้วันละ 1 ครั้ง แอดมินจะตัดสินว่านับสายไหม' }[kind];
+  $('askNoPhoto').hidden = kind !== 'photo'; $('askChange').hidden = kind !== 'change'; $('askLate').hidden = kind !== 'late';
   $('reason').value = ''; $('btnReason').disabled = true;
   $('ask').classList.add('open');
 }
@@ -818,6 +847,39 @@ $('btnReason').onclick = () => leaveWith({ reasonType: 'NoPhoto', reason: $('rea
 $('btnRain').onclick = () => leaveWith({ reasonType: 'Rain' });
 $('btnNoContact').onclick = () => leaveWith({ reasonType: 'NoContact' });
 $('askCancel').onclick = closeAsk;
+
+const lateReady = () => { $('btnSendLate').disabled = busy || !latePhoto || !$('lateReason').value.trim(); };
+$('btnLate').onclick = () => { $('lateSite').value = $('project').value; $('lateNote').textContent = ''; ask('late'); lateReady(); };
+$('lateReason').oninput = lateReady;
+$('latePhoto').onchange = async () => {
+  const f = $('latePhoto').files[0];
+  if (!f) return;
+  latePhoto = null; lateReady();
+  try {
+    const at = await shotTime(f), url = await resizeImage(f);
+    $('lateImg').src = url;
+    $('lateStamp').textContent = at ? 'ถ่ายเมื่อ ' + at.slice(8, 10) + '/' + at.slice(5, 7) + ' ' + at.slice(11, 16) + ' น.' : 'รูปนี้ไม่มีเวลาถ่าย';
+    $('lateNote').textContent = '';
+    latePhoto = { key: newId(), at: at, data: url.split(',')[1] };
+  } catch (e) { $('lateNote').textContent = e.message; }
+  $('lateCamera').hidden = !!latePhoto; $('lateBox').hidden = !latePhoto;
+  lateReady();
+};
+$('btnSendLate').onclick = async () => {
+  if (busy) return;
+  busy = true; lateReady(); $('lateNote').textContent = 'กำลังส่ง...';
+  try {
+    const r = await api('lateNotice', { projectId: $('lateSite').value, reason: $('lateReason').value.trim(), photoKey: latePhoto.key, shotAt: latePhoto.at, photoBase64: latePhoto.data });
+    if (!r.ok) { $('lateNote').textContent = r.message; return; }
+    latePhoto = null; $('latePhoto').value = $('lateReason').value = ''; $('lateBox').hidden = true; $('lateCamera').hidden = false;
+    closeAsk(); setToday(r.today);
+    status('แจ้งแอดมินแล้วว่าจะถึงช้า เมื่อถึงหน้างานให้ถ่ายรูปและกดถึงหน้างานตามปกติ');
+  } catch (e) {
+    $('lateNote').textContent = 'ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดส่งอีกครั้ง';
+  } finally {
+    busy = false; lateReady(); render();
+  }
+};
 
 // เปิดค้างข้ามวันแล้วกลับมา: ดึงสถานะของวันใหม่
 document.addEventListener('visibilitychange', () => {
