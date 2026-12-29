@@ -741,8 +741,8 @@ function enter(r) {
 function openSheet(type, r) {
   const late = r.flag !== 'OK';
   $('sheet').className = 'sheet' + (late ? ' late' : '');
-  $('sheetIcon').textContent = late ? '!' : '✓';
-  $('sheetTitle').textContent = { Office: 'เช็กเข้าออฟฟิศแล้ว', In: 'บันทึกถึงหน้างานแล้ว', Out: 'บันทึกออกจากหน้างานแล้ว' }[type];
+  $('sheetIcon').textContent = r.overtime ? 'OT' : late ? '!' : '✓';
+  $('sheetTitle').textContent = r.overtime ? 'กำลังทำงานล่วงเวลา (OT)' : { Office: 'เช็กเข้าออฟฟิศแล้ว', In: 'บันทึกถึงหน้างานแล้ว', Out: 'บันทึกออกจากหน้างานแล้ว' }[type];
   $('sheetSub').textContent = late ? 'บันทึกแล้ว แต่มีหมายเหตุ'
     : type === 'Out' ? r.reason || 'ส่งรูปความคืบหน้า ' + r.photos + ' รูป' : 'ระบบบันทึกเวลาและพิกัดเรียบร้อย';
   // ใช้ชื่อจากคำตอบ: ออกหลังเที่ยงคืนแล้ว รายการ "วันนี้" ขึ้นวันใหม่ ไม่มีหน้างานนั้นแล้ว
