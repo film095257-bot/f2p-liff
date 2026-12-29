@@ -313,11 +313,14 @@ const timeText = p => (cameOn(p) ? (p.officeIn ? 'ออฟฟิศ ' + p.offic
 const dayTags = p => tags([p.late && 'มาสาย', p.earlyLeave && 'กลับก่อน', p.noOffice && 'ไม่ได้เช็กออฟฟิศ', p.outOfArea && 'นอกพื้นที่',
   p.leave === 'Approved' && 'ลางาน', p.leave === 'Pending' && 'แจ้งลา (รออนุมัติ)']);
 // เวลาแยกตามหน้างาน: ถึง – ออก เหตุผล และจำนวนรูปความคืบหน้า (เปิดดูรูปได้ในประวัติของคนนั้น)
+const dayTime = s => s.slice(8, 10) + '/' + s.slice(5, 7) + ' ' + s.slice(11, 16);
+// เวลาส่งมาจากเซิร์ฟเวอร์ ส่วนเวลาถ่ายมาจากไฟล์รูป (ตามนาฬิกามือถือ)
+const shotText = p => (p.shotAt ? 'ถ่าย ' + dayTime(p.shotAt) : 'ไม่ทราบเวลาถ่าย') + ' · ส่ง ' + dayTime(p.sentAt) + (p.early ? ' · ⚠️ ถ่ายก่อนกดถึงหน้างาน' : '');
 const visitRows = (r, p, open) => p.visits.map(v => {
   const kids = [el('div', 'line', '', [el('span', '', site(r, v.projectId)), el('span', 'time', (v.in || '--:--') + ' – ' + (v.out || 'ยังไม่ออก'))])];
   if (v.reason) kids.push(el('div', 'muted', v.reason));
   if (v.photos.length && !open) kids.push(el('div', 'muted', 'รูปความคืบหน้า ' + v.photos.length + ' รูป'));
-  if (v.photos.length && open) kids.push(photoButton(v.photos.map(id => ({ PhotoID: id, zone: 'ความคืบหน้า' }))));
+  if (v.photos.length && open) kids.push(photoButton(v.photos.map(p => ({ PhotoID: p.PhotoID, zone: 'ความคืบหน้า · ' + shotText(p) }))));
   if (v.outOfArea) kids.push(...tags(['นอกพื้นที่']));
   return el('div', 'visit', '', kids);
 });
@@ -357,9 +360,9 @@ const issueRow = (i, extra) => el('div', 'item', '', [
   el('b', '', CATEGORIES[i.Category] || i.Category), el('div', 'text', i.Description), el('div', 'muted', extra || ''),
 ].concat(tags([i.WorkStopped && 'งานหยุด', i.Affects && 'กระทบราคา/กำหนดส่ง'])));
 
-function photoButton(photos) {
+function photoButton(photos, label) {
   const box = el('div', '');
-  const btn = el('button', 'light', 'ดูรูป ' + photos.length + ' รูป');
+  const btn = el('button', 'light', label || 'ดูรูป ' + photos.length + ' รูป');
   btn.onclick = async () => {
     btn.remove();
     for (const p of photos) { // ทีละรูป: ขอพร้อมกันหลายรูปอาจแย่งคิวกับช่างที่กำลังลงเวลา
@@ -389,9 +392,9 @@ async function setReport(data, question) {
   else if (r && data.op === 'return' && !r.noticeSent) status('ตีกลับแล้ว แต่ส่ง LINE แจ้งคนเขียนไม่ได้ ช่วยบอกเจ้าตัวด้วย (ดูเหตุผลได้ในหน้ารายงานประจำวัน)', 'warn');
 }
 // ของตัวเอง: กดอนุมัติไม่ได้ (เซิร์ฟเวอร์ตรวจซ้ำ)
-function ownNote(yes, own) {
+function ownNote(yes, own, text) {
   yes.disabled = own;
-  return own ? [el('div', 'muted', 'ของคุณเอง ต้องให้แอดมินคนอื่นหรือเจ้าของบริษัทอนุมัติ')] : [];
+  return own ? [el('div', 'muted', text || 'ของคุณเอง ต้องให้แอดมินคนอื่นหรือเจ้าของบริษัทอนุมัติ')] : [];
 }
 function review(x) {
   const info = [...tags([REPORT_STATUS[x.Status] || x.Status]),
@@ -438,31 +441,37 @@ function renderIssues(r) {
 
 // ===== การลา (ERP-19) =====
 const LEAVE_STATUS = { Pending: 'รออนุมัติ', Approved: 'อนุมัติแล้ว', Rejected: 'ไม่อนุมัติ' };
-async function setLeave(data, question) {
+async function setLeave(data, question, own) {
   if (question && !confirm(question)) return;
   let r;
   await load(async () => (r = await api('adminSetLeave', data)));
   if (r && !r.ok) { await load(); status(r.message, 'warn'); }
+  else if (r && !own && !r.noticeSent) status('บันทึกแล้ว แต่ส่ง LINE แจ้งเจ้าตัวไม่ได้ (เจ้าตัวดูผลได้ในหน้าแจ้งลา)', 'warn');
 }
 
 function renderLeaves(r) {
+  const cert = x => (x.cert === 'yes' ? [photoButton(x.certIds.map(id => ({ PhotoID: id, zone: 'ใบรับรองแพทย์' })), 'ดูใบรับรองแพทย์')] : x.cert === 'none' ? [el('div', 'muted', 'ยังไม่แนบใบรับรองแพทย์')] : []);
+  const when = x => thDate(x.Date) + (x.days > 1 ? ' ถึง ' + thDate(x.EndDate) + ' (' + x.days + ' วัน)' : '');
   const ask = x => {
     const yes = el('button', '', 'อนุมัติ'), no = el('button', 'light', 'ไม่อนุมัติ');
-    const who = x.Name + ' (' + x.EmployeeID + ')';
-    yes.onclick = () => setLeave({ requestId: x.RequestID, op: 'approve' }, 'อนุมัติใบลา ' + x.RequestID + ' ของ ' + who + '\nวันที่ ' + thDate(x.Date) + '?');
-    no.onclick = () => setLeave({ requestId: x.RequestID, op: 'reject' }, 'ไม่อนุมัติใบลา ' + x.RequestID + ' ของ ' + who + '\nวันที่ ' + thDate(x.Date) + '?');
+    const who = x.Name + ' (' + x.EmployeeID + ')', own = x.EmployeeID === r.me;
+    no.disabled = x.ownerOnly && !own;
+    yes.onclick = () => setLeave({ requestId: x.RequestID, op: 'approve' }, 'อนุมัติใบลา ' + x.RequestID + ' ของ ' + who + '\nวันที่ ' + when(x) + '?');
+    no.onclick = () => setLeave({ requestId: x.RequestID, op: 'reject' }, 'ไม่อนุมัติใบลา ' + x.RequestID + ' ของ ' + who + '\nวันที่ ' + when(x) + '?', own);
     return el('div', 'item', '', [
       el('div', 'line', '', [el('b', '', who), el('span', 'muted', x.RequestID)]),
-      el('div', 'muted', thDate(x.Date)),
+      el('div', 'muted', when(x)),
       el('div', 'text', x.Reason),
-      ...ownNote(yes, x.EmployeeID === r.me),
+      ...cert(x),
+      ...ownNote(yes, own || x.ownerOnly, x.ownerOnly && 'ใบลาของแอดมิน ต้องให้เจ้าของบริษัทอนุมัติ'),
       el('div', 'two', '', [no, yes]),
     ]);
   };
   const doneRow = x => el('div', 'item', '', [
     el('div', 'line', '', [el('b', '', x.Name + ' (' + x.EmployeeID + ')'), el('span', 'muted', x.RequestID)]),
-    el('div', 'muted', thDate(x.Date) + (x.ApprovedByName ? ' · โดย ' + x.ApprovedByName : '')),
+    el('div', 'muted', when(x) + (x.ApprovedByName ? ' · โดย ' + x.ApprovedByName : '')),
     el('div', 'text', x.Reason),
+    ...cert(x),
   ].concat(tags([LEAVE_STATUS[x.Status] || x.Status])));
   return [
     r.pending.length ? card('รออนุมัติ (' + r.pending.length + ')', r.pending.map(ask)) : el('div', 'msg', 'ไม่มีคำขอลาที่รออนุมัติ'),

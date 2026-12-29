@@ -333,6 +333,7 @@ button:active:not(:disabled),a.btn:active{transform:scale(.975)}
     </section>
 
     <div id="status" class="msg info">กำลังเปิด...</div>
+    <div id="warnings" class="msg warn" hidden></div>
 
     <section class="card active" id="registerBox" hidden>
       <div class="step-head"><div class="step-label"><span class="badge">!</span>ลงทะเบียนครั้งแรก</div></div>
@@ -382,7 +383,7 @@ button:active:not(:disabled),a.btn:active{transform:scale(.975)}
           <button class="btn act" id="btnMain" disabled></button>
         </div>
         <div class="sub-actions">
-          <button type="button" class="btn" id="btnNoPhoto" hidden>ไม่แนบรูป</button>
+          <button type="button" class="btn" id="btnNoPhoto" hidden>ไม่แนบรูปความคืบหน้า</button>
           <button type="button" class="btn" id="btnChange" hidden>ฝนตก / ติดต่อลูกค้าไม่ได้ → เปลี่ยนหน้างาน</button>
           <button type="button" class="btn" id="btnSkip" hidden>วันนี้ไม่ได้เข้าออฟฟิศ → ไปที่หน้างาน</button>
           <button type="button" class="btn" id="btnOffice" hidden>เช็กเข้าออฟฟิศ</button>
@@ -510,7 +511,7 @@ const el = (tag, className, text, kids) => { const e = document.createElement(ta
 const TEXT = {
   office: { n: 1, next: 'เช็กเข้าออฟฟิศ', photo: 'ถ่ายรูปที่ออฟฟิศ', press: 'เช็กเข้าออฟฟิศ', small: 'ก่อน 08:00 น.' },
   arrive: { n: 2, next: 'ถึงหน้างาน', photo: 'ถ่ายรูปหน้างาน', press: 'ถึงหน้างานแล้ว', small: 'เริ่มงานที่นี่' },
-  leave: { n: 3, next: 'ออกจากหน้างาน', press: 'ออกจากหน้างาน', small: 'เลิกงาน / ไปที่ต่อไป' },
+  leave: { n: 3, next: 'ออกจากหน้างาน', photo: 'ถ่ายรูปตัวเอง', press: 'ออกจากหน้างาน', small: 'เลิกงาน / ไปที่ต่อไป' },
 };
 
 function render() {
@@ -525,9 +526,10 @@ function render() {
   $('project').hidden = leave; $('where').hidden = !leave;
   if (leave) $('where').replaceChildren(today.open.projectId + ' ' + today.open.projectName, el('small', '', 'ถึงเมื่อ ' + today.open.since + ' น.'));
 
-  $('step2').hidden = leave; $('progressCard').hidden = !leave;
-  $('photoTitle').textContent = t.photo || '';
-  $('cameraText').textContent = m === 'office' ? 'แตะเพื่อถ่ายรูปที่ออฟฟิศ' : 'แตะเพื่อถ่ายรูปหน้างาน';
+  $('progressCard').hidden = !leave;
+  $('photoTitle').textContent = t.photo;
+  $('photo').setAttribute('capture', leave ? 'user' : 'environment');
+  $('cameraText').textContent = 'แตะเพื่อ' + t.photo;
   const has = !!photoBase64;
   $('step2').className = 'card ' + (has ? 'done' : 'active');
   $('badge1').textContent = '1';
@@ -535,14 +537,14 @@ function render() {
   $('cameraLabel').hidden = has; $('previewBox').hidden = !has;
 
   const failed = shots.filter(p => p.failed).length, sending = uploading || resizing > 0;
-  $('badge4').textContent = sentShots() ? '✓' : '2';
+  $('badge4').textContent = sentShots() ? '✓' : '3';
   $('shotCount').textContent = leave ? 'ส่งแล้ว ' + sentShots() + ' รูป' : '';
   $('btnRetry').hidden = !failed || uploading;
-  $('badge3').textContent = m === 'office' ? '2' : '3';
+  $('badge3').textContent = { office: '2', arrive: '3', leave: '4' }[m];
   $('pressTitle').textContent = 'กดลงเวลา';
-  $('step3').className = 'card' + ((leave ? sentShots() : has) ? ' active' : '');
-  $('btnMain').replaceChildren(t.press, el('small', '', sending ? 'กำลังส่งรูป...' : leave && !sentShots() ? 'เพิ่มรูปความคืบหน้าก่อน' : noSite ? 'ยังไม่มีหน้างาน ติดต่อแอดมิน' : t.small));
-  $('btnMain').disabled = busy || sending || noSite || !(leave ? sentShots() && !failed : has);
+  $('step3').className = 'card' + (has && (!leave || sentShots()) ? ' active' : '');
+  $('btnMain').replaceChildren(t.press, el('small', '', sending ? 'กำลังส่งรูป...' : leave && !has ? 'ถ่ายรูปตัวเองก่อน' : leave && !sentShots() ? 'เพิ่มรูปความคืบหน้าก่อน' : noSite ? 'ยังไม่มีหน้างาน ติดต่อแอดมิน' : t.small));
+  $('btnMain').disabled = busy || sending || noSite || !has || (leave && (!sentShots() || failed > 0));
   $('btnNoPhoto').hidden = $('btnChange').hidden = !leave;
   $('btnNoPhoto').disabled = $('btnChange').disabled = busy || sending;
   $('btnSkip').hidden = m !== 'office' || !$('project').length;
@@ -576,6 +578,26 @@ async function refresh() {
   } catch (e) {} // ต่อไม่ได้ก็ใช้ของเดิมบนจอ เซิร์ฟเวอร์ตรวจลำดับอีกชั้นตอนกด
 }
 
+// เวลาถ่ายที่กล้องเขียนไว้ในไฟล์ (EXIF DateTimeOriginal) ต้องอ่านจากไฟล์เดิมก่อนย่อ รูปจากแชทหรือแคปหน้าจอมักไม่มี = ''
+async function shotTime(file) {
+  try {
+    const v = new DataView(await file.slice(0, 262144).arrayBuffer());
+    let p = 2; // เลื่อนทีละส่วนจนเจอส่วน Exif ถ้าไม่มีจะอ่านเลยไฟล์แล้วเข้า catch
+    while (v.getUint16(p) !== 0xFFE1 || v.getUint32(p + 4) !== 0x45786966) p += 2 + v.getUint16(p + 2);
+    const base = p + 10, le = v.getUint16(base) === 0x4949;
+    const find = (dir, tag) => {
+      for (let i = 0, n = v.getUint16(dir, le); i < n; i++) {
+        const e = dir + 2 + i * 12;
+        if (v.getUint16(e, le) === tag) return base + v.getUint32(e + 8, le);
+      }
+      throw new Error('ไม่มีข้อมูลนี้');
+    };
+    const at = find(find(base + v.getUint32(base + 4, le), 0x8769), 0x9003);
+    const s = String.fromCharCode(...new Uint8Array(v.buffer, at, 19));
+    return s.slice(0, 10).replace(/:/g, '-') + 'T' + s.slice(11);
+  } catch (e) { return ''; }
+}
+
 // ส่งรูปความคืบหน้าทีละรูป รูปที่ส่งไม่ผ่านกดส่งซ้ำได้โดยไม่เกิดรูปซ้ำ (key เดิม)
 async function sendShots() {
   if (uploading) return;
@@ -584,7 +606,7 @@ async function sendShots() {
   let shot, problem = '';
   while (list === shots && today.open && (shot = list.find(p => !p.sent && !p.failed))) {
     try {
-      const r = await api('visitPhoto', { projectId: today.open.projectId, photoKey: shot.key, photoBase64: shot.data });
+      const r = await api('visitPhoto', { projectId: today.open.projectId, photoKey: shot.key, shotAt: shot.at, photoBase64: shot.data });
       if (!r.ok) throw new Error(r.message);
       if (list !== shots) break;
       shot.sent = true; shot.data = ''; shot.note.textContent = '✓ ส่งแล้ว';
@@ -607,12 +629,12 @@ $('shots').onchange = async () => {
   resizing++; render(); // ปุ่มออกงานต้องรอจนย่อครบ ไม่งั้นรูปที่เหลือหาย
   for (const f of files) { // ย่อทีละรูป กันมือถือหน่วยความจำเต็ม
     try {
-      const url = await resizeImage(f);
+      const at = await shotTime(f), url = await resizeImage(f);
       if (list !== shots) break;
       const img = el('img'), note = el('figcaption', '', 'รอส่ง');
       img.src = url; img.alt = 'รูปความคืบหน้า';
       $('shotList').append(el('figure', '', '', [img, note]));
-      list.push({ key: newId(), data: url.split(',')[1], note: note });
+      list.push({ key: newId(), at: at, data: url.split(',')[1], note: note });
       sendShots();
     } catch (e) { status(e.message, 'warn'); }
   }
@@ -677,6 +699,14 @@ function readGps(precise = true) {
   });
 }
 
+// ลืมลงเวลาในเดือนนี้ เห็นเฉพาะของตัวเอง
+function showWarnings(w) {
+  const line = (days, text) => (days.length ? [text + ' ' + days.length + ' ครั้ง (' + days.map(d => d.slice(8) + '/' + d.slice(5, 7)).join(', ') + ')'] : []);
+  const lines = w ? line(w.In, 'ลืมลงเวลาเข้างาน').concat(line(w.Out, 'ลืมกดออกจากหน้างาน')) : [];
+  $('warnings').hidden = !lines.length;
+  $('warnings').textContent = 'เดือนนี้คุณ\n' + lines.join('\n') + '\nตั้งแต่ครั้งที่ 3 ของเรื่องเดียวกัน จะแจ้งเตือนทาง LINE และมีผลต่อการประเมิน ถ้าข้อมูลไม่ถูกต้อง แจ้งแอดมิน';
+}
+
 function showCheckin(r) {
   $('registerBox').hidden = true;
   $('hero').hidden = false;
@@ -689,6 +719,7 @@ function showCheckin(r) {
   r.projects.forEach(p => $('project').add(new Option(p.ProjectID + ' ' + p.ProjectName, p.ProjectID)));
   $('checkinBox').hidden = false;
   status(r.projects.length ? '' : 'ยังไม่มีหน้างานที่ได้รับมอบหมายวันนี้ ติดต่อแอดมิน', 'warn');
+  showWarnings(r.warnings);
   setToday(r.today);
   readGps();
 }
@@ -734,7 +765,8 @@ $('photo').onchange = async () => {
 // type = Office | In | Out, extra = เหตุผลตอนออกจากหน้างาน
 async function press(type, extra) {
   if (busy) return;
-  if (type !== 'Out' && !photoBase64) return status('ถ่ายรูปยืนยันก่อน', 'warn');
+  const moving = extra && extra.reasonType !== 'NoPhoto'; // เปลี่ยนหน้างานไม่ต้องมีรูป
+  if (!photoBase64 && !moving) return status(type === 'Out' ? 'ถ่ายรูปตัวเองก่อนออกงาน' : 'ถ่ายรูปยืนยันก่อน', 'warn');
   busy = true; render(); // กันกดซ้ำ
   try {
     // อ่าน GPS ใหม่ทุกครั้งที่กด: ถ้าเปิดหน้าค้างไว้ พิกัดตอนเปิดหน้าอาจเป็นที่อื่นแล้ว
@@ -744,7 +776,7 @@ async function press(type, extra) {
     requestId = requestId || newId(); // กดซ้ำหลังเน็ตหลุดใช้รหัสเดิม เซิร์ฟเวอร์จะไม่บันทึกซ้ำ
     const r = await api('checkin', Object.assign({ type, requestId, lat: pos.lat, lng: pos.lng,
       projectId: type === 'Office' ? '' : type === 'Out' ? today.open.projectId : $('project').value,
-      photoBase64: type === 'Out' ? '' : photoBase64 }, extra));
+      photoBase64: photoBase64 || '' }, extra));
     if (!r.ok) { await refresh(); return status(r.message, 'warn'); }
     status('');
     $('photo').value = ''; photoBase64 = null; requestId = '';
@@ -771,7 +803,7 @@ function ask(kind) {
   $('ask').classList.add('open');
 }
 const leaveWith = extra => { closeAsk(); press('Out', extra); };
-$('btnNoPhoto').onclick = () => ask('photo');
+$('btnNoPhoto').onclick = () => (photoBase64 ? ask('photo') : status('ถ่ายรูปตัวเองก่อนออกงาน', 'warn'));
 $('btnChange').onclick = () => ask('change');
 $('reason').oninput = () => { $('btnReason').disabled = !$('reason').value.trim(); };
 $('btnReason').onclick = () => leaveWith({ reasonType: 'NoPhoto', reason: $('reason').value.trim() });

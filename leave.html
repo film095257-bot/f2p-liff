@@ -239,6 +239,11 @@ button:active:not(:disabled),a.btn:active{transform:scale(.975)}
     <div class="muted" id="dayCount" style="margin-top:6px"></div>
     <label class="field" for="reason">เหตุผลการลา</label>
     <textarea id="reason" maxlength="250" rows="3" placeholder="เช่น มีไข้ ไปพบแพทย์ หรือติดธุระครอบครัว"></textarea>
+    <div id="certBox">
+      <label class="field" for="cert">ใบรับรองแพทย์ (ถ้ามี)</label>
+      <input id="cert" type="file" accept="image/*">
+      <div class="muted" style="margin-top:6px">ถ่ายรูปหรือเลือกรูป แนบทีหลังได้จากรายการด้านล่าง ใช้พิจารณาการลาเท่านั้น เปิดดูได้เฉพาะแอดมินและเจ้าของ</div>
+    </div>
     <button id="btnSubmit" style="margin-top:14px">ส่งใบลา</button>
   </section>
 
@@ -327,6 +332,7 @@ async function api(action, data) {
 function setType(t) {
   leaveType = t;
   Array.from($('typeGroup').children).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === t)));
+  $('certBox').hidden = t !== 'sick';
 }
 $('typeGroup').onclick = e => { if (e.target.dataset.type) setType(e.target.dataset.type); };
 
@@ -342,6 +348,54 @@ $('startDate').onchange = () => {
   updateDayCount();
 };
 $('endDate').onchange = updateDayCount;
+
+// ย่อรูปให้ด้านยาวไม่เกิน 1600 px (ตัวหนังสือบนใบรับรองต้องอ่านออก) แล้วเป็น JPEG
+function certJpeg(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const scale = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/jpeg', 0.8).split(',')[1]);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('เปิดรูปใบรับรองแพทย์ไม่ได้ เลือกรูปใหม่')); };
+    img.src = url;
+  });
+}
+
+// วันลาที่ติดกันและเหตุผลเดียวกัน = ใบลาเดียวกัน ใช้ใบรับรองรูปเดียว (list เรียงวันใหม่ไปเก่า)
+function certDays(list, x) {
+  const next = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+  const find = d => list.find(y => y.Date === d && y.cert === 'none' && y.Reason === x.Reason && y.Status !== 'Rejected');
+  const days = [x];
+  for (const n of [-1, 1]) for (let y = x; (y = find(next(y.Date, n))) && days.length < 14;) days.push(y);
+  return days;
+}
+
+function certButton(list, x) {
+  const days = certDays(list, x), input = el('input'), label = 'แนบใบรับรองแพทย์' + (days.length > 1 ? ' (ใช้กับ ' + days.length + ' วัน)' : '');
+  input.type = 'file'; input.accept = 'image/*'; input.hidden = true;
+  const b = el('button', 'light', label);
+  b.style.marginTop = '8px';
+  b.onclick = () => input.click();
+  input.onchange = async () => {
+    const f = input.files[0];
+    if (!f) return;
+    b.disabled = true; b.textContent = 'กำลังส่ง...';
+    try {
+      const r = await api('leaveCert', { requestIds: days.map(d => d.RequestID), photoBase64: await certJpeg(f) });
+      if (!r.ok) throw new Error(r.message);
+      renderLeaves(r);
+      status('แนบใบรับรองแพทย์แล้ว', 'ok');
+    } catch (e) {
+      status('แนบใบรับรองแพทย์ไม่สำเร็จ ลองใหม่\n' + e.message, 'warn');
+      input.value = ''; b.disabled = false; b.textContent = label;
+    }
+  };
+  return el('div', '', '', [b, input]);
+}
 
 function renderLeaves(r) {
   $('whoPill').textContent = r.employee.EmployeeID + ' ' + r.employee.Name;
@@ -360,6 +414,7 @@ function renderLeaves(r) {
     el('div', 'line', '', [el('b', '', thDate(x.Date)), el('span', 'muted', x.RequestID)]),
     el('div', 'text', x.Reason),
     el('span', 'tag ' + x.Status, STATUS_NAMES[x.Status] || x.Status),
+    ...(x.cert === 'yes' ? [el('div', 'muted', 'แนบใบรับรองแพทย์แล้ว')] : x.cert === 'none' && x.Status !== 'Rejected' ? [certButton(list, x)] : []),
   ])));
 }
 
@@ -380,7 +435,10 @@ $('btnSubmit').onclick = async () => {
   $('btnSubmit').disabled = true;
   status('กำลังส่งใบลา...');
   try {
-    const r = await api('submitLeave', {
+    const file = leaveType === 'sick' && $('cert').files[0];
+    let photoBase64 = '';
+    if (file) try { photoBase64 = await certJpeg(file); } catch (e) { return status(e.message, 'warn'); }
+    let r = await api('submitLeave', {
       leaveType: leaveType,
       startDate: $('startDate').value,
       endDate: $('endDate').value,
@@ -389,7 +447,14 @@ $('btnSubmit').onclick = async () => {
     if (!r.ok) return status(r.message, 'warn');
     $('reason').value = '';
     renderLeaves(r);
-    status('ส่งใบลาเรียบร้อยแล้ว (' + r.days + ' วัน) รอแอดมินอนุมัติ', 'ok');
+    const days = r.days;
+    if (photoBase64) {
+      $('cert').value = '';
+      r = await api('leaveCert', { requestIds: r.createdIds, photoBase64 }).catch(() => ({}));
+      if (!r.ok) return status('ส่งใบลาแล้ว (' + days + ' วัน) แต่แนบใบรับรองแพทย์ไม่สำเร็จ\nไม่ต้องส่งใบลาใหม่ กด "แนบใบรับรองแพทย์" ในรายการด้านล่าง', 'warn');
+      renderLeaves(r);
+    }
+    status('ส่งใบลาเรียบร้อยแล้ว (' + days + ' วัน' + (photoBase64 ? ' พร้อมใบรับรองแพทย์' : '') + ') รอแอดมินอนุมัติ', 'ok');
   } catch (e) {
     status('ส่งข้อมูลไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่', 'warn');
   } finally {
