@@ -21,8 +21,7 @@
   main { padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px; }
   #view { display: flex; flex-direction: column; gap: 12px; }
   .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .tiles div { background: #000; border-radius: 8px; padding: 10px 12px; font-size: 13px; color: #a3a3a3; }
-  .tiles b { display: block; font-size: 28px; line-height: 1.2; color: #fff; }
+  .tiles b { display: block; font-size: 28px; line-height: 1.2; }
   .card { background: #fff; border: 1px solid #e5e5e5; border-radius: 12px; padding: 14px 16px; }
   .item { display: block; width: 100%; text-align: left; font-weight: 400; font-size: 17px; background: none; color: #000; border: 0; border-top: 1px solid #e5e5e5; border-radius: 0; padding: 12px 0; margin-top: 10px; }
   .item + .item { margin-top: 0; } .item:last-child { padding-bottom: 0; }
@@ -135,7 +134,7 @@ label,.field{font-size:15px;margin:14px 0 6px}
 #sendCard button{margin:0}
 #form label:first-child{margin-top:0}
 .zone,.issue{border-color:var(--border);padding-top:16px}
-.zone,.issue,.item,.tiles div,.thumbs img,#dayCount,.msg{animation:appear .38s both}
+.zone,.issue,.item,.tiles button,.thumbs img,#dayCount,.msg{animation:appear .38s both}
 .zone>b{display:inline-block;padding:5px 10px;background:var(--muted);border-radius:10px;margin-bottom:4px}
 .item{border-color:var(--border);color:var(--foreground);font-size:15px;overflow-wrap:anywhere}
 button.item{background:transparent;font-weight:500}
@@ -143,10 +142,27 @@ button.item:hover{background:var(--muted)}
 main a:not([hidden]){color:var(--foreground)}
 .tabs{padding:7px;gap:6px;border-radius:18px}
 .tabs button{padding:6px 2px;min-height:43px;line-height:1.3;cursor:pointer}
-.tiles div{border-radius:15px;padding:14px 10px;background:var(--primary);color:var(--primary-fg);font-size:13px}
+/* มาแล้ว = เขียว, มาสาย = แดง, ไม่ได้ลงเวลา = เหลือง */
+.tiles [data-key=came]{--bg:linear-gradient(160deg,#e9fbef,#b5ecc6);--fg:#14532d;--on:#15803d;--on-fg:#fff}
+.tiles [data-key=late]{--bg:linear-gradient(160deg,#fff0ee,#fcbdb8);--fg:#8f1717;--on:#d62222;--on-fg:#fff}
+.tiles [data-key=missing]{--bg:linear-gradient(160deg,#fffbe0,#fde272);--fg:#6b3d08;--on:#facc15;--on-fg:#3d2204}
+.dark .tiles [data-key=came]{--bg:linear-gradient(160deg,#143822,#1c5432);--fg:#a7f3c0}
+.dark .tiles [data-key=late]{--bg:linear-gradient(160deg,#421818,#662222);--fg:#ffc2bd}
+.dark .tiles [data-key=missing]{--bg:linear-gradient(160deg,#3b300a,#5e4c0d);--fg:#fde86f}
+main .tiles button{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:112px;border:0;border-radius:18px;padding:12px 10px;font-size:13px;color:var(--fg);background:var(--bg);transition:transform .25s,box-shadow .25s}
+main .tiles button:active{transform:scale(.95)}
+main .tiles button[aria-pressed=true]{background:var(--on);color:var(--on-fg);transform:translateY(-4px);box-shadow:0 10px 20px color-mix(in srgb,var(--on) 40%,transparent)}
+main .tiles button[aria-pressed=true]:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:currentColor;opacity:.6;transform-origin:left;animation:fillStep .45s both}
+.tiles b,.tiles svg{pointer-events:none}
+.tiles svg{position:absolute;right:2px;bottom:4px;width:62px;height:62px}
+.tiles [aria-pressed=true] svg{animation:drift .7s ease-in-out infinite alternate}
+.tiles .hand{transform-origin:32px 36px;animation:swing 1.6s ease-in-out infinite alternate}
+.tiles .gone{animation:twinkle 1.4s ease-in-out infinite alternate}
+#dayList{display:flex;flex-direction:column;gap:14px}
+#dayList .item:nth-child(3){animation-delay:.05s}#dayList .item:nth-child(4){animation-delay:.1s}#dayList .item:nth-child(n+5){animation-delay:.15s}
 .tiles b{color:inherit;margin-top:6px}
-.tiles div:nth-child(2),#view>.card:nth-child(2){animation-delay:.06s}
-.tiles div:nth-child(3),#view>.card:nth-child(3){animation-delay:.12s}
+.tiles button:nth-child(2),#view>.card:nth-child(2){animation-delay:.06s}
+.tiles button:nth-child(3),#view>.card:nth-child(3){animation-delay:.12s}
 #date{padding:11px 16px;border-radius:13px}
 #dayCount{font-weight:600}
 #view:empty{display:none}
@@ -194,6 +210,11 @@ button:active:not(:disabled),a.btn:active{transform:scale(.975)}
 </style>
 </head>
 <body>
+<template id="art">
+  <svg class="came" viewBox="0 0 64 64" aria-hidden="true"><path fill="#1d4ed8" d="M10 64c0-13 8-19 20-19s20 6 20 19z"/><path fill="#fb923c" d="M20 47l5-1v18h-7zm20 0-5-1v18h7z"/><circle cx="30" cy="33" r="11" fill="#f6c79b"/><path fill="#facc15" d="M17 30a13 13 0 0 1 26 0zM14 29h32v4H14z"/><path fill="#fde68a" d="M27 17h6v12h-6z"/><path d="M26 38q4 3 8 0" fill="none" stroke="#7c4a21" stroke-width="1.8" stroke-linecap="round"/><circle cx="50" cy="48" r="11" fill="#16a34a" stroke="#fff" stroke-width="2.5"/><path d="M45 48l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <svg class="late" viewBox="0 0 64 64" aria-hidden="true"><path fill="#7f1d1d" d="M17 52l-5 8h6l4-5zm30 0 5 8h-6l-4-5z"/><circle cx="16" cy="17" r="8" fill="#b91c1c"/><circle cx="48" cy="17" r="8" fill="#b91c1c"/><circle cx="32" cy="36" r="22" fill="#b91c1c"/><circle cx="32" cy="36" r="17" fill="#fff"/><path d="M32 22v3m0 22v3M18 36h3m22 0h3" stroke="#a3a3a3" stroke-width="2" stroke-linecap="round"/><path d="M32 36l8 5" stroke="#171717" stroke-width="3.2" stroke-linecap="round"/><path class="hand" d="M32 36V25" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="36" r="2.6" fill="#171717"/></svg>
+  <svg class="missing" viewBox="0 0 64 64" aria-hidden="true"><g class="gone" fill="#fff" fill-opacity=".55" stroke="#92600a" stroke-width="2" stroke-dasharray="4 3.5"><path d="M9 63c0-13 8-18 20-18s20 5 20 18z"/><circle cx="29" cy="33" r="11"/></g><path fill="#f59e0b" d="M16 30a13 13 0 0 1 26 0zM13 29h32v4H13z"/><path fill="#fcd34d" d="M26 17h6v12h-6z"/><circle cx="50" cy="47" r="11" fill="#78350f" stroke="#fff" stroke-width="2.5"/><path d="M46.500 44q.5-3.500 3.700-3.500 3.500 0 3.500 3 0 2-2 3-1.700 1-1.700 2.500" fill="none" stroke="#fff" stroke-width="2.400" stroke-linecap="round"/><circle cx="50" cy="53" r="1.600" fill="#fff"/></svg>
+</template>
 <div id="testBar" role="status" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:1200;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#b45309;color:#fff;font-size:14px;font-weight:600;text-align:center">โหมดทดสอบ: ไม่ใช่ข้อมูลจริง ปิดได้ที่หน้าแอดมิน &gt; ตั้งค่า</div>
 <div class="f2p-load" role="status" id="f2pLoad"><div>
 <svg viewBox="0 0 150 78" fill="currentColor" aria-hidden="true">
@@ -332,6 +353,7 @@ const visitRows = (r, p, open) => p.visits.map(v => {
   return el('div', 'visit', '', kids);
 });
 
+let dayFilter = ''; // การ์ดตัวเลขที่กดอยู่: came | late | missing, ว่าง = ทุกกลุ่ม
 function renderDay(r) {
   const came = r.people.filter(cameOn).sort((a, b) => (a.officeIn || a.firstIn).localeCompare(b.officeIn || b.firstIn));
   const notCame = r.people.filter(p => !cameOn(p));
@@ -344,12 +366,25 @@ function renderDay(r) {
     b.onclick = () => { person = p; load(); };
     return b;
   };
-  const tile = (name, n) => el('div', '', name, [el('b', '', n)]);
+  const groups = { came: ['มาแล้ว', came], late: ['มาสาย', came.filter(p => p.late)], missing: ['ไม่ได้ลงเวลา', missing] };
+  const list = el('div', ''), section = (name, people) => people.length && card(name, people.map(row));
+  list.id = 'dayList';
+  const tiles = Object.keys(groups).map(key => {
+    const [name, people] = groups[key], b = el('button', '', name, [el('b', '', people.length)]);
+    b.dataset.key = key;
+    b.append($('art').content.querySelector('.' + key).cloneNode(true));
+    b.onclick = () => { dayFilter = dayFilter === key ? '' : key; show(); }; // กดซ้ำ = กลับไปดูทุกกลุ่ม
+    return b;
+  });
+  const show = () => {
+    Object.keys(groups).forEach((key, i) => tiles[i].setAttribute('aria-pressed', String(key === dayFilter)));
+    const pick = groups[dayFilter];
+    list.replaceChildren(...(pick ? [section(pick[0], pick[1]) || el('div', 'msg', 'ไม่มีคนในหัวข้อ "' + pick[0] + '"')]
+      : [section('มาแล้ว', came), section('แจ้งลาวันนี้', onLeave), section('ไม่ได้ลงเวลา', missing)]).filter(Boolean));
+  };
+  show();
   return [
-    el('div', 'tiles', '', [tile('มาแล้ว', came.length), tile('มาสาย', came.filter(p => p.late).length), tile('ไม่ได้ลงเวลา', missing.length)]),
-    came.length && card('มาแล้ว', came.map(row)),
-    onLeave.length && card('แจ้งลาวันนี้', onLeave.map(row)),
-    missing.length && card('ไม่ได้ลงเวลา', missing.map(row)),
+    el('div', 'tiles', '', tiles), list,
     el('p', 'muted', 'ข้อมูลเมื่อ ' + r.timestamp.slice(11, 16) + ' น. แตะชื่อเพื่อดูประวัติและรูป'),
   ];
 }
@@ -658,7 +693,7 @@ async function load(get) {
     if (mine === seq) $('btnReload').hidden = false;
   }
 }
-$('tabs').onclick = e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; person = null; load(); } };
+$('tabs').onclick = e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; person = null; dayFilter = ''; load(); } };
 $('date').onchange = () => load();
 $('btnReload').onclick = () => load();
 

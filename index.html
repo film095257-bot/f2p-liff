@@ -546,7 +546,7 @@ function render() {
   $('step3').className = 'card' + (has && (!leave || sentShots()) ? ' active' : '');
   $('btnMain').replaceChildren(t.press, el('small', '', sending ? 'กำลังส่งรูป...' : leave && !has ? 'ถ่ายรูปตัวเองก่อน' : leave && !sentShots() ? 'เพิ่มรูปความคืบหน้าก่อน' : noSite ? 'ยังไม่มีหน้างาน ติดต่อแอดมิน' : t.small));
   $('btnMain').disabled = busy || sending || noSite || !has || (leave && (!sentShots() || failed > 0));
-  $('btnNoPhoto').hidden = $('btnChange').hidden = !leave;
+  $('btnNoPhoto').hidden = !leave; $('btnChange').hidden = !leave || !SHOW_CHANGE;
   $('btnNoPhoto').disabled = $('btnChange').disabled = busy || sending;
   $('btnSkip').hidden = m !== 'office' || !$('project').length;
   $('btnOffice').hidden = !(m === 'arrive' && !today.office && !today.visits.length);
@@ -769,6 +769,7 @@ $('photo').onchange = async () => {
   } catch (e) { status(e.message, 'warn'); }
 };
 
+const SHOW_CHANGE = false; // ปุ่มฝนตก/ติดต่อลูกค้าไม่ได้ ซ่อนไว้ก่อน เปลี่ยนเป็น true เพื่อเปิดใช้
 // type = Office | In | Out, extra = เหตุผลตอนออกจากหน้างาน
 async function press(type, extra) {
   if (busy) return;
