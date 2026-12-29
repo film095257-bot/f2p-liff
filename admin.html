@@ -194,6 +194,7 @@ button:active:not(:disabled),a.btn:active{transform:scale(.975)}
 </style>
 </head>
 <body>
+<div id="testBar" role="status" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:1200;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#b45309;color:#fff;font-size:14px;font-weight:600;text-align:center">โหมดทดสอบ: ไม่ใช่ข้อมูลจริง ปิดได้ที่หน้าแอดมิน &gt; ตั้งค่า</div>
 <div class="f2p-load" role="status" id="f2pLoad"><div>
 <svg viewBox="0 0 150 78" fill="currentColor" aria-hidden="true">
 <path d="M23 75V44l23-8v39z"/><path d="M51 75V18L79 7v68z"/><path d="M84 75V32l20 8v35zM109 75V54l17 4v17z"/>
@@ -227,7 +228,7 @@ button:active:not(:disabled),a.btn:active{transform:scale(.975)}
       </div>
 
 <div class="date-pill" id="clockDate"></div><div class="clock" id="clock"></div><span class="pill">ผู้ดูแลระบบ</span></section><nav class="tabs" id="tabs">
-    <button data-tab="day">ลงเวลา</button><button data-tab="reports">รายงาน</button><button data-tab="issues">ปัญหา</button><button data-tab="leaves">การลา</button><button data-tab="sites">หน้างาน</button><button data-tab="users">ผู้ใช้</button>
+    <button data-tab="day">ลงเวลา</button><button data-tab="reports">รายงาน</button><button data-tab="issues">ปัญหา</button><button data-tab="leaves">การลา</button><button data-tab="sites">หน้างาน</button><button data-tab="users">ผู้ใช้</button><button data-tab="settings">ตั้งค่า</button>
   </nav>
 <input type="date" id="date" aria-label="วันที่" hidden>
   </div><div class="content"><div id="status" class="msg" role="status">กำลังเปิด...</div><div id="view"></div>
@@ -293,13 +294,19 @@ function status(text, kind) { $('status').className = 'msg ' + (kind || ''); $('
 
 let idToken = null;
 // ===== ชั้นช่องทาง: LINE (เหมือน index.html) =====
+// โหมดทดสอบของแอดมิน: แถบล่างจอบอกว่าไม่ใช่ข้อมูลจริง และส่งโหมดที่หน้านี้เห็นไปให้เซิร์ฟเวอร์ตรวจ กันบันทึกผิดที่
+let testOn;
+function setTest(on) { testOn = on; document.getElementById('testBar').hidden = !on; }
+
 async function api(action, data) {
   const res = await fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // text/plain เลี่ยง CORS preflight ที่ Apps Script ไม่รองรับ
-    body: JSON.stringify(Object.assign({ action, idToken: liff.getIDToken() || idToken }, data)),
+    body: JSON.stringify(Object.assign({ action, test: testOn, idToken: liff.getIDToken() || idToken }, data)),
   });
-  return res.json();
+  const r = await res.json();
+  if (r.ok) setTest(!!r.test);
+  return r;
 }
 
 const thDate = d => new Date(d + 'T12:00:00+07:00').toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short', year: '2-digit', timeZone: 'Asia/Bangkok' });
@@ -607,6 +614,17 @@ function renderLog(r) {
   ])) : [el('p', 'muted', 'ยังไม่มีการแก้ไข')]), el('p', 'muted', 'แสดง 100 รายการล่าสุด ทั้งหมดอยู่ในชีต AdminLog')];
 }
 
+// ===== ตั้งค่า =====
+function renderSettings(r) {
+  const box = el('input', ''), label = el('label', 'line', '', [el('b', '', 'ใช้ข้อมูลทดสอบ'), box]);
+  box.type = 'checkbox'; box.checked = r.test; box.style.cssText = 'width:26px;height:26px;flex:none;accent-color:#b45309';
+  label.style.cssText = 'min-height:48px;align-items:center;cursor:pointer';
+  box.onchange = () => load(() => api('adminSetTest', { on: box.checked }));
+  return [card('ตั้งค่า', [label,
+    el('p', 'muted', 'เปิดแล้ว ทุกหน้าที่คุณเปิดจะใช้ช่างและหน้างานสมมติ รวมถึงหมุดใน Live Map ลองลงเวลา แจ้งลา และอนุมัติได้ ไม่ปนข้อมูลจริงและไม่ส่ง LINE'),
+    el('p', 'muted', 'มีผลกับคุณคนเดียว ปิดเองตอนเที่ยงคืน และข้อมูลทดสอบเริ่มใหม่ทุกครั้งที่เปิด อย่าลงเวลาจริงตอนเปิดอยู่')])];
+}
+
 // ===== สลับแท็บ =====
 const VIEWS = {
   day: { get: () => api('adminDay', { date: $('date').value }), render: renderDay, date: true },
@@ -617,6 +635,7 @@ const VIEWS = {
   sites: { get: () => api('adminSites'), render: renderSites },
   users: { get: () => api('adminUsers'), render: renderUsers },
   log: { get: () => api('adminLog'), render: renderLog },
+  settings: { get: () => api('adminSettings'), render: renderSettings },
 };
 let tab = 'day', person = null, seq = 0;
 

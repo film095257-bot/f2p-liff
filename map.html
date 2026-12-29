@@ -247,6 +247,7 @@ button:active:not(:disabled),a.btn:active{transform:scale(.975)}
 </style>
 </head>
 <body>
+<div id="testBar" role="status" hidden style="position:fixed;left:0;right:0;bottom:0;z-index:1200;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#b45309;color:#fff;font-size:14px;font-weight:600;text-align:center">โหมดทดสอบ: ไม่ใช่ข้อมูลจริง ปิดได้ที่หน้าแอดมิน &gt; ตั้งค่า</div>
 <div class="f2p-load" role="status" id="f2pLoad"><div>
 <svg viewBox="0 0 150 78" fill="currentColor" aria-hidden="true">
 <path d="M23 75V44l23-8v39z"/><path d="M51 75V18L79 7v68z"/><path d="M84 75V32l20 8v35zM109 75V54l17 4v17z"/>
@@ -424,13 +425,19 @@ function status(text, kind) {
   $('status').hidden = !text;
 }
 
+// โหมดทดสอบของแอดมิน: แถบล่างจอบอกว่าไม่ใช่ข้อมูลจริง และส่งโหมดที่หน้านี้เห็นไปให้เซิร์ฟเวอร์ตรวจ กันบันทึกผิดที่
+let testOn;
+function setTest(on) { testOn = on; document.getElementById('testBar').hidden = !on; }
+
 async function api(action, data) {
   const res = await fetch(API_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(Object.assign({ action, idToken: liff.getIDToken() || idToken }, data)),
+    body: JSON.stringify(Object.assign({ action, test: testOn, idToken: liff.getIDToken() || idToken }, data)),
   });
-  return res.json();
+  const r = await res.json();
+  if (r.ok) setTest(!!r.test);
+  return r;
 }
 
 function initMap() {
