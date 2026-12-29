@@ -192,6 +192,8 @@ button.item:hover{background:var(--muted)}
 .leaflet-bar a:hover{background:var(--muted)}
 .leaflet-bar{overflow:hidden;border-radius:11px!important}
 .pin-worker{position:relative;width:36px;height:36px;border:2px solid white;font:700 12px var(--font);background:var(--signal);box-shadow:0 2px 7px #0006;animation:pinIn .5s both;transition:transform .25s,box-shadow .25s}
+.pin-worker.many{width:46px;height:46px;font-size:13px}
+button.pop-btn{width:100%;border:0;font-family:var(--font);cursor:pointer}
 .pin-worker.ok{--signal:var(--ok)}
 .pin-worker.late{--signal:var(--late)}
 .pin-worker.out{--signal:#dc2626}
@@ -452,6 +454,8 @@ function initMap() {
   streetLayer.addTo(map);
   overlayGroup = L.layerGroup().addTo(map);
   radiusGroup = L.layerGroup().addTo(map);
+  workerGroup = L.layerGroup().addTo(map);
+  map.on('zoomend', () => drawWorkers());
   return true;
 }
 
@@ -489,6 +493,54 @@ function makeWorkerPopup(person, logs, latest, siteMap) {
   ]);
 }
 
+// หมุดช่างที่ทับกันบนจอที่ระดับซูมนี้ = หมุดเดียวมีจำนวนคน ซูมเข้าแล้วแยกเอง
+let workerGroup = null, workerPins = [], drawnGroups = '';
+function drawWorkers(force) {
+  const groups = [];
+  workerPins.forEach(w => {
+    const at = map.latLngToLayerPoint([w.latest.lat, w.latest.lng]);
+    const near = groups.find(g => g.at.distanceTo(at) < 34);
+    if (near) near.pins.push(w); else groups.push({ at: at, pins: [w] });
+  });
+  const key = groups.map(g => g.pins.map(w => w.person.EmployeeID).join()).join('|');
+  if (!force && key === drawnGroups) return; // กลุ่มเดิม ไม่วาดใหม่ กล่องที่เปิดอยู่จะได้ไม่ปิด
+  drawnGroups = key;
+  workerGroup.clearLayers();
+  workerMarkers = {};
+  groups.forEach((g, index) => {
+    const n = g.pins.length, first = g.pins[0], size = n > 1 ? 46 : 36;
+    const flag = ['OutOfArea', 'Late'].find(f => g.pins.some(w => w.flag === f)) || 'OK';
+    const icon = L.divIcon({
+      className: '',
+      html: '<div class="pin-worker ' + FLAG_CLASS[flag] + (n > 1 ? ' many' : '') + '">' + (n > 1 ? n + ' คน' : safePinText(first.person.EmployeeID)) + '</div>',
+      iconSize: [size, size],
+      iconAnchor: [size / 2, size / 2], popupAnchor: [0, 2 - size / 2],
+    });
+    const marker = L.marker([first.latest.lat, first.latest.lng], { icon: icon, zIndexOffset: 300, riseOnHover: true });
+    const list = () => el('div', 'pop', '', [el('div', 'pop-title', 'ช่าง ' + n + ' คนใกล้จุดนี้'), ...g.pins.map(w => {
+      const b = el('button', 'pop-btn', w.person.Name + ' · ' + FLAG_LABEL[w.flag]);
+      b.onclick = e => { e.stopPropagation(); show(w); }; // ปุ่มหายไปหลังกด แผนที่จะนึกว่าแตะที่ว่างแล้วปิดกล่อง
+      return b;
+    })]);
+    const show = w => {
+      const box = w.popup();
+      if (n > 1) {
+        const back = el('button', 'pop-btn', '← รายชื่อ ' + n + ' คน');
+        back.onclick = e => { e.stopPropagation(); marker.setPopupContent(list()); };
+        box.append(back);
+      }
+      marker.setPopupContent(box);
+    };
+    marker.bindPopup(n > 1 ? list() : first.popup(), { maxHeight: 300, autoPanPaddingTopLeft: [54, 8] }).addTo(workerGroup);
+    const pin = marker.getElement();
+    pin.style.setProperty('--offset', -(index % 7) * 0.37 + 's');
+    pin.setAttribute('aria-label', n > 1 ? 'ช่าง ' + n + ' คน: ' + g.pins.map(w => w.person.Name).join(', ') : first.person.Name + ' · ' + first.person.EmployeeID + ' · ' + FLAG_LABEL[flag]);
+    marker.on('popupopen', () => pin.classList.add('selected'));
+    marker.on('popupclose', () => { pin.classList.remove('selected'); if (n > 1) marker.setPopupContent(list()); });
+    g.pins.forEach(w => { workerMarkers[w.person.EmployeeID] = { open: () => { marker.openPopup(); show(w); } }; });
+  });
+}
+
 function render(r) {
   lastData = r;
   $('whoPill').textContent = r.employee.EmployeeID + ' ' + r.employee.Name;
@@ -518,7 +570,7 @@ function render(r) {
     else if (filter === 'ALL') missingList.push(p);
   });
 
-  workerMarkers = {};
+  workerMarkers = {}; workerPins = [];
   const boundsPts = [];
   if (initMap()) {
     map.invalidateSize();
@@ -544,7 +596,7 @@ function render(r) {
       });
     });
 
-    cameList.forEach((entry, index) => {
+    cameList.forEach(entry => {
       const gpsLogs = entry.logs.filter(l => l.lat != null && l.lng != null);
       if (!gpsLogs.length) return;
       const latest = gpsLogs[gpsLogs.length - 1];
@@ -562,21 +614,7 @@ function render(r) {
       }
       const worstFlag = entry.logs.some(l => l.flag === 'OutOfArea') ? 'OutOfArea'
         : entry.logs.some(l => l.flag === 'Late' || l.flag === 'EarlyLeave') ? 'Late' : 'OK';
-      const wIcon = L.divIcon({
-        className: '',
-        html: '<div class="pin-worker ' + (FLAG_CLASS[worstFlag] || 'ok') + '">' + safePinText(entry.person.EmployeeID) + '</div>',
-        iconSize: [36, 36],
-        iconAnchor: [18, 18], popupAnchor: [0, -16],
-      });
-      const marker = L.marker([latest.lat, latest.lng], { icon: wIcon, zIndexOffset: 300, riseOnHover: true })
-        .bindPopup(makeWorkerPopup(entry.person, entry.logs, latest, siteMap))
-        .addTo(overlayGroup);
-      const pin = marker.getElement();
-      pin.style.setProperty('--offset', -(index % 7) * 0.37 + 's');
-      pin.setAttribute('aria-label', entry.person.Name + ' · ' + entry.person.EmployeeID + ' · ' + FLAG_LABEL[worstFlag]);
-      marker.on('popupopen', () => pin.classList.add('selected'));
-      marker.on('popupclose', () => pin.classList.remove('selected'));
-      workerMarkers[entry.person.EmployeeID] = { marker: marker, latest: latest };
+      workerPins.push({ person: entry.person, latest: latest, flag: worstFlag, popup: () => makeWorkerPopup(entry.person, entry.logs, latest, siteMap) });
     });
 
     if (showRadius) radiusGroup.addTo(map); else map.removeLayer(radiusGroup);
@@ -584,6 +622,7 @@ function render(r) {
       lastBounds = L.latLngBounds(boundsPts);
       map.fitBounds(lastBounds, { padding: [36, 36], maxZoom: 16 });
     }
+    drawWorkers(true);
   }
 
   const flaggedCount = cameList.filter(e => e.logs.some(l => l.flag && l.flag !== 'OK')).length;
@@ -617,12 +656,12 @@ function render(r) {
           el('div', '', '', tagEls),
         ]);
         b.onclick = () => {
-          const hit = workerMarkers[p.EmployeeID];
-          if (hit && map) {
+          const pin = workerPins.find(w => w.person.EmployeeID === p.EmployeeID);
+          if (pin && map) {
             const motion = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             document.querySelector('.map-wrap').scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'center' });
-            map.setView([hit.latest.lat, hit.latest.lng], 16, { animate: false }); // ถ้าเลื่อนแบบมีแอนิเมชัน กล่องข้อมูลคำนวณที่เก่าแล้วล้นขอบบน
-            hit.marker.openPopup();
+            map.setView([pin.latest.lat, pin.latest.lng], 16, { animate: false }); // ถ้าเลื่อนแบบมีแอนิเมชัน กล่องข้อมูลคำนวณที่เก่าแล้วล้นขอบบน
+            workerMarkers[p.EmployeeID].open(); // อ่านหลังซูม: กลุ่มหมุดอาจเปลี่ยน
           }
         };
         return b;
