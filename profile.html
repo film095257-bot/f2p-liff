@@ -363,7 +363,7 @@ function render(r) {
   const row = (label, value, note) => el('div', 'item', '', [el('div', 'line', '', [el('span', '', label), el('b', '', value)]), ...(note ? [el('div', 'muted', note)] : [])]);
   $('rows').replaceChildren(
     row('มาครบ', r.complete + ' วัน', 'มีทั้งเวลาถึงและออก จากวันที่มาทั้งหมด ' + r.days + ' วัน'),
-    row('มาสาย', r.late + ' ครั้ง', r.latePending ? 'แจ้งถึงช้าไว้ รอแอดมินตัดสินอีก ' + r.latePending + ' ครั้ง' : ''),
+    row('มาสาย', r.late + ' ครั้ง', r.latePending ? 'รอแอดมินตัดสินอีก ' + r.latePending + ' ครั้ง' : ''),
     row('ลา', r.leave + ' วัน', r.leavePending ? 'รออนุมัติอีก ' + r.leavePending + ' วัน' : ''),
     row('ชั่วโมง OT', Math.floor(r.otMinutes / 60) + ' ชม. ' + r.otMinutes % 60 + ' นาที', r.otOpen ? 'ยังไม่รวมรอบที่ไม่ได้กดออก' : ''),
     row('ลืมกดออกจากหน้างาน', r.noOut + ' ครั้ง'),

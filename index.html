@@ -488,6 +488,7 @@ let pos = null, photoBase64 = null, idToken = null;
 // today = สถานะของวันนี้จากเซิร์ฟเวอร์ ปิดหน้าแล้วเปิดใหม่ก็ต่อจากขั้นเดิม
 let today = { date: '', office: '', open: null, visits: [] };
 let arriveBy = {}, latePhoto = null; // เวลาต้องถึงของแต่ละหน้างาน, รูปหลักฐานที่จะส่ง
+let pressed = null; // เวลาและพิกัดที่กดครั้งแรก ใช้เมื่อส่งไม่สำเร็จแล้วกดซ้ำ
 let skipOffice = false, busy = false, requestId = '', shots = [], uploading = false, resizing = 0;
 
 // แสดงข้อความด้วย textContent เสมอ (กันข้อความจากเซิร์ฟเวอร์กลายเป็น HTML)
@@ -592,7 +593,7 @@ function setToday(t) {
   const moved = key(today) !== key(t);
   today = t;
   // ขั้นเปลี่ยนแล้ว: ห้ามใช้รูปหรือรหัสคำขอของขั้นก่อน
-  if (moved) { shots = []; $('shotList').replaceChildren(); photoBase64 = null; $('photo').value = ''; requestId = ''; }
+  if (moved) { shots = []; $('shotList').replaceChildren(); photoBase64 = null; $('photo').value = ''; requestId = ''; pressed = null; }
   render();
 }
 
@@ -777,7 +778,7 @@ function openSheet(type, r) {
   $('rSite').textContent = type === 'Office' ? 'ออฟฟิศ' : r.projectId + ' ' + r.projectName;
   $('rTime').textContent = r.timestamp.slice(11, 16) + ' น.';
   $('rDist').textContent = r.distanceM + ' ม. (รัศมี ' + r.radiusM + ' ม.)';
-  const noticed = type === 'In' && r.today.visits.length === 1 && { Pending: 'ถึงช้า รอแอดมินตัดสิน', Excused: 'ถึงช้า แอดมินไม่นับสาย' }[r.today.siteLate];
+  const noticed = { Pending: 'รอแอดมินตัดสินว่าสายไหม', Excused: 'แอดมินไม่นับสาย' }[type === 'Office' ? r.today.officeState : type === 'In' && r.today.visits.length === 1 && r.today.siteLate];
   $('rFlag').textContent = r.flag === 'OK' && noticed || { OK: 'ปกติ', Late: 'มาสาย', OutOfArea: 'อยู่นอกพื้นที่' }[r.flag] || r.flag;
   $('backdrop').classList.add('open');
 }
@@ -804,6 +805,7 @@ async function press(type, extra) {
   if (busy) return;
   const moving = extra && extra.reasonType !== 'NoPhoto'; // เปลี่ยนหน้างานไม่ต้องมีรูป
   if (!photoBase64 && !moving) return status(type === 'Out' ? 'ถ่ายรูปตัวเองก่อนออกงาน' : 'ถ่ายรูปยืนยันก่อน', 'warn');
+  const tapped = new Date(), projectId = type === 'Office' ? '' : type === 'Out' ? today.open.projectId : $('project').value;
   busy = true; render(); // กันกดซ้ำ
   try {
     // อ่าน GPS ใหม่ทุกครั้งที่กด: ถ้าเปิดหน้าค้างไว้ พิกัดตอนเปิดหน้าอาจเป็นที่อื่นแล้ว
@@ -811,16 +813,17 @@ async function press(type, extra) {
     if (!await readGps()) return status('อ่าน GPS ไม่ได้ เปิด Location ให้ LINE แล้วกดใหม่', 'warn');
     status('กำลังบันทึก...');
     requestId = requestId || newId(); // กดซ้ำหลังเน็ตหลุดใช้รหัสเดิม เซิร์ฟเวอร์จะไม่บันทึกซ้ำ
-    const r = await api('checkin', Object.assign({ type, requestId, lat: pos.lat, lng: pos.lng,
-      projectId: type === 'Office' ? '' : type === 'Out' ? today.open.projectId : $('project').value,
+    if (!pressed || pressed.key !== type + projectId) pressed = { key: type + projectId, at: tapped.toISOString(), lat: pos.lat, lng: pos.lng };
+    const r = await api('checkin', Object.assign({ type, requestId, lat: pos.lat, lng: pos.lng, projectId,
+      pressedAt: pressed.at, pressedLat: pressed.lat, pressedLng: pressed.lng,
       photoBase64: photoBase64 || '' }, extra));
     if (!r.ok) { await refresh(); return status(r.message, 'warn'); }
     status('');
-    $('photo').value = ''; photoBase64 = null; requestId = '';
+    $('photo').value = ''; photoBase64 = null; requestId = ''; pressed = null;
     setToday(r.today);
     openSheet(type, r);
   } catch (e) {
-    status('ส่งข้อมูลไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่', 'warn');
+    status('ส่งข้อมูลไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดใหม่ อย่าปิดหน้านี้\nระบบจำเวลาที่กดครั้งแรกไว้ (' + (pressed ? new Date(pressed.at) : tapped).toLocaleTimeString('th-TH-u-nu-latn', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' }) + ' น.)', 'warn');
   } finally {
     busy = false; render();
   }
