@@ -95,8 +95,8 @@
   .hint { font-size: 15px; color: var(--muted-fg); text-align: center; padding: 4px 10px 8px; }
 
   /* แผ่นผลลัพธ์เลื่อนขึ้นจากด้านล่าง */
-  .backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; opacity: 0; pointer-events: none; transition: opacity .25s; }
-  .backdrop.open { opacity: 1; pointer-events: auto; }
+  .backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s, visibility .25s; }
+  .backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
   .sheet { width: 100%; max-width: 460px; background: var(--card); border-radius: 16px 16px 0 0; padding: 12px 20px calc(22px + env(safe-area-inset-bottom)); transform: translateY(100%); transition: transform .35s cubic-bezier(.16,1,.3,1); text-align: center; }
   .backdrop.open .sheet { transform: none; }
   .handle { width: 40px; height: 4px; border-radius: 99px; background: var(--input); margin: 0 auto 18px; }
@@ -263,6 +263,7 @@ button:active:not(:disabled),a.btn:active{transform:scale(.975)}
 .sub-actions { display:flex; flex-direction:column; gap:8px; margin-top:10px }
 .sub-actions .btn, .btn.light { background:var(--card); color:var(--foreground); border:1px solid var(--input); min-height:50px; font-size:15px }
 .actions.one { grid-template-columns:1fr }
+.where + p { margin:8px 0 0; font-size:13px; color:var(--muted-fg) }
 .where { font-weight:700; font-size:16px }
 .where small { display:block; font-weight:500; color:var(--muted-fg); font-size:13px }
 .visit { display:flex; justify-content:space-between; gap:12px; padding:9px 0; border-top:1px solid var(--border); font-size:14px }
@@ -351,6 +352,7 @@ button:active:not(:disabled),a.btn:active{transform:scale(.975)}
         <div class="step-head"><div class="step-label"><span class="badge" id="badge1">1</span><span id="siteTitle">เลือกหน้างาน</span></div></div>
         <select id="project" aria-label="หน้างาน"></select>
         <div class="where" id="where" hidden></div>
+        <p id="siteHint" aria-live="polite" hidden></p>
       </section>
 
       <section class="card active" id="step2">
@@ -487,6 +489,7 @@ const $ = id => document.getElementById(id);
 let pos = null, photoBase64 = null, idToken = null;
 // today = สถานะของวันนี้จากเซิร์ฟเวอร์ ปิดหน้าแล้วเปิดใหม่ก็ต่อจากขั้นเดิม
 let today = { date: '', office: '', open: null, visits: [] };
+let sites = [], office = null, workStart = '', chosen = false, near = null; // chosen = ช่างเลือกเอง GPS ต้องไม่เปลี่ยนให้, near = หน้างานที่ GPS เลือก
 let arriveBy = {}, latePhoto = null; // เวลาต้องถึงของแต่ละหน้างาน, รูปหลักฐานที่จะส่ง
 let pressed = null; // เวลาและพิกัดที่กดครั้งแรก ใช้เมื่อส่งไม่สำเร็จแล้วกดซ้ำ
 let skipOffice = false, busy = false, requestId = '', shots = [], uploading = false, resizing = 0;
@@ -529,6 +532,8 @@ const el = (tag, className, text, kids) => { const e = document.createElement(ta
 
 // เวลาต้องถึงใช้กับหน้างานแรกของวัน ไม่ใช้กับ OT
 const beforeFirst = () => !today.visits.length && !today.ot;
+// ไม่ได้เข้าออฟฟิศ = ต้องถึงภายในเวลาเข้างานด้วย (เกณฑ์เดียวกับ siteLate_ ในเซิร์ฟเวอร์)
+const dueAt = id => (!today.office && workStart && workStart < arriveBy[id] ? workStart : arriveBy[id]);
 const NOTICE = { Pending: 'รอแอดมินตัดสิน', Counted: 'แอดมินนับว่าสาย', Excused: 'แอดมินไม่นับสาย' };
 
 const TEXT = {
@@ -547,6 +552,9 @@ function render() {
   $('siteCard').hidden = m === 'office';
   $('siteTitle').textContent = leave ? 'กำลังอยู่ที่หน้างาน' : 'เลือกหน้างาน';
   $('project').hidden = leave; $('where').hidden = !leave;
+  const picked = m === 'arrive' && near && near.id === $('project').value;
+  $('siteHint').hidden = !picked;
+  $('siteHint').textContent = picked ? 'GPS เลือกให้ · ห่าง ' + near.m + ' ม. ถ้าไม่ใช่ เปลี่ยนได้' : '';
   if (leave) $('where').replaceChildren(today.open.projectId + ' ' + today.open.projectName, el('small', '', 'ถึงเมื่อ ' + today.open.since + ' น.'));
 
   $('progressCard').hidden = !leave;
@@ -567,7 +575,7 @@ function render() {
   $('pressTitle').textContent = 'กดลงเวลา';
   $('step3').className = 'card' + (has && (!leave || sentShots()) ? ' active' : '');
   $('btnMain').replaceChildren(t.press, el('small', '', sending ? 'กำลังส่งรูป...' : leave && !has ? 'ถ่ายรูปตัวเองก่อน' : leave && !sentShots() ? 'เพิ่มรูปความคืบหน้าก่อน' : noSite ? 'ยังไม่มีหน้างาน ติดต่อแอดมิน'
-    : m === 'arrive' && beforeFirst() ? 'ต้องถึงภายใน ' + arriveBy[$('project').value] + ' น.' : t.small));
+    : m === 'arrive' && beforeFirst() ? 'ต้องถึงภายใน ' + dueAt($('project').value) + ' น.' : t.small));
   $('btnMain').disabled = busy || sending || noSite || !has || (leave && (!sentShots() || failed > 0));
   $('btnNoPhoto').hidden = !leave; $('btnChange').hidden = !leave || !SHOW_CHANGE;
   $('btnNoPhoto').disabled = $('btnChange').disabled = busy || sending;
@@ -593,7 +601,7 @@ function setToday(t) {
   const moved = key(today) !== key(t);
   today = t;
   // ขั้นเปลี่ยนแล้ว: ห้ามใช้รูปหรือรหัสคำขอของขั้นก่อน
-  if (moved) { shots = []; $('shotList').replaceChildren(); photoBase64 = null; $('photo').value = ''; requestId = ''; pressed = null; }
+  if (moved) { shots = []; $('shotList').replaceChildren(); photoBase64 = null; $('photo').value = ''; requestId = ''; pressed = null; chosen = false; near = null; }
   render();
 }
 
@@ -624,12 +632,14 @@ async function shotTime(file) {
   } catch (e) { return ''; }
 }
 
+// ข้อความของเบราว์เซอร์เป็นอังกฤษ (Failed to fetch) ช่างอ่านไม่เข้าใจ แสดงเฉพาะข้อความจากระบบเรา
+const thaiOnly = m => (/[ก-๙]/.test(m) ? '\n' + m : '');
 // ส่งรูปความคืบหน้าทีละรูป รูปที่ส่งไม่ผ่านกดส่งซ้ำได้โดยไม่เกิดรูปซ้ำ (key เดิม)
 async function sendShots() {
   if (uploading) return;
   uploading = true; render();
   const list = shots;
-  let shot, problem = '';
+  let shot, problem = '', failed = false;
   while (list === shots && today.open && (shot = list.find(p => !p.sent && !p.failed))) {
     try {
       const r = await api('visitPhoto', { projectId: today.open.projectId, photoKey: shot.key, shotAt: shot.at, photoBase64: shot.data });
@@ -639,12 +649,12 @@ async function sendShots() {
       today.open.photos = r.photos;
     } catch (e) {
       shot.failed = true; shot.note.textContent = 'ส่งไม่ผ่าน';
-      problem = e.message;
+      problem = e.message; failed = true;
     }
     render();
   }
   uploading = false; render();
-  if (problem) status('ส่งรูปไม่สำเร็จบางรูป ตรวจอินเทอร์เน็ตแล้วกด "ส่งรูปที่ค้างอีกครั้ง"\n' + problem, 'warn');
+  if (failed) status('ส่งรูปไม่สำเร็จบางรูป ตรวจอินเทอร์เน็ตแล้วกด "ส่งรูปที่ค้างอีกครั้ง"' + thaiOnly(problem), 'warn');
 }
 
 $('shots').onchange = async () => {
@@ -731,6 +741,21 @@ function readGps(precise = true) {
   });
 }
 
+// ระยะจากจุดที่ใกล้สุดของที่นั้น เป็นเมตร (ระยะสั้นคิดแบบพื้นราบได้)
+const metersTo = (place, at) => Math.round(Math.min(...place.points.map(q => Math.hypot(q[0] - at.lat, (q[1] - at.lng) * Math.cos(at.lat * Math.PI / 180)) * 111195)));
+// อยู่ในรัศมีหน้างาน = เลือกหน้างานที่ใกล้สุดให้ และข้ามขั้นออฟฟิศถ้าไม่ได้อยู่ที่ออฟฟิศ ช่างยังต้องถ่ายรูปและกดเอง
+async function pickSite() {
+  const at = await readGps();
+  if (!at || busy || chosen || photoBase64 || resizing || requestId || mode() === 'leave') return;
+  const best = sites.map(p => ({ id: p.ProjectID, m: metersTo(p, at), r: p.radius })).filter(x => x.m <= x.r).sort((a, b) => a.m - b.m)[0];
+  near = best || null;
+  if (best) {
+    $('project').value = best.id;
+    if (mode() === 'office' && !(office && metersTo(office, at) <= office.radius)) skipOffice = true;
+  }
+  render();
+}
+
 // ลืมลงเวลาในเดือนนี้ เห็นเฉพาะของตัวเอง
 function showWarnings(w) {
   const line = (days, text) => (days.length ? [text + ' ' + days.length + ' ครั้ง (' + days.map(d => d.slice(8) + '/' + d.slice(5, 7)).join(', ') + ')'] : []);
@@ -749,6 +774,7 @@ function showCheckin(r) {
   $('mapLink').hidden = false;
   $('project').length = 0;
   $('lateSite').length = 0;
+  sites = r.projects.filter(p => p.points && p.points.length); office = r.office; workStart = r.workStart;
   r.projects.forEach(p => {
     arriveBy[p.ProjectID] = p.arriveBy;
     ['project', 'lateSite'].forEach(id => $(id).add(new Option(p.ProjectID + ' ' + p.ProjectName, p.ProjectID)));
@@ -757,7 +783,7 @@ function showCheckin(r) {
   status(r.projects.length ? '' : 'ยังไม่มีหน้างานที่ได้รับมอบหมายวันนี้ ติดต่อแอดมิน', 'warn');
   showWarnings(r.warnings);
   setToday(r.today);
-  readGps();
+  pickSite();
 }
 
 // ผลจาก me/register: เข้าหน้าลงเวลา รอแอดมินอนุมัติ หรือยังไม่ลงทะเบียน
@@ -810,11 +836,12 @@ async function press(type, extra) {
   try {
     // อ่าน GPS ใหม่ทุกครั้งที่กด: ถ้าเปิดหน้าค้างไว้ พิกัดตอนเปิดหน้าอาจเป็นที่อื่นแล้ว
     status('กำลังอ่าน GPS...');
-    if (!await readGps()) return status('อ่าน GPS ไม่ได้ เปิด Location ให้ LINE แล้วกดใหม่', 'warn');
+    const at = await readGps(); // เก็บไว้เอง: pickSite อาจอ่าน GPS ซ้อนแล้วล้าง pos
+    if (!at) return status('อ่าน GPS ไม่ได้ เปิด Location ให้ LINE แล้วกดใหม่', 'warn');
     status('กำลังบันทึก...');
     requestId = requestId || newId(); // กดซ้ำหลังเน็ตหลุดใช้รหัสเดิม เซิร์ฟเวอร์จะไม่บันทึกซ้ำ
-    if (!pressed || pressed.key !== type + projectId) pressed = { key: type + projectId, at: tapped.toISOString(), lat: pos.lat, lng: pos.lng };
-    const r = await api('checkin', Object.assign({ type, requestId, lat: pos.lat, lng: pos.lng, projectId,
+    if (!pressed || pressed.key !== type + projectId) pressed = { key: type + projectId, at: tapped.toISOString(), lat: at.lat, lng: at.lng };
+    const r = await api('checkin', Object.assign({ type, requestId, lat: at.lat, lng: at.lng, projectId,
       pressedAt: pressed.at, pressedLat: pressed.lat, pressedLng: pressed.lng,
       photoBase64: photoBase64 || '' }, extra));
     if (!r.ok) { await refresh(); return status(r.message, 'warn'); }
@@ -831,8 +858,8 @@ async function press(type, extra) {
 $('btnMain').onclick = () => press({ office: 'Office', arrive: 'In', leave: 'Out' }[mode()]);
 const goTo = skip => { skipOffice = skip; photoBase64 = null; requestId = ''; $('photo').value = ''; status(''); render(); };
 $('btnSkip').onclick = () => goTo(true);
-$('btnOffice').onclick = () => goTo(false); // กดข้ามผิด กลับไปเช็กออฟฟิศได้ถ้ายังไม่ได้ไปหน้างาน
-$('project').onchange = () => { requestId = ''; render(); };
+$('btnOffice').onclick = () => { chosen = true; goTo(false); }; // กดข้ามผิด กลับไปเช็กออฟฟิศได้ถ้ายังไม่ได้ไปหน้างาน
+$('project').onchange = () => { chosen = true; requestId = ''; render(); };
 
 const closeAsk = () => $('ask').classList.remove('open');
 function ask(kind) {
@@ -887,7 +914,8 @@ $('btnSendLate').onclick = async () => {
 // เปิดค้างข้ามวันแล้วกลับมา: ดึงสถานะของวันใหม่
 document.addEventListener('visibilitychange', () => {
   const now = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
-  if (!document.hidden && !busy && today.date && today.date !== now) { skipOffice = false; refresh(); }
+  if (!document.hidden && !busy && today.date && today.date !== now) { skipOffice = chosen = false; refresh().then(pickSite); }
+  else if (!document.hidden && today.date && mode() !== 'leave') pickSite(); // ล็อกจอระหว่างเดินทาง กลับมาเปิดที่หน้างาน
 });
 
 $('btnRegister').onclick = async () => {
@@ -923,7 +951,11 @@ $('btnRegister').onclick = async () => {
     if (!r.ok) return status(r.message, 'warn');
     enter(r);
   } catch (e) {
-    status('เปิดไม่สำเร็จ: ' + e.message + '\nปิดหน้านี้แล้วเปิดใหม่จาก LINE', 'warn');
+    // e.code = ข้อผิดพลาดจาก LINE ต้องเห็นรหัสไว้แจ้งแอดมิน นอกนั้นคือต่อระบบไม่ได้
+    status('เปิดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดโหลดใหม่\nถ้ายังไม่ได้ ปิดหน้านี้แล้วเปิดใหม่จาก LINE' + (e.code ? '\n(' + e.code + ')' : ''), 'warn');
+    const again = document.createElement('button');
+    again.type = 'button'; again.className = 'btn'; again.textContent = 'โหลดใหม่'; again.onclick = () => location.reload();
+    $('status').after(again);
   } finally {
     document.getElementById('f2pLoad').classList.add('ready');
   }

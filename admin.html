@@ -592,6 +592,7 @@ function pointRow(p, first) {
   return box;
 }
 
+let unsaved = null; // ฟังก์ชันที่ตอบว่าฟอร์มหน้างานแก้ค้างอยู่ไหม null = ไม่ได้เปิดฟอร์ม
 function openSite(r, s) {
   const back = el('button', 'light', '← กลับ ไม่บันทึก'), save = el('button', '', 'บันทึก'), more = el('button', 'light', '+ เพิ่มจุดลงเวลา');
   const field = (label, input) => { input.setAttribute('aria-label', label); return [el('label', 'field', label), input]; };
@@ -604,15 +605,18 @@ function openSite(r, s) {
   const points = el('div', '', '', (s.points.length ? s.points : [{}]).map((p, i) => pointRow(p, !i)));
   more.onclick = () => points.append(pointRow({}));
   const checks = r.people.map(p => { const c = el('input', ''); c.type = 'checkbox'; c.value = p.EmployeeID; c.checked = s.workers.indexOf(p.EmployeeID) >= 0; return c; });
+  const form = () => ({ name: name.value, address: address.value, radius: radius.value, arriveBy: arrive.value, lateGrace: grace.value, status: stat.value,
+    points: Array.from(points.children).map(b => b.read()), workers: checks.filter(c => c.checked).map(c => c.value) });
+  const start = JSON.stringify(form());
+  unsaved = () => JSON.stringify(form()) !== start;
   back.onclick = () => load();
   save.onclick = async () => {
     const mine = seq;
     save.disabled = true; status('กำลังบันทึก...');
     try {
-      const x = await api('adminSaveSite', { projectId: s.ProjectID, rev: s.rev, name: name.value, address: address.value, radius: radius.value, arriveBy: arrive.value, lateGrace: grace.value, status: stat.value,
-        points: Array.from(points.children).map(b => b.read()), workers: checks.filter(c => c.checked).map(c => c.value) });
+      const x = await api('adminSaveSite', Object.assign({ projectId: s.ProjectID, rev: s.rev }, form()));
       if (mine !== seq) return; // เปลี่ยนแท็บไปแล้ว
-      if (x.ok) { $('view').replaceChildren(...renderSites(x)); $('btnReload').hidden = false; }
+      if (x.ok) { unsaved = null; $('view').replaceChildren(...renderSites(x)); $('btnReload').hidden = false; }
       status(x.ok ? 'บันทึก ' + x.savedId + ' แล้ว' : x.message, x.ok ? '' : 'warn');
     } catch (e) {
       if (mine === seq) status('ส่งข้อมูลไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดบันทึกอีกครั้ง', 'warn');
@@ -711,7 +715,7 @@ async function load(get) {
   const mine = ++seq, v = VIEWS[person ? 'person' : tab]; // seq: คำตอบของแท็บที่ออกไปแล้วต้องไม่ทับแท็บใหม่
   Array.from($('tabs').children).forEach(b => b.setAttribute('aria-pressed', b.dataset.tab === tab));
   $('date').hidden = !v.date; $('btnReload').hidden = true;
-  $('view').replaceChildren();
+  unsaved = null; $('view').replaceChildren();
   status('กำลังโหลด...'); $('status').classList.add('fetching');
   try {
     const r = await (get || v.get)();
@@ -726,9 +730,10 @@ async function load(get) {
     if (mine === seq) $('btnReload').hidden = false;
   }
 }
-$('tabs').onclick = e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; person = null; dayFilter = ''; load(); } };
+$('tabs').onclick = e => { if (e.target.dataset.tab && (!unsaved || !unsaved() || confirm('ข้อมูลหน้างานที่แก้ยังไม่ได้บันทึก ออกโดยไม่บันทึกไหม?'))) { tab = e.target.dataset.tab; person = null; dayFilter = ''; load(); } };
 $('date').onchange = () => load();
 $('btnReload').onclick = () => load();
+addEventListener('beforeunload', e => { if (unsaved && unsaved()) e.preventDefault(); }); // ออกไปหน้าอื่นทั้งที่แก้ค้าง
 
 (async () => {
   try {
@@ -737,7 +742,11 @@ $('btnReload').onclick = () => load();
     if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
     await load();
   } catch (e) {
-    status('เปิดไม่สำเร็จ: ' + e.message + '\nปิดหน้านี้แล้วเปิดใหม่จาก LINE', 'warn');
+    // e.code = ข้อผิดพลาดจาก LINE ต้องเห็นรหัสไว้แจ้งแอดมิน นอกนั้นคือต่อระบบไม่ได้
+    status('เปิดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดโหลดใหม่\nถ้ายังไม่ได้ ปิดหน้านี้แล้วเปิดใหม่จาก LINE' + (e.code ? '\n(' + e.code + ')' : ''), 'warn');
+    const again = document.createElement('button');
+    again.type = 'button'; again.className = 'btn'; again.textContent = 'โหลดใหม่'; again.onclick = () => location.reload();
+    $('status').after(again);
   } finally {
     document.getElementById('f2pLoad').classList.add('ready');
   }

@@ -351,7 +351,7 @@ $('photo').onchange = async () => {
     const photo = await faceJpeg(f), r = await api('profilePhoto', { photoBase64: photo });
     if (!r.ok) throw new Error(r.message);
     showFace(photo); status('บันทึกรูปโปรไฟล์แล้ว', 'ok');
-  } catch (e) { status('บันทึกรูปไม่สำเร็จ ลองใหม่\n' + e.message, 'warn'); }
+  } catch (e) { status('บันทึกรูปไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่' + (/[ก-๙]/.test(e.message) ? '\n' + e.message : ''), 'warn'); }
   $('photo').value = ''; $('btnPhoto').disabled = false;
 };
 
@@ -381,7 +381,11 @@ function render(r) {
     if (!r.ok) return status(r.message, 'warn');
     status(''); render(r);
   } catch (e) {
-    status('เปิดไม่สำเร็จ: ' + e.message + '\nปิดหน้านี้แล้วเปิดใหม่จาก LINE', 'warn');
+    // e.code = ข้อผิดพลาดจาก LINE ต้องเห็นรหัสไว้แจ้งแอดมิน นอกนั้นคือต่อระบบไม่ได้
+    status('เปิดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดโหลดใหม่\nถ้ายังไม่ได้ ปิดหน้านี้แล้วเปิดใหม่จาก LINE' + (e.code ? '\n(' + e.code + ')' : ''), 'warn');
+    const again = document.createElement('button');
+    again.type = 'button'; again.className = 'btn'; again.textContent = 'โหลดใหม่'; again.onclick = () => location.reload();
+    $('status').after(again);
   } finally {
     document.getElementById('f2pLoad').classList.add('ready');
   }

@@ -767,7 +767,11 @@ $('btnFit').onclick = () => { if (map && lastBounds) map.fitBounds(lastBounds, {
     if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
     await load();
   } catch (e) {
-    status('เปิดไม่สำเร็จ: ' + e.message + '\nปิดหน้านี้แล้วเปิดใหม่จาก LINE', 'warn');
+    // e.code = ข้อผิดพลาดจาก LINE ต้องเห็นรหัสไว้แจ้งแอดมิน นอกนั้นคือต่อระบบไม่ได้
+    status('เปิดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดโหลดใหม่\nถ้ายังไม่ได้ ปิดหน้านี้แล้วเปิดใหม่จาก LINE' + (e.code ? '\n(' + e.code + ')' : ''), 'warn');
+    const again = document.createElement('button');
+    again.type = 'button'; again.className = 'btn'; again.textContent = 'โหลดใหม่'; again.onclick = () => location.reload();
+    $('status').after(again);
   } finally {
     document.getElementById('f2pLoad').classList.add('ready');
   }
