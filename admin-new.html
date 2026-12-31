@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="th" class="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eceff4">
+<title>F2P แอดมิน</title>
+<!-- ไอคอน: Lucide 1.98.0 https://lucide.dev
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+===
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0a0c12; --ink:#fff; --btn:#2b62ff; --mute:#aab2c2; --edge:#fff; --box:#151923; --off:#5b6273; --rule:#2b3040; --sel:#fff; --selink:#111318; --warn:#ffb020; --card:#fff; --shadow:none; --safe:env(safe-area-inset-bottom, 0px); }
+:root.sun, :root.light { --bg:#fff; --ink:#111318; --btn:#1f4fe0; --mute:#4a5260; --edge:#111318; --box:#fff; --off:#9aa3b2; --rule:#d3d8e1; --sel:#111318; --selink:#fff; --warn:#8a4b00; }
+:root.light:not(.sun) { --bg:#eceff4; --edge:#d3d9e3; --box:#f3f5f9; --shadow:0 7px 18px #26365c1f; }
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+[hidden] { display:none !important; }
+body { font:500 16px/1.4 Anuphan,"Noto Sans Thai",system-ui,sans-serif; background:var(--bg); color:var(--ink); -webkit-text-size-adjust:100%; overflow-wrap:anywhere; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; }
+button, a { font:inherit; color:inherit; background:none; border:0; text-decoration:none; cursor:pointer; touch-action:manipulation; }
+button:focus-visible, a:focus-visible, textarea:focus-visible, h1:focus-visible { outline:3px solid #ffb020; outline-offset:2px; }
+h1:focus { outline:0; }
+.i { flex:none; fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
+#testBar { position:sticky; top:0; z-index:6; padding:8px 12px; background:#b45309; color:#fff; font-size:14px; font-weight:600; text-align:center; }
+.head { display:flex; align-items:center; gap:12px; padding-top:16px; }
+.head h1 { flex:1; min-width:0; font-size:24px; line-height:1.25; }
+.round { width:48px; height:48px; flex:none; border-radius:50%; border:2px solid var(--edge); display:grid; place-items:center; }
+.round svg { stroke-width:3.2; }
+.light .round, .light #sun { background:#fff; box-shadow:var(--shadow); }
+#sun { display:flex; align-items:center; gap:8px; height:48px; padding:0 12px; border-radius:24px; border:2px solid var(--edge); font-size:17px; font-weight:600; flex:none; }
+.line { display:flex; align-items:center; justify-content:center; gap:8px; min-height:54px; padding:0 14px; border-radius:27px; border:2px solid var(--edge); font-size:20px; font-weight:600; }
+.bar { position:sticky; z-index:5; bottom:0; margin-top:auto; padding:14px 0 calc(16px + var(--safe)); background:linear-gradient(transparent,var(--bg) 14px); }
+.main { width:100%; min-height:74px; padding:0 30px; border-radius:37px; background:var(--btn); color:#fff; font-size:28px; font-weight:700; display:flex; align-items:center; justify-content:space-between; }
+.main.mid { justify-content:center; }
+.main:disabled { opacity:.6; cursor:wait; }
+.nav { display:flex; align-items:center; gap:8px; margin-top:14px; }
+.nav b { font-size:21px; text-align:center; flex:none; min-width:92px; }
+.nav .round { width:46px; height:46px; }
+.nav .round:disabled { opacity:.25; cursor:default; }
+.week, #days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin:0 -8px; text-align:center; }
+.week { font-size:16px; margin-top:4px; }
+#days > * { position:relative; z-index:0; display:grid; place-items:center; font-size:25px; font-weight:600; }
+#days > span { color:var(--off); font-weight:500; }
+#days > .on { color:#fff; font-weight:700; }
+#days > .on::before { content:""; position:absolute; z-index:-1; top:50%; left:0; right:0; height:44px; margin-top:-22px; background:var(--btn); }
+#days > .on.l::before { left:calc(50% - 22px); border-radius:22px 0 0 22px; }
+#days > .on.r::before { right:calc(50% - 22px); border-radius:0 22px 22px 0; }
+#days > .on.l.r::before { border-radius:22px; }
+.card { background:var(--card); box-shadow:var(--shadow); border-radius:28px; margin-top:7vh; padding:32px 20px; text-align:center; }
+.sun .card { border:2px solid var(--edge); }
+.dot { width:68px; height:68px; margin:0 auto 14px; border-radius:50%; display:grid; place-items:center; background:var(--btn); color:#fff; }
+.card h1 { font-size:27px; }
+.card p { font-size:18px; color:var(--mute); white-space:pre-line; margin-top:6px; }
+.card small { display:block; font-size:14px; color:var(--mute); margin-top:10px; }
+.card .line { margin:18px auto 0; padding:0 28px; border-color:var(--ink); }
+.f2p-load { position:fixed; inset:0; z-index:10; background:var(--bg); display:grid; place-items:center; text-align:center; transition:opacity .3s,visibility .3s; }
+.f2p-load.ready { opacity:0; visibility:hidden; pointer-events:none; }
+.f2p-load strong { display:block; font-size:40px; line-height:1.3; }
+.f2p-load i { display:block; width:200px; height:6px; margin-top:16px; border-radius:3px; background:linear-gradient(90deg,var(--rule) 25%,var(--btn) 50%,var(--rule) 75%); background-size:250% 100%; animation:scan 1.25s linear infinite; }
+@keyframes scan { from { background-position:130% 0 } to { background-position:-30% 0 } }
+button:active:not(:disabled), a:active { transform:scale(.97); }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+
+/* ===== แอดมิน ===== */
+#page { flex:1; display:flex; flex-direction:column; width:100%; max-width:460px; margin:0 auto; padding:0 16px; }
+#title, #sub { display:block; } #sub { font-size:16px; font-weight:500; color:var(--mute); }
+#date { display:flex; align-items:center; gap:8px; flex:none; height:48px; padding:0 16px 0 13px; border-radius:24px; border:2px solid var(--edge); font-size:17px; font-weight:700; }
+#date:disabled { opacity:.55; }
+#status { display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; padding:8px 14px; border-radius:18px; background:#ffb020; color:#111318; font-weight:600; }
+#status.calm { background:none; color:var(--ink); padding-left:4px; }
+#retry { min-height:44px; padding:0 16px; border-radius:22px; background:#111318; color:#fff; font-weight:700; }
+#view { flex:1; display:flex; flex-direction:column; padding-bottom:calc(16px + var(--safe)); } #view.barred { padding-bottom:0; }
+#fresh { align-self:center; display:flex; align-items:center; gap:8px; min-height:48px; padding:0 14px; font-size:16px; color:var(--mute); }
+
+/* หน้าแรก */
+.wait { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:124px; margin-top:18px; padding:16px 16px 16px 20px; border-radius:30px; background:#0a0c12; color:#fff; font-size:20px; }
+.wait p { white-space:nowrap; } .wait p b { font-size:66px; line-height:1; margin-right:9px; font-variant-numeric:tabular-nums; } .wait .main { width:auto; min-height:58px; padding:0 22px; font-size:21px; line-height:1.2; background:#2b62ff; }
+.wait .dot { flex:none; width:52px; height:52px; margin:0; background:#2b62ff; } .wait .done { flex:1; font-size:18px; } .wait .done b { display:block; font-size:24px; }
+.tiles { flex:1; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(100px,1fr); max-height:570px; gap:10px; margin-top:14px; }
+.tile { position:relative; display:flex; flex-direction:column; justify-content:center; padding:8px 16px; border-radius:24px; border:2px solid transparent; background:var(--card); box-shadow:var(--shadow); text-align:left; }
+.sun .tile { border-color:var(--edge); } .tile > b { font-size:21px; line-height:1.3; } .tile > small { font-size:15px; color:var(--mute); }
+.tile > strong { position:absolute; right:18px; top:calc(50% - 45px); font-size:34px; line-height:1.2; font-variant-numeric:tabular-nums; } .tile > strong.todo { color:var(--btn); } .tile > .go { position:absolute; right:18px; top:calc(50% - 33px); }
+.go { width:11px; height:18px; stroke-width:2.8; }
+
+/* ลงเวลาและประวัติ: --a ชื่อ, --b เวลา, ตรงกลางคือแถบ 07:30 ถึง 17:30 */
+.cuts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin-top:16px; }
+.cuts button { min-height:86px; padding:4px 1px; border-radius:24px; border:2px solid var(--edge); font-size:16px; line-height:1.3; } .cuts b { display:block; font-size:34px; line-height:1.2; font-variant-numeric:tabular-nums; }
+.cuts [aria-pressed=true] { background:var(--sel); color:var(--selink); border-color:var(--sel); }
+.say { padding:14px 4px 0; font-size:18px; }
+.rows { --a:84px; --b:98px; position:relative; margin-top:10px; padding-top:24px; flex:1; } .rows.plain { padding-top:0; }
+.hours { position:absolute; top:0; bottom:0; left:calc(var(--a) + 8px); right:calc(var(--b) + 8px); } .hours i { position:absolute; top:22px; bottom:0; width:1px; background:var(--rule); } .hours span { position:absolute; top:0; transform:translateX(-50%); font-size:15px; white-space:nowrap; }
+.month { position:relative; padding:12px 4px 2px; font-size:17px; background:var(--bg); }
+.row { position:relative; display:grid; grid-template-columns:var(--a) minmax(0,1fr) var(--b); column-gap:8px; width:100%; min-height:60px; padding:6px 0; text-align:left; grid-template-rows:auto 1fr; align-items:start; }
+.row .who { grid-row:1 / 3; padding-left:4px; line-height:1.25; } .row .who b, .row .who small { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:3; overflow:hidden; font-size:18px; } .row .who small { -webkit-line-clamp:2; font-size:15px; color:var(--mute); }
+.track { position:relative; height:26px; } .track i { position:absolute; top:5px; height:16px; min-width:16px; border-radius:8px; background:var(--btn); } .track i.way { top:11px; height:4px; min-width:0; border-radius:2px; opacity:.55; } .track i.now::after { content:""; position:absolute; right:4px; top:4.500px; width:7px; height:7px; border-radius:50%; background:#fff; }
+.track i.at { width:16px; margin-left:-8px; background:var(--bg); border:4px solid var(--btn); }
+.time { justify-self:end; display:flex; align-items:center; gap:7px; min-height:28px; padding-right:4px; font-size:20px; font-weight:700; font-variant-numeric:tabular-nums; } .time.warn { padding:0 13px 0 10px; border-radius:15px; background:#ffb020; color:#111318; font-size:18px; }
+.tags { display:flex; flex-wrap:wrap; gap:4px 6px; } .row .tags { grid-column:2 / 4; margin-left:-8px; } .tag { padding:1px 10px; border-radius:12px; background:#ffb020; color:#111318; font-size:14.500px; font-weight:700; line-height:1.5; } .tag.ot { background:var(--btn); color:#fff; }
+.row.plain { grid-template-columns:minmax(0,1fr) auto; grid-template-rows:none; align-items:center; align-content:center; padding:8px 4px; border-bottom:1px solid var(--rule); font-size:18px; } .row.plain > b { font-size:19px; } .row.plain .tags { grid-column:1 / 3; margin:2px 0 0; }
+.bar .line { width:100%; min-height:58px; background:var(--bg); }
+
+/* วันเดียวของคนเดียว */
+.place { display:grid; grid-template-columns:24px minmax(0,1fr) auto; gap:0 12px; align-items:center; padding:14px 4px; border-top:1px solid var(--rule); font-size:20px; } .place:first-child { border:0; } .place > span { text-align:right; font-weight:700; font-variant-numeric:tabular-nums; }
+.place > .tags, .place > p, .place > .shots { grid-column:1 / 4; margin-top:8px; } .place > p { font-size:18px; white-space:pre-line; } .place > p.mute { font-size:16px; color:var(--mute); }
+.shots { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 6px; }
+.shot { display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; font-size:14px; line-height:1.35; text-align:center; min-width:0; } .shot > span { display:grid; place-items:center; aspect-ratio:1; margin-bottom:5px; border-radius:16px; overflow:hidden; background:#dfe4ec; color:#111318; font-size:15px; font-weight:600; } .shot img { width:100%; height:100%; object-fit:cover; display:block; }
+.shot b, .shot small { display:block; font-size:14px; } .shot small { color:var(--mute); } .shot.early > span { outline:3px solid #ffb020; outline-offset:-1px; } .shot.early b { color:#8a4b00; }
+#big { flex:1; width:100%; min-height:0; max-height:72vh; margin-top:16px; object-fit:contain; border-radius:16px; } .cap { padding:12px 4px; text-align:center; font-size:17px; white-space:pre-line; }
+
+/* เลือกวันที่ */
+#view .nav { justify-content:space-between; margin:26px 0 12px; } #view .nav b { font-size:23px; } #view .nav .round:disabled { opacity:.35; }
+#days { grid-auto-rows:clamp(44px,calc((100svh - 330px)/6),66px); } #days button { min-width:44px; }
+.two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; } .two .main { justify-content:center; padding:0 10px; font-size:23px; } .main.edge { background:none; border:2px solid var(--edge); color:var(--ink); }
+#gate { flex:1; flex-direction:column; width:100%; max-width:460px; margin:0 auto; padding:0 16px; display:flex; }
+@media (max-width:359px) { .rows { --a:70px; --b:88px; } .wait .main { padding:0 14px; font-size:18px; } .wait p b { font-size:50px; } .cuts button { font-size:14px; } .cuts b { font-size:29px; } .tile > strong { font-size:28px; } #date { padding:0 11px; font-size:16px; } .time.warn { padding:0 9px 0 7px; font-size:17px; } .main { font-size:24px; } .bar .main:not(.mid) { padding:0 22px; } #days { margin:0 -10px; } #days button { min-width:0; } .place { font-size:18px; } }
+
+/* ปุ่มขวาบน แถบบอกเรื่องที่เท่าไร และแผ่นถามยืนยัน */
+#side { flex:none; min-height:46px; padding:0 16px; border-radius:23px; border:2px solid var(--edge); font-size:17px; font-weight:700; display:flex; align-items:center; gap:7px; }
+.light #side { background:#fff; border-color:#111318; }
+#status { position:sticky; top:8px; z-index:20; white-space:pre-line; } #status.calm { background:var(--bg); }
+.steps { display:flex; gap:6px; max-width:240px; } .steps i { flex:1; max-width:34px; height:8px; border-radius:4px; background:var(--rule); } .steps i.past { background:var(--btn); } .steps i.here { background:var(--ink); }
+.two .main:not(.edge) .i, .two .main.edge .i { flex:none; } .two .main { gap:9px; } .two .main:disabled { opacity:1; cursor:default; background:var(--rule); border:0; color:var(--ink); }
+.main.pick { background:var(--sel); color:var(--selink); }
+.hint { padding-bottom:10px; text-align:center; font-size:16px; } .hint.warn { color:var(--warn); font-weight:700; }
+#sheet { width:100%; max-width:460px; margin:auto auto 0; padding:26px 24px calc(18px + var(--safe)); border:0; border-radius:32px 32px 0 0; background:#fff; color:#111318; } #sheet::backdrop { background:rgba(10,12,18,.6); }
+#sheet h2 { font-size:24px; line-height:1.3; margin-bottom:6px; } #sheet p { font-size:18px; color:#4a5260; white-space:pre-line; overflow-wrap:anywhere; } #sheet .line { border-color:#111318; }
+#sheet .roles { display:grid; gap:8px; margin:12px 0; } #sheet .roles + p { font-size:16px; text-align:center; } #sheet [aria-pressed=true] { background:#111318; color:#fff; }
+.yn { display:grid; grid-template-columns:auto minmax(0,1fr); gap:10px; margin-top:20px; } .yn .line { min-height:66px; border-radius:33px; padding:0 24px; } .yn .main { min-height:66px; font-size:23px; padding:0 14px; background:#1f4fe0; }
+
+/* รายงาน การลา ปัญหา ผู้ใช้ ประวัติแก้ไข ตั้งค่า */
+.other { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:48px; margin-top:16px; padding:6px 16px 6px 20px; border-radius:24px; background:#ffb020; color:#111318; font-size:18px; font-weight:700; text-align:left; }
+.rep { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 12px; align-items:center; width:100%; padding:16px 4px 20px; text-align:left; } .rep > b { font-size:23px; line-height:1.3; } .rep > small { font-size:16px; color:var(--mute); } .rep > strong { font-size:36px; line-height:1.15; text-align:right; font-variant-numeric:tabular-nums; }
+.meter { grid-column:1 / 3; height:16px; margin-top:12px; border-radius:8px; background:var(--rule); overflow:hidden; } .meter i { display:block; height:100%; border-radius:8px; background:var(--btn); }
+.state { justify-self:end; display:inline-flex; align-items:center; gap:6px; font-size:16px; white-space:nowrap; } .state.todo { padding:2px 12px; border-radius:15px; background:var(--btn); color:#fff; font-weight:700; }
+.lv { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 10px; width:100%; padding:14px 4px; text-align:left; border-bottom:1px solid var(--rule); } .lv > b { font-size:20px; line-height:1.3; } .lv .kind { display:flex; align-items:center; gap:6px; font-size:17px; } .lv small { font-size:15px; } .lv small:last-child, .lv > small:nth-child(4) { text-align:right; } .lv .state { align-self:start; }
+.span { grid-column:1 / 3; position:relative; height:16px; margin:4px 0; } .span::before { content:""; position:absolute; inset:4px 0; border-radius:4px; background:var(--rule); } .span i { position:absolute; top:0; height:16px; min-width:16px; border-radius:8px; background:var(--btn); } .span i.no { background:var(--off); }
+#view > .month { padding:18px 4px 0; font-size:20px; }
+.iss { margin-top:12px; padding:18px 20px; border-radius:28px; background:var(--card); box-shadow:var(--shadow); } .sun .iss, .sun .man { border:2px solid var(--edge); } .iss h2 { display:flex; align-items:center; gap:10px; font-size:23px; margin-bottom:4px; } .iss .tags { margin:6px 0; } .iss p { font-size:19px; white-space:pre-line; overflow-wrap:anywhere; } .iss small { font-size:16px; color:var(--mute); }
+.man { display:flex; align-items:center; gap:12px; width:100%; min-height:62px; margin-top:10px; padding:8px 18px 8px 12px; border-radius:30px; background:var(--card); box-shadow:var(--shadow); text-align:left; } .man > .face { flex:none; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#e3e8f1; color:#69758c; }
+.man > span:nth-child(2) { flex:1; min-width:0; } .man b { display:block; font-size:19px; line-height:1.3; overflow-wrap:anywhere; } .man small { font-size:14px; color:var(--mute); } .man small.pend { color:#8a4b00; font-weight:600; } .man > em { font-style:normal; font-size:17px; white-space:nowrap; } .man > em.up { color:var(--btn); font-weight:700; }
+.log { padding:12px 4px; border-bottom:1px solid var(--rule); font-size:18px; } .log div { display:flex; justify-content:space-between; gap:12px; font-size:16px; color:var(--mute); } .log p { white-space:pre-line; overflow-wrap:anywhere; }
+.switch { align-self:center; position:relative; width:240px; height:120px; margin:10vh 0 26px; border-radius:60px; background:#d3d8e1; border:2px solid var(--edge); } .switch i { position:absolute; left:8px; top:8px; width:100px; height:100px; border-radius:50%; background:#fff; transition:left .2s; } .switch[aria-checked=true] { background:#ffb020; } .switch[aria-checked=true] i { left:128px; }
+.setting { text-align:center; font-size:18px; white-space:pre-line; } .setting b { display:block; font-size:26px; margin-bottom:6px; }
+
+/* ตัดสินทีละเรื่อง */
+.top { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:22px 4px 0; } .top b { font-size:25px; line-height:1.3; overflow-wrap:anywhere; } .top span { flex:none; max-width:50%; font-size:18px; text-align:right; } .under { padding:0 4px; font-size:17px; color:var(--mute); }
+.bigtime { font-size:clamp(76px,25vw,100px); line-height:1.15; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; } .bigtime.yet { font-size:52px; }
+.late { position:relative; height:18px; margin:4px 0 8px; border-radius:9px; background:var(--rule); } .late i { position:absolute; top:0; height:18px; min-width:18px; border-radius:9px; background:#ffb020; } .late + p { display:flex; flex-wrap:wrap; justify-content:center; gap:0 24px; font-size:17px; }
+.words { padding:14px 4px 0; font-size:20px; white-space:pre-line; overflow-wrap:anywhere; } .wide { grid-template-columns:1fr; margin-top:14px; } .wide .shot > span { aspect-ratio:auto; height:clamp(120px,24vh,260px); }
+.pct { display:flex; justify-content:space-between; align-items:center; padding:0 4px; } .pct strong { font-size:58px; line-height:1.2; font-variant-numeric:tabular-nums; } .pct span { font-size:16px; text-align:right; } .pct + .meter { height:14px; margin:4px 0 12px; }
+.zone { display:grid; grid-template-columns:minmax(0,1fr) auto auto auto; gap:14px; padding:3px 4px; font-size:18px; } .zone span:last-child { color:var(--mute); }
+.did { display:grid; grid-template-columns:58px minmax(0,1fr); gap:4px 10px; margin-top:10px; padding:12px 4px 4px; border-top:1px solid var(--rule); font-size:19px; } .did span { font-size:17px; color:var(--mute); } .did p { white-space:pre-line; overflow-wrap:anywhere; }
+.trouble { display:grid; grid-template-columns:24px minmax(0,1fr); gap:0 10px; margin-top:10px; padding:10px 16px; border-radius:21px; background:#fff3d6; color:#111318; font-size:17px; } .trouble p { white-space:pre-line; overflow-wrap:anywhere; } .trouble small { grid-column:2; font-size:16px; color:#8a4b00; font-weight:700; }
+#view > .shots { margin-top:16px; } #view > .line { width:100%; margin-top:14px; }
+textarea, .field { display:block; width:100%; margin-top:8px; padding:14px 18px; border-radius:22px; border:2px solid var(--edge); background:var(--box); color:var(--ink); font:500 20px/1.4 Anuphan,"Noto Sans Thai",sans-serif; resize:none; } textarea { height:clamp(108px,22vh,170px); margin-top:16px; } textarea::placeholder, .field::placeholder { color:var(--mute); opacity:1; }
+textarea:focus-visible, input:focus-visible, dialog:focus-visible { outline:3px solid #ffb020; outline-offset:2px; }
+.chips { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; } .chips .line { min-height:48px; font-size:19px; padding:0 17px; } .chips [aria-pressed=true] { background:var(--sel); color:var(--selink); border-color:var(--sel); }
+.leave #days { grid-auto-rows:clamp(30px,calc((100svh - 440px)/6),46px); } .leave #days > * { font-size:20px; } .leave #days > .on::before { height:30px; margin-top:-15px; } .leave #days > .on.l::before { left:calc(50% - 15px); } .leave #days > .on.r::before { right:calc(50% - 15px); } .leave #days > span:not(.on) { color:var(--ink); } .leave #days, .leave .week { margin-left:0; margin-right:0; } .leave .week { margin-top:14px; }
+.code { display:flex; justify-content:center; gap:10px; margin-top:12px; } .code i { display:grid; place-items:center; width:64px; height:72px; border-radius:18px; background:var(--card); box-shadow:var(--shadow); font:700 40px/1 Anuphan,sans-serif; } .sun .code i { border:2px solid var(--edge); } .code i:empty::after { content:""; width:20px; height:4px; border-radius:2px; background:#d3d8e1; }
+.keys { flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-auto-rows:clamp(44px,calc((100svh - 416px)/4),84px); gap:8px; align-content:center; margin-top:14px; } .keys button { border-radius:28px; background:var(--card); box-shadow:var(--shadow); font-size:29px; font-weight:700; } .sun .keys button { border:2px solid var(--edge); } .keys button:last-child { font-size:21px; }
+.finish:not(.sun) body { background:linear-gradient(170deg,#0a0c12,#0f1c4a 25%,#2b62ff 66%) fixed; } .finish:not(.sun) .bar { background:none; } .finish:not(.sun) .bar .main { background:#fff; color:#111318; }
+.end { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px 0; text-align:center; font-size:19px; white-space:pre-line; } .end > span { display:grid; place-items:center; width:190px; height:190px; margin-bottom:26px; border:11px solid currentColor; border-radius:50%; } .end h2 { font-size:29px; } .end b { font-size:23px; }
+
+/* หน้างาน */
+.site { display:grid; grid-template-columns:26px minmax(0,1fr) auto 12px; gap:2px 12px; align-items:center; width:100%; min-height:86px; padding:12px 4px; text-align:left; border-bottom:1px solid var(--rule); } .site > b { font-size:21px; line-height:1.3; overflow-wrap:anywhere; } .site > small { grid-column:2 / 4; font-size:16px; } .site > .tags { grid-column:2 / 4; }
+.mapped { position:relative; } #map { position:absolute; z-index:0; isolation:isolate; top:0; left:0; right:0; height:244px; background:#dfe4ec; color:#111318; font:inherit; } #map .leaflet-bottom { bottom:26px; } #mapNote { position:absolute; z-index:1; top:112px; left:16px; right:16px; text-align:center; color:#111318; font-size:18px; font-weight:700; } #mapNote span { padding:4px 14px; border-radius:18px; background:#ffffffd9; }
+.mapped .head, .mapped #view { z-index:2; position:relative; } .mapped .head { pointer-events:none; } .mapped .head > * { pointer-events:auto; } .mapped .head .round { background:var(--bg); } .mapped .head h1 { flex:0 1 auto; min-height:46px; padding:8px 20px; border-radius:23px; border:2px solid var(--edge); background:var(--bg); font-size:19px; line-height:1.35; }
+.mapped #view { margin:150px -16px 0; padding:16px 16px 0; border-radius:28px 28px 0 0; background:var(--bg); } .mapped #status { position:fixed; top:76px; left:0; right:0; width:calc(100% - 32px); max-width:428px; margin:0 auto; } .mapped #status.calm { padding-left:16px; }
+.three { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-bottom:8px; } .three .line { min-height:50px; padding:0 4px; gap:5px; font-size:17px; font-weight:700; } .line.need { border-color:var(--warn); }
+.step { display:grid; grid-template-columns:24px minmax(0,1fr) 46px 84px 46px; gap:8px; align-items:center; min-height:54px; font-size:18px; } .step button { width:46px; height:46px; border-radius:50%; border:2px solid var(--edge); display:grid; place-items:center; font-size:28px; line-height:1; }
+.step input { width:100%; height:46px; padding:0; border:0; border-bottom:2px solid var(--edge); border-radius:0; background:none; color:inherit; font:700 21px Anuphan,sans-serif; text-align:center; }
+.four { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin-top:10px; } .four .line { min-height:48px; padding:0 2px; font-size:17px; } .four [aria-pressed=true] { background:var(--sel); color:var(--selink); border-color:var(--sel); font-weight:700; }
+.label { display:block; margin-top:20px; font-size:18px; }
+.mate { display:grid; grid-template-columns:32px minmax(0,1fr) auto; gap:14px; align-items:center; width:100%; min-height:56px; padding:6px 4px; text-align:left; border-bottom:1px solid var(--rule); font-size:19px; } .mate i { display:grid; place-items:center; width:32px; height:32px; border-radius:50%; border:2px solid var(--edge); } .mate i svg { display:none; } .mate[aria-pressed=true] { font-weight:700; } .mate[aria-pressed=true] i { background:var(--btn); border-color:var(--btn); color:#fff; } .mate[aria-pressed=true] i svg { display:block; } .mate small { font-size:15px; color:var(--mute); }
+.mapped .head h1 { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; padding-bottom:1px; }
+@media (max-width:359px) { .two .main { font-size:20px; padding:0 6px; white-space:nowrap; gap:5px; } .two .main .i { width:20px; height:20px; } .three .line { font-size:15px; } .four .line { font-size:15px; } .step { grid-template-columns:22px minmax(0,1fr) 44px 70px 44px; gap:5px; font-size:16px; } .step button { width:44px; } .code i { width:54px; } .zone { gap:8px; font-size:16px; } .top b { font-size:22px; } }
+#days > .due { box-shadow:inset 0 -4px var(--btn); } #days > .due.on { box-shadow:inset 0 -5px #fff; }
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true">
+<symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-circle-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="12" r="10"/></symbol>
+<symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-clock-alert" viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><path d="M20 12v5"/><path d="M20 21h.01"/><path d="M21.25 8.2A10 10 0 1 0 16 21.16"/></symbol>
+<symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+<symbol id="i-file-x" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m14.5 12.5-5 5"/><path d="m9.5 12.5 5 5"/></symbol>
+<symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+<symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+<symbol id="i-pencil-line" viewBox="0 0 24 24"><path d="M13 21h8"/><path d="m15 5 4 4"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5 5.5 5.5 0 0 1-5.5 5.5H11"/></symbol>
+<symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+<symbol id="i-users-round" viewBox="0 0 24 24"><path d="M14 21a6 6 0 0 0-12 0"/><path d="M22 17a6 6 0 0 0-6-6 4 4 0 1 0-3.2-6.4"/><circle cx="8" cy="11" r="4"/></symbol>
+<symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</svg>
+<div id="testBar" role="status" hidden>โหมดทดสอบ: ไม่ใช่ข้อมูลจริง ปิดได้ที่หน้าแอดมิน &gt; ตั้งค่า</div>
+<div class="f2p-load" role="status" id="f2pLoad"><div><strong>F2P</strong><span>กำลังโหลดข้อมูล…</span><i></i></div></div>
+
+<main id="page">
+  <div id="map" hidden></div><p id="mapNote" hidden></p>
+  <div class="head"><button type="button" class="round" id="back" aria-label="กลับ"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3 6 12l9 9"/></svg></button><h1><span id="title" tabindex="-1">แอดมิน</span><span id="sub" hidden></span></h1><button type="button" id="date" hidden disabled><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-calendar-days"/></svg><span id="dateText">วันนี้</span></button><button type="button" id="side" hidden></button><button type="button" id="sun" aria-label="โหมดกลางแดด"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-sun"/></svg>แดด</button></div>
+  <div id="status" role="status" hidden><span id="statusText"></span><button type="button" id="retry" hidden>โหลดใหม่</button></div>
+  <div id="view"></div>
+</main>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+
+<section id="gate" hidden>
+  <div class="head"><a class="round" href="index-new.html" aria-label="กลับหน้าลงเวลา"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3 6 12l9 9"/></svg></a></div>
+  <div class="card"><span class="dot"><svg class="i" width="36" height="36" aria-hidden="true"><use id="gateIcon" href="#i-triangle-alert"/></svg></span><h1 id="gateTitle" tabindex="-1"></h1><p id="gateText"></p><small id="gateCode" hidden></small><button type="button" class="line" id="again2" hidden>โหลดใหม่</button></div>
+  <div class="bar"><button type="button" class="main mid" id="again" hidden>โหลดใหม่</button><a class="main mid" id="goIndex" href="index-new.html" hidden>กลับหน้าลงเวลา</a></div>
+</section>
+
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+// ===== ตั้งค่า: ค่าเดียวกับ index.html (ไม่ใช่ความลับ) =====
+const LIFF_ID = '2013277949-RhVr6EP5';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxb5fz74yqU4OT0G6rxZQ16G6fCbYFm8_sO4xTQjFH6rswUME6uFuxP3SfNRl7nGZob/exec';
+const NO_RIGHT = 'หน้านี้สำหรับแอดมินเท่านั้น'; // ข้อความเดียวกับ admin_ ใน Code.gs
+const $ = id => document.getElementById(id);
+const el = (tag, className, text, kids) => {
+  const e = document.createElement(tag);
+  e.className = className || '';
+  e.textContent = text == null ? '' : text;
+  e.append(...(kids || []));
+  return e;
+};
+const button = (className, kids, onclick) => { const b = el('button', className, '', kids); b.type = 'button'; b.onclick = onclick; return b; };
+const NS = 'http://www.w3.org/2000/svg';
+function icon(name, size = 22) {
+  const s = document.createElementNS(NS, 'svg'), u = document.createElementNS(NS, 'use');
+  s.setAttribute('class', 'i'); s.setAttribute('width', size); s.setAttribute('height', size); s.setAttribute('aria-hidden', 'true');
+  u.setAttribute('href', '#i-' + name); s.append(u);
+  return s;
+}
+function arrow() {
+  const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+  s.setAttribute('class', 'i go'); s.setAttribute('viewBox', '0 0 12 20'); s.setAttribute('aria-hidden', 'true');
+  p.setAttribute('d', 'm3 3 7 7-7 7'); s.append(p);
+  return s;
+}
+const MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'], DOW = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+// วันที่เป็นเลขวันนับจาก 1970 (UTC) บวกลบได้และไม่ขึ้นกับเขตเวลาของเครื่อง
+const num = ymd => Date.parse(ymd + 'T00:00:00Z') / 864e5, day = n => new Date(n * 864e5), ymd = n => day(n).toISOString().slice(0, 10);
+const dm = n => DOW[day(n).getUTCDay()] + ' ' + day(n).getUTCDate() + ' ' + MON[day(n).getUTCMonth()];
+const dayName = (n, today) => n === today ? 'วันนี้' : n === today - 1 ? 'เมื่อวาน' : dm(n) + (day(n).getUTCFullYear() === day(today).getUTCFullYear() ? '' : ' ' + (day(n).getUTCFullYear() + 543) % 100);
+
+let idToken = null, seq = 0, today = ''; // today มาจากเซิร์ฟเวอร์ ไม่ใช้นาฬิกาเครื่อง
+let home = null, dayR = null, manR = null; // คำตอบล่าสุดของแต่ละจอ
+let got = {}; // คำตอบล่าสุดของจอรายการอื่นๆ ตามชื่อจอ
+const want = { day: '', reports: '' }; // วันที่ที่เลือกไว้ ว่าง = วันนี้
+// อยู่จอไหน: id/name = ช่างที่ดูอยู่, d = วันที่ในประวัติ, pic = รูปที่เปิด, from = จอที่เปิดปฏิทิน, i = จุดลงเวลาที่แก้, n = ห่างจากหน้าแรกกี่ขั้น
+const HOME = { view: 'home', n: 0 };
+let cur = HOME, cutOn = 'came';
+
+// โหมดกลางแดด ใช้ค่าเดียวกับหน้าใหม่อื่นๆ จอลงเวลากับรายงานเป็นพื้นขาวอยู่แล้ว
+let sun = false;
+try { sun = localStorage.getItem('f2p-sun') === 'true'; } catch {}
+const SOFT = ['home', 'issues', 'users'], DARK = ['leaves', 'sites', 'site', 'sname', 'points', 'point', 'crew'];
+function look() {
+  const c = document.documentElement.classList, k = cur.view === 'review' ? (run.cases[0] || {}).k || (VIEWS.review.has() ? 'end' : '') : '';
+  const soft = !sun && (!$('gate').hidden || SOFT.includes(cur.view) || k === 'users'), dark = !sun && !soft && (DARK.includes(cur.view) || k === 'leaves' || k === 'end');
+  c.toggle('light', soft); c.toggle('sun', !soft && !dark); c.toggle('finish', k === 'end' && $('gate').hidden);
+  $('sun').setAttribute('aria-pressed', String(sun));
+  document.querySelector('meta[name="theme-color"]').content = soft ? '#eceff4' : dark ? '#0a0c12' : '#ffffff';
+}
+$('sun').onclick = () => { sun = !sun; look(); try { localStorage.setItem('f2p-sun', String(sun)); } catch {} };
+
+// โหมดทดสอบของแอดมิน: แถบบนจอบอกว่าไม่ใช่ข้อมูลจริง และส่งโหมดที่หน้านี้เห็นไปให้เซิร์ฟเวอร์ตรวจ
+let testOn;
+function setTest(on) { testOn = on; $('testBar').hidden = !on; }
+
+async function api(action, extra) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action, test: testOn, idToken: liff.getIDToken() || idToken }, extra)),
+  });
+  const r = await res.json();
+  if (r.ok) setTest(!!r.test);
+  return r;
+}
+
+
+const siteName = (r, id) => r.projects[id] || id || 'ไม่ระบุหน้างาน';
+const tagBox = list => el('div', 'tags', '', list.map(t => el('span', 'tag' + (/^OT/.test(t) ? ' ot' : ''), t)));
+const hm = t => { const [, h, m] = /^\s*(\d{1,2})[:.,](\d{2})\s*$/.exec(t) || []; return h < 24 && m < 60 ? h.padStart(2, '0') + ':' + m : ''; }; // แป้นตัวเลขบางเครื่องไม่มี : จึงรับ 8.05 ด้วย
+const mins = t => { const m = /^(\d{1,2})[:.](\d{2})/.exec(t || ''); return m ? m[1] * 60 + +m[2] : null; }; // "8:25" หรือ "17.30" ที่พิมพ์เองในชีตก็อ่านได้
+
+// ===== ป้ายของวัน: ครบทุกแบบ ห้ามซ่อน =====
+const otText = ot => 'OT ' + [ot.minutes >= 60 && Math.floor(ot.minutes / 60) + ' ชม.', (ot.minutes % 60 || !ot.minutes && !ot.open) && ot.minutes % 60 + ' นาที', ot.open && (ot.minutes ? '+ รอบที่ยังไม่กดออก' : 'ยังไม่กดออก')].filter(Boolean).join(' ');
+const weakText = m => 'GPS ไม่แม่น ±' + m.toLocaleString('en-US') + ' ม.';
+const forgot = (p, date) => date < today && p.visits.some(v => v.in && !v.out);
+function dayTags(p, date) {
+  const weak = Math.max(0, ...p.visits.map(v => v.weakGps));
+  return [p.siteLate === 'Late' && 'มาสาย', p.siteLate === 'Pending' && 'มาช้า รอตัดสิน', p.siteLate === 'Excused' && 'มาช้า ไม่นับสาย',
+    p.officeState === 'Late' && 'ออฟฟิศช้า', p.officeState === 'Pending' && 'ออฟฟิศช้า รอตัดสิน', p.officeState === 'Excused' && 'ออฟฟิศช้า ไม่นับสาย',
+    p.notice && !p.visits.length && 'แจ้งว่าจะถึงช้า', p.outOfArea && 'นอกพื้นที่', p.earlyLeave && 'กลับก่อน', p.noOffice && 'ไม่ได้เช็กออฟฟิศ',
+    weak && weakText(weak), p.officeWeakGps && 'ออฟฟิศ ' + weakText(p.officeWeakGps), forgot(p, date) && 'ยังไม่กดออก',
+    p.leave === 'Approved' && 'ลางาน', p.leave === 'Pending' && 'แจ้งลา รออนุมัติ', p.overtime && p.ot && otText(p.ot)].filter(Boolean);
+}
+const waiting = p => p.siteLate === 'Pending' || p.officeState === 'Pending';
+
+// ===== แถบเวลา 07:30 ถึง 17:30 เวลานอกช่วงนี้แถบสุดขอบ ให้ดูตัวเลขกับป้าย OT =====
+const pct = m => (Math.max(450, Math.min(1050, m)) - 450) / 6;
+function track(p, date, now) {
+  const box = el('span', 'track'), office = mins(p.officeIn), first = p.visits[0] && mins(p.visits[0].in);
+  const put = (cls, a, b) => { const e = el('i', cls); e.style.left = 'min(' + pct(a) + '%, 100% - 16px)'; e.style.width = pct(b) - pct(a) + '%'; box.append(e); };
+  if (office != null && first > office) put('way', office, first); // จากออฟฟิศถึงหน้างานแรก
+  if (office != null && !p.visits.length) { const e = el('i', 'at'); e.style.left = pct(office) + '%'; box.append(e); }
+  p.visits.forEach(v => {
+    let a = mins(v.in), b = mins(v.out);
+    const open = b == null;
+    if (a == null) { if (b == null) return; a = b - 20; } // มีแต่เวลาออก
+    if (open) b = date === today ? Math.max(a, now) : a + 30;
+    if (b < a) b += 1440; // ออกหลังเที่ยงคืน
+    put(open ? 'now' : '', a, b);
+  });
+  return box;
+}
+const placesOf = (r, p) => { const ids = p.projectIds; return ids.length ? siteName(r, ids[0]) + (ids.length > 1 ? ' +' + (ids.length - 1) : '') : p.officeIn ? 'ออฟฟิศ' : ''; };
+function dayRow(r, p, date, name, sub, onclick) {
+  const warn = p.late || waiting(p), t = dayTags(p, date), now = mins(r.timestamp.slice(11));
+  return button('row', [el('span', 'who', '', [el('b', '', name), el('small', '', sub)]), track(p, date, now),
+    el('span', 'time' + (warn ? ' warn' : ''), '', (warn ? [icon('clock-alert', 18)] : []).concat(p.firstIn || p.officeIn || p.lastOut)), ...(t.length ? [tagBox(t)] : [])], onclick);
+}
+const hours = () => el('div', 'hours', '', [8, 12, 17].flatMap(h => { const i = el('i', ''), s = el('span', '', h + ':00'); i.style.left = s.style.left = pct(h * 60) + '%'; return [i, s]; }));
+const fresh = r => { const b = button('', ['ข้อมูลเมื่อ ' + r.timestamp.slice(11, 16) + ' น. โหลดใหม่', icon('refresh-cw', 18)], () => refresh()); b.id = 'fresh'; return b; };
+const busy = on => { const b = document.querySelector('#fresh'); if (b) b.disabled = on; };
+const bar = kids => el('div', 'bar', '', kids);
+
+// ===== ชิ้นส่วนของรายงาน การลา ผู้ใช้ =====
+const CATEGORIES = { Weather: ['สภาพอากาศ', 'wind'], Client: ['ลูกค้า', 'message-circle'], Material: ['วัสดุ', 'package'], Labour: ['แรงงาน', 'users-round'], Technical: ['เทคนิค/หน้างาน', 'wrench'], Safety: ['ความปลอดภัย', 'shield-check'] };
+const STAGES = { Before: 'ก่อนทำ', During: 'ระหว่างทำ', After: 'หลังทำ' }, ROLES = { Worker: 'ช่าง', Foreman: 'หัวหน้าช่าง', Admin: 'แอดมิน' };
+const roleName = u => ROLES[u.Role] || (u.Role === 'Owner' ? 'เจ้าของ' : u.Role || 'ยังไม่กำหนด');
+const issueTags = i => [i.WorkStopped && 'งานหยุด', i.Affects && 'กระทบราคา/กำหนดส่ง'].filter(Boolean);
+const load = (key, action) => ({ has: () => got[key], get: () => api(action), keep: r => { got[key] = r; } });
+const meter = pct => { const i = el('i'); i.style.width = Math.max(0, Math.min(100, +pct || 0)) + '%'; return el('span', 'meter', '', [i]); };
+const state = (text, cls, ic) => el('span', 'state ' + (cls || ''), '', (ic && !cls ? [icon(ic, 18)] : []).concat(text));
+const reportState = x => (x.Status === 'Submitted' ? (x.own ? state('รอคนอื่นตรวจ') : state('รอตรวจ', 'todo')) : x.Status === 'Approved' ? state('อนุมัติแล้ว', '', 'check') : x.Status === 'Returned' ? state('ตีกลับแล้ว', '', 'undo-2') : state(x.Status));
+const monthName = n => MON[day(n).getUTCMonth()] + ' ' + (day(n).getUTCFullYear() + 543);
+const short = n => day(n).getUTCDate() + ' ' + MON[day(n).getUTCMonth()], period = (a, b) => (a === b ? short(a) : (monthStart(a) === monthStart(b) ? day(a).getUTCDate() : short(a)) + ' ถึง ' + short(b));
+const canJudge = (x, r) => x.EmployeeID !== r.me && !x.ownerOnly;
+// เหตุผลเก็บเป็น "ลาป่วย: ..." คืน [ประเภท, ไอคอน, เหตุผล]
+const kindOf = x => { const m = /^(ลา[^:\s]*):\s*([\s\S]*)$/.exec(x.Reason) || ['', /^ลา\S*$/.test(x.Reason) ? x.Reason : 'ลา', /^ลา\S*$/.test(x.Reason) ? '' : x.Reason]; return [m[1], m[1] === 'ลาป่วย' ? 'thermometer' : 'briefcase', m[2]]; };
+const two = (a, b) => el('div', 'two', '', [a, b]);
+
+// ===== แผ่นถามด้านล่าง: ใช้ก่อนทำเรื่องที่แก้กลับไม่ได้หรือไปถึง LINE ของคนอื่น =====
+// เรื่องถัดไปกับแผ่นถามขึ้นมาทับที่นิ้วเพิ่งแตะ: แตะย้ำต้องไม่ไปโดนเรื่องที่ยังไม่ได้อ่าน จึงรอให้หยุดแตะก่อน 0.7 วินาที
+let calm = 0;
+const hush = () => { calm = performance.now() + 700; };
+addEventListener('click', e => { if (e.timeStamp < calm && e.target.closest('#side, #view .bar, #sheet .yn')) { hush(); e.stopPropagation(); e.preventDefault(); } }, true);
+function sheet(kids) { const s = $('sheet'); s.replaceChildren(...kids); if (!s.open) s.showModal(); hush(); }
+$('sheet').onclick = e => { if (e.target === $('sheet')) $('sheet').close(); };
+const sheetTitle = text => { const h = el('h2', '', text); h.id = 'sheetTitle'; return h; };
+const yesNo = (yes, act, no) => { const b = button('main mid', [yes], () => { $('sheet').close(); act(); }); return el('div', 'yn', '', [button('line', [no || 'ยกเลิก'], () => $('sheet').close()), b]); };
+function ask(title, lines, yes, act, no) { sheet([sheetTitle(title), el('p', '', lines.join('\n')), yesNo(yes, act, no)]); }
+
+function roleSheet(u) {
+  let role = u.Role;
+  const note = el('p'), end = yesNo('บันทึก', async () => {
+    const r = await send('adminSetUser', { employeeId: u.EmployeeID, op: 'role', role });
+    if (!r) return;
+    if (!r.ok) return say(r.message, false, true);
+    stale(); got.users = r; if (cur.view === 'users') { paint(); say('เปลี่ยน ' + u.Name + ' เป็น' + ROLES[role] + 'แล้ว'); }
+  }), list = Object.keys(ROLES).map(k => button('line', [...(k === 'Admin' ? [icon('shield-check')] : []), ROLES[k]], () => { role = k; mark(); }));
+  const mark = () => {
+    list.forEach((b, i) => b.setAttribute('aria-pressed', String(Object.keys(ROLES)[i] === role)));
+    note.textContent = (role === 'Admin' ? 'แอดมินเห็นข้อมูลของทุกคน และอนุมัติผู้ใช้ได้' : 'ช่างกับหัวหน้าช่างเข้าหน้าแอดมินไม่ได้') + '\nระบบจะส่ง LINE บอกเจ้าของและแอดมินคนอื่น';
+    end.lastChild.disabled = role === u.Role;
+  };
+  mark(); sheet([sheetTitle(u.Name + ' เป็น'), el('div', 'roles', '', list), note, end]);
+}
+
+// ===== ส่งคำสั่งที่เขียนชีต: ทีละเรื่อง กดซ้ำเร็วๆ ไม่ส่งสองครั้ง =====
+let sending = false;
+const stale = () => { got = {}; dayR = manR = null; }; // เพิ่งแก้ข้อมูล จอรายการต้องโหลดใหม่ (หน้าแรกโหลดใหม่ทุกครั้งอยู่แล้ว)
+async function send(action, data) {
+  if (sending) { say('กำลังบันทึกเรื่องก่อนหน้า รอสักครู่', false, true); return null; }
+  sending = true; $('view').inert = true; say('กำลังบันทึก...');
+  try {
+    const r = await api(action, data);
+    if (r.message !== NO_RIGHT) { say(''); return r; }
+    gate('shield-check', 'เฉพาะแอดมิน', r.message, { go: true });
+  } catch { say('ส่งไม่สำเร็จ ยังไม่รู้ว่าบันทึกแล้วหรือยัง\nตรวจอินเทอร์เน็ตแล้วกดอีกครั้ง', false, true); } finally { sending = false; $('view').inert = false; }
+  return null;
+}
+
+// ===== ตัดสินทีละเรื่อง =====
+let run = null;
+const total = () => Math.max(run.total, run.at + run.cases.length);
+// การแจ้งช้าที่มีผลจริงในวันนั้น: คนที่ถึงทันเวลาหรือยังไม่ถึงไม่มีอะไรให้ตัดสิน
+const lateNotes = p => {
+  const first = p.visits[0], site = p.sendNotices.find(n => n.type !== 'Office' && first && n.ProjectID === first.projectId) || p.notice;
+  return [p.officeState && p.sendNotices.find(n => n.type === 'Office'), p.siteLate && site].filter(Boolean);
+};
+const lateOf = (date, again) => ({ act: 'adminDay', data: { date }, pick: r => r.people.flatMap(p => lateNotes(p).filter(n => again || (n.status === 'Pending' && p.EmployeeID !== r.me)).map(n => ({ k: 'late', p, n, r, again }))) });
+// แจ้งว่าจะถึงช้าแต่ยังไม่ถึงหน้างาน: ดูเหตุผลและตัดสินไว้ก่อนได้ ไม่อยู่ในจำนวนที่รอ (again) เพราะถ้ามาทันเวลาก็ไม่มีผล
+const ahead = p => p.notice && !p.visits.length;
+const aheadOf = date => ({ act: 'adminDay', data: { date }, pick: r => r.people.filter(ahead).map(p => ({ k: 'late', p, n: p.notice, r, again: true })) });
+const reportsOf = date => ({ act: 'adminReports', data: { date }, pick: r => r.reports.filter(x => x.Status === 'Submitted' && !x.own).map(x => ({ k: 'reports', x, r })) });
+const SRC = {
+  late: () => home.lateDates.map(d => lateOf(d)),
+  reports: () => [{ act: 'adminReports', data: {}, pick: r => { run.src.unshift(...r.pending.map(p => reportsOf(p.date))); return []; } }],
+  leaves: () => [{ act: 'adminLeaves', data: {}, pick: r => r.pending.filter(x => canJudge(x, r)).map(x => ({ k: 'leaves', x, r })) }],
+  users: () => [{ act: 'adminUsers', data: {}, pick: r => r.users.filter(u => u.line === 'pending').map(u => ({ k: 'users', u, r })) }],
+};
+function startRun(src, n, cases = []) { run = { src, cases, at: 0, total: n, ok: 0, no: 0, skip: 0, gone: 0, sent: 0, unsent: [] }; go({ view: 'review', name: '', d: '' }); }
+const single = c => startRun([], 1, [c]);
+function next() { run.cases.shift(); run.at++; if (cur.view === 'why') history.back(); else show(); }
+// good = 'ok' ผ่าน หรือ 'no' ไม่ผ่าน, tell = ชื่อคนที่ระบบต้องส่ง LINE บอก
+async function decide(c, action, data, good, tell) {
+  const mine = run, r = await send(action, data);
+  if (!r) return;
+  const gone = !r.ok && /ไปแล้ว|ไม่พบ/.test(r.message), here = () => run === mine && run.cases[0] === c && ['review', 'why'].includes(cur.view);
+  if (!r.ok && !gone) { if (here()) { c.code = ''; paint(); } return say(r.message, false, true); }
+  stale();
+  if (home && !c.again && (c.k !== 'reports' || !c.x.own) && (c.k !== 'leaves' || canJudge(c.x, c.r))) home[c.k] = Math.max(0, home[c.k] - 1);
+  if (gone) { mine.gone++; flash = [r.message, true]; } else {
+    mine[good]++;
+    if (tell && r.noticeSent) mine.sent++;
+    else if (tell) { mine.unsent.push(tell); flash = ['บันทึกแล้ว แต่ส่ง LINE ไม่ได้ ช่วยบอก ' + tell + ' ด้วย', true]; }
+  }
+  if (here()) next(); else show(scrollY); // ออกจากเรื่องนี้ไปก่อนได้คำตอบ จอที่เปิดอยู่ต้องได้ข้อมูลใหม่
+}
+const CASE = {
+  late(c) {
+    const { p, n, r, again } = c, office = n.type === 'Office', time = office ? p.officeIn : p.firstIn, yet = !time, at = mins(time), due = office ? null : mins(p.arriveBy), over = due != null && at > due, own = p.EmployeeID === r.me;
+    const i = el('i'), wide = Math.max(80, at - due + 35), kids = [];
+    i.style.left = 1000 / wide + '%'; i.style.width = (at - due) * 100 / wide + '%';
+    kids.push(el('div', 'top', '', [el('b', '', p.Name), el('span', '', office ? 'ออฟฟิศ' : siteName(r, yet ? n.ProjectID : p.visits[0].projectId))]), el('p', 'under', p.EmployeeID + (r.date === today ? '' : ' ' + dm(num(r.date)))), el('p', 'bigtime' + (yet ? ' yet' : ''), time || (r.date === today ? 'ยังไม่ถึง' : 'ไม่ได้มา')));
+    if (over) kids.push(el('div', 'late', '', [i]), el('p', '', '', [el('span', '', 'ต้องถึง ' + p.arriveBy + (p.lateGrace ? ' ผ่อนผัน ' + p.lateGrace + ' นาที' : '')), el('b', '', 'ช้า ' + (at - due) + ' นาที')]));
+    else if (!yet) kids.push(el('p', 'hint', office ? 'เข้าออฟฟิศหลังเวลาเข้างาน' : 'ไม่ได้เช็กออฟฟิศ จึงนับตามเวลาเข้างาน'));
+    kids.push(el('p', 'words', n.Reason + '\n' + (n.type ? 'กดทันแต่ข้อมูลส่งถึงช้า ' : 'แจ้งมาก่อนตอน ') + n.sentAt.slice(11, 16)), n.photo ? el('div', 'shots wide', '', [shot(n.NoticeID, n.type ? 'รูปลงเวลา' : 'หลักฐาน', (n.shotAt ? 'ถ่าย ' + clock(n.shotAt, r.date) + ' ' : n.type ? '' : 'ไม่ทราบเวลาถ่าย ') + 'ส่ง ' + clock(n.sentAt, r.date), false, 'รูป')]) : el('p', 'words', 'ไม่มีรูป'));
+    const b = (text, op, good, status) => {
+      const now = n.status === status, e = button('main ' + (n.status === 'Pending' || now ? 'pick' : 'edge'), [text], () => { if (now) { run[good]++; next(); } else decide(c, 'adminSetNotice', { noticeId: n.NoticeID, status: n.status, op }, good); });
+      if (again) e.setAttribute('aria-pressed', String(now));
+      return e;
+    };
+    const yes = b('ไม่นับสาย', 'excuse', 'ok', 'Excused'); if (own && n.status !== 'Excused') yes.disabled = true;
+    return kids.concat(bar([el('p', 'hint' + (own ? ' warn' : ''), own ? 'ของคุณเอง ให้แอดมินคนอื่นหรือเจ้าของตัดสิน' : yet && n.status === 'Pending' ? 'ตัดสินไว้ก่อนได้ ถ้ามาทันเวลาจะไม่มีผล' : n.status === 'Pending' ? 'เปลี่ยนคำตัดสินทีหลังได้ ไม่ส่ง LINE' : 'กดอีกข้อเพื่อเปลี่ยนคำตัดสิน'), two(b('นับสาย', 'count', 'no', 'Counted'), yes)]));
+  },
+  reports(c) {
+    const { x, r } = c, site = siteName(r, x.ProjectID), shots = z => x.photos.filter(p => p.zone === z).length, did = [['วันนี้', x.WorkDone], ['พรุ่งนี้', x.PlanTomorrow]].filter(a => a[1]);
+    const kids = [el('div', 'top', '', [el('b', '', site), el('span', '', x.by + ' ' + short(num(r.date)))]), el('div', 'pct', '', [el('strong', '', x.ProgressPct + '%'), el('span', '', '', [el('div', '', 'ทั้งงาน ' + x.ReportID), ...(x.ReplacesID ? [el('div', '', 'ส่งแทน ' + x.ReplacesID + ' ที่ตีกลับ')] : [])])]), meter(x.ProgressPct),
+      ...x.zones.map(z => el('div', 'zone', '', [el('b', '', z.name), el('span', '', z.SqmDone === '' ? '' : z.SqmDone + ' ตร.ม.'), el('span', '', z.PointsDone === '' ? '' : z.PointsDone + ' จุด'), el('span', '', shots(z.name) + ' รูป')])),
+      el('div', 'did', '', did.flatMap(([a, t]) => [el('span', '', a), el('p', '', t)])),
+      ...x.issues.map(i => { const k = CATEGORIES[i.Category] || [i.Category, 'triangle-alert']; return el('div', 'trouble', '', [icon(k[1]), el('p', '', '', [el('b', '', k[0]), ' ' + i.Description]), ...(issueTags(i).length ? [el('small', '', issueTags(i).join(' '))] : [])]); }),
+      x.photos.length ? el('div', 'shots', '', x.photos.map(p => shot(p.PhotoID, STAGES[p.Stage] || p.Stage, p.zone, false, 'รูปงาน'))) : el('p', 'words', 'ไม่มีรูป')];
+    if (x.Status !== 'Submitted') return kids.concat(el('p', 'words', (x.Status === 'Approved' ? 'อนุมัติแล้ว' : x.Status === 'Returned' ? 'ตีกลับแล้ว' : x.Status) + (x.ReviewedByName ? ' โดย ' + x.ReviewedByName : '') + (x.Status === 'Returned' && x.ReviewNote ? '\nเหตุผล: ' + x.ReviewNote : '')), bar([button('main mid', ['ปิด'], () => history.back())]));
+    const yes = button('main', [icon('check', 24), 'อนุมัติ'], () => ask('อนุมัติรายงาน ' + site + '?', [x.by + ' ' + short(num(r.date)), 'อนุมัติแล้วแก้กลับไม่ได้'], 'อนุมัติ', () => decide(c, 'adminSetReport', { reportId: x.ReportID, op: 'approve' }, 'ok')));
+    yes.disabled = x.own;
+    return kids.concat(bar([...(x.own ? [el('p', 'hint warn', 'ของคุณเอง ให้แอดมินคนอื่นหรือเจ้าของตรวจ')] : []), two(button('main edge', [icon('file-x', 24), 'ตีกลับ'], () => go({ view: 'why' })), yes)]));
+  },
+  leaves(c) {
+    const { x, r } = c, a = num(x.Date), b = num(x.EndDate), [kind, , why] = kindOf(x), own = x.EmployeeID === r.me, from = monthStart(a), last = monthStart(a, 1) - 1, days = el('div'), when = period(a, b) + ' ' + (day(b).getUTCFullYear() + 543);
+    days.id = 'days';
+    for (let n = from; n <= last; n++) { const e = el('span', n >= a && n <= b ? 'on' + (n === a ? ' l' : '') + (n === Math.min(b, last) ? ' r' : '') : '', day(n).getUTCDate()); if (n === from) e.style.gridColumnStart = day(n).getUTCDay() + 1; days.append(e); }
+    const grid = el('div', 'leave', '', [el('div', 'week', '', DOW.map(d => el('span', '', d))), days]); grid.setAttribute('aria-hidden', 'true');
+    const kids = [el('div', 'top', '', [el('b', '', x.Name), el('b', '', kind + ' ' + x.days + ' วัน')]), el('p', 'under', when + ' ' + x.RequestID), grid, el('p', 'words', why || 'ไม่ได้ใส่เหตุผล')];
+    if (x.cert === 'yes') { const open = button('line', [icon('file-text'), 'ดูใบรับรองแพทย์' + (x.certIds.length > 1 ? ' ' + x.certIds.length + ' รูป' : '')], () => { open.replaceWith(el('div', 'shots', '', x.certIds.map((id, i) => shot(id, 'ใบที่ ' + (i + 1), '', false, 'ใบรับรองแพทย์')))); pull(); }); kids.push(open); }
+    if (x.cert === 'none') kids.push(el('p', 'words', 'ยังไม่แนบใบรับรองแพทย์'));
+    if (x.Status !== 'Pending') return kids.concat(el('p', 'words', (x.Status === 'Approved' ? 'อนุมัติแล้ว' : x.Status === 'Rejected' ? 'ไม่อนุมัติ' : x.Status) + (x.ApprovedByName ? ' โดย ' + x.ApprovedByName : '')), bar([button('main mid', ['ปิด'], () => history.back())]));
+    const act = (op, word) => () => ask(word + 'ใบลา ' + x.Name + '?', [when, own ? 'ยกเลิกใบลาของคุณเอง แก้กลับไม่ได้' : 'ระบบจะส่ง LINE บอกเจ้าตัว แก้กลับไม่ได้'], word, () => decide(c, 'adminSetLeave', { requestId: x.RequestID, op }, op === 'approve' ? 'ok' : 'no', own ? '' : x.Name));
+    const no = button('main edge', [icon('x', 24), 'ไม่อนุมัติ'], act('reject', 'ไม่อนุมัติ')), yes = button('main', [icon('check', 24), 'อนุมัติ'], act('approve', 'อนุมัติ'));
+    yes.disabled = own || x.ownerOnly; no.disabled = x.ownerOnly && !own;
+    return kids.concat(bar([el('p', 'hint' + (yes.disabled ? ' warn' : ''), own ? 'ของคุณเอง ให้แอดมินคนอื่นหรือเจ้าของอนุมัติ' : x.ownerOnly ? 'ใบลาของแอดมิน เจ้าของเป็นคนอนุมัติ' : 'ระบบจะส่งผลให้เจ้าตัวทาง LINE'), two(no, yes)]));
+  },
+  users(c) {
+    const { u } = c, cells = [0, 1, 2, 3].map(() => el('i')), code = el('div', 'code', '', cells);
+    const yes = button('main', [icon('check', 24), 'อนุมัติ'], () => decide(c, 'adminSetUser', { employeeId: u.EmployeeID, op: 'approve', code: c.code }, 'ok'));
+    const no = button('main edge', [icon('x', 24), 'ไม่อนุมัติ'], () => ask('ไม่อนุมัติ ' + u.Name + '?', ['คนนี้ต้องลงทะเบียนใหม่', 'ระบบจะส่ง LINE บอกเจ้าของและแอดมินคนอื่น'], 'ไม่อนุมัติ', () => decide(c, 'adminSetUser', { employeeId: u.EmployeeID, op: 'reject' }, 'no')));
+    c.press = k => { const t = c.code || ''; c.code = k === 'ลบ' ? t.slice(0, -1) : (t + k).slice(0, 4); cells.forEach((e, i) => { e.textContent = c.code[i] || ''; }); code.setAttribute('aria-label', 'รหัสที่ใส่ ' + c.code.split('').join(' ')); yes.disabled = c.code.length < 4; };
+    code.setAttribute('role', 'status'); c.press('');
+    return [el('div', 'top', '', [el('b', '', u.Name), el('span', '', 'ขอเข้าใช้เป็น' + roleName(u))]), el('p', 'under', u.EmployeeID), el('p', 'words', 'ใส่รหัส 4 หลักจากจอของเจ้าตัว'), code, el('div', 'keys', '', ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', 'ลบ'].map(k => (k ? button('', [k], () => c.press(k)) : el('span')))), bar([two(no, yes)])];
+  },
+};
+const clock = (s, date) => (s.slice(0, 10) === date ? '' : s.slice(8, 10) + '/' + s.slice(5, 7) + ' ') + s.slice(11, 16);
+addEventListener('keydown', e => { const c = cur.view === 'review' && run && run.cases[0]; if (c && c.press && !$('sheet').open && !sending && (/^\d$/.test(e.key) || e.key === 'Backspace')) c.press(e.key === 'Backspace' ? 'ลบ' : e.key); });
+
+// ===== แก้หน้างาน: ที่แก้อยู่ใน draft บันทึกพร้อมกันครั้งเดียว =====
+const SITE_STATUS = { Planned: 'เตรียมงาน', Active: 'กำลังทำ', Handover: 'ส่งมอบ', Closed: 'ปิดงาน' };
+let draft = null;
+// พิกัดที่คัดลอกจาก Google Maps: "7.8804, 98.3923" คืน [] ถ้าไม่ใช่ตัวเลข 2 ตัว
+const pair = t => (t.match(/^\s*\(?(-?\d+(?:\.\d+)?)\s*[,\s]\s*(-?\d+(?:\.\d+)?)\)?\s*$/) || []).slice(1).map(Number);
+const badAt = t => { const [a, b] = pair(t); return a === undefined ? 'พิกัดต้องเป็นตัวเลข 2 ตัว เช่น 7.8804, 98.3923' : a >= 5 && a <= 21 && b >= 97 && b <= 106 ? '' : 'พิกัดไม่ได้อยู่ในประเทศไทย ตรวจว่าไม่สลับกัน'; };
+const filled = p => p.name.trim() || p.at.trim();
+const snap = d => JSON.stringify([d.name, d.address, d.status, d.radius, d.arriveBy, d.lateGrace, d.points.filter(filled), d.workers.slice().sort()]);
+const dirty = () => !!draft && snap(draft) !== draft.was;
+function openSite(r, s) {
+  draft = { s, people: r.people, others: r.sites.filter(x => x.ProjectID !== s.ProjectID && x.points.length), n: cur.n, name: s.ProjectName, address: s.SiteAddress, status: s.Status, radius: String(s.radius), arriveBy: s.arriveBy, lateGrace: String(s.lateGrace || 0), points: s.points.map(p => ({ name: p.name || '', at: p.lat + ', ' + p.lng })), workers: s.workers.slice() };
+  draft.was = snap(draft); fitted = ''; go({ view: 'site' });
+}
+function field(name, tag, value, max, hint, set) { const i = el(tag, 'field'), l = el('label', 'label', name); i.id = 'f' + max; l.htmlFor = i.id; i.maxLength = max; i.placeholder = hint; i.value = value; i.oninput = () => set(i.value); return [l, i]; }
+const done = () => bar([button('main mid', ['เสร็จแล้ว'], () => history.back())]);
+async function saveSite(sure) {
+  const d = draft, s = d.s, radius = Number(d.radius), grace = Number(d.lateGrace), warn = t => say(t, false, true); d.points = d.points.filter(filled);
+  const bad = !d.name.trim() ? 'ใส่ชื่อหน้างานก่อน' : !d.points.length ? 'ใส่จุดลงเวลาอย่างน้อย 1 จุด' : d.points.map(p => badAt(p.at)).find(Boolean) || (!d.radius.trim() || !(radius >= 20 && radius <= 2000) ? 'รัศมีใส่ได้ 20 ถึง 2000 เมตร' : !hm(d.arriveBy) ? 'เวลาต้องถึงใส่แบบ 08:30' : !/^\d+$/.test(d.lateGrace.trim()) || grace > 15 ? 'ผ่อนผันใส่ได้ 0 ถึง 15 นาที' : '');
+  if (bad) return warn(bad);
+  const gone = s.workers.filter(w => !d.workers.includes(w)).length, stop = s.Status === 'Active' && d.status !== 'Active';
+  if (!sure && s.ProjectID && (gone || stop)) return ask('บันทึก ' + d.name.trim() + '?', [...(stop ? ['ช่างจะลงเวลาที่นี่ไม่ได้ทันที'] : []), ...(gone ? ['เอาช่างออก ' + gone + ' คน ลงเวลาที่นี่ได้ถึงสิ้นวันนี้'] : []), 'ระบบจะส่ง LINE บอกเจ้าของและแอดมินคนอื่น'], 'บันทึก', () => saveSite(true));
+  const r = await send('adminSaveSite', { projectId: s.ProjectID, rev: s.rev, name: d.name, address: d.address, status: d.status, radius: d.radius, arriveBy: hm(d.arriveBy), lateGrace: d.lateGrace, workers: d.workers, points: d.points.map(p => { const [lat, lng] = pair(p.at); return { name: p.name, lat, lng }; }) });
+  if (!r) return;
+  stale();
+  if (!r.ok) return warn(r.message.replace('กด "← กลับ ไม่บันทึก"', 'กดกลับ เลือก "ออก ไม่บันทึก"')); // ข้อความเดียวกับหน้าเดิม ปุ่มคนละชื่อ
+  got.sites = r; flash = ['บันทึก ' + d.name.trim() + ' แล้ว'];
+  if (draft !== d) return show(scrollY);
+  draft = null; history.go(d.n - cur.n);
+}
+// แผนที่โหลดเมื่อเปิดหน้าแก้เท่านั้น โหลดไม่ได้ก็ยังแก้และบันทึกได้
+let mapJs = null, siteMap = null, pins = null, fitted = '';
+function loadMap() { // ห้ามชื่อ leaflet: ไฟล์แผนที่เขียนทับ window.leaflet
+  return mapJs = mapJs || new Promise((ok, no) => {
+    const css = el('link'), js = el('script'), base = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet';
+    Object.assign(css, { rel: 'stylesheet', href: base + '.css', integrity: 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=', crossOrigin: 'anonymous' });
+    Object.assign(js, { src: base + '.js', integrity: 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=', crossOrigin: 'anonymous', onload: ok, onerror: () => { mapJs = null; css.remove(); js.remove(); no(); } });
+    document.head.append(css, js);
+  });
+}
+async function drawSite() {
+  const note = t => { $('mapNote').replaceChildren(el('span', '', t)); $('mapNote').hidden = !t; }, d = draft;
+  if (cur.view !== 'site' || !d) return;
+  const pts = d.points.map(p => pair(p.at)).filter(c => c.length && !badAt(c.join(', ')));
+  note(pts.length ? '' : 'ยังไม่มีจุดลงเวลา');
+  try { await loadMap(); } catch { return cur.view === 'site' && note('แผนที่โหลดไม่ได้ ยังแก้และบันทึกได้'); }
+  if (cur.view !== 'site' || draft !== d) return;
+  if (!siteMap) {
+    siteMap = L.map('map', { zoomControl: false, attributionControl: false, scrollWheelZoom: false }).setView([7.875, 98.335], 11);
+    L.control.attribution({ prefix: false }).addTo(siteMap);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' }).addTo(siteMap);
+    pins = L.layerGroup().addTo(siteMap);
+  }
+  siteMap.invalidateSize(); pins.clearLayers();
+  const dot = (at, size, fill) => L.circleMarker(at, { radius: size, color: '#fff', weight: 3, fillColor: fill, fillOpacity: 1 }).addTo(pins), radius = Math.min(2000, Math.max(0, Number(d.radius) || 0));
+  d.others.forEach(s => dot([s.points[0].lat, s.points[0].lng], 9, '#2b62ff').bindTooltip(el('span', '', s.ProjectName)));
+  const rings = pts.map((c, i) => L.circle(c, { radius, color: '#1f4fe0', weight: 2.5, dashArray: i ? '6 6' : null, fillColor: '#2b62ff', fillOpacity: i ? .1 : .2, interactive: false }).addTo(pins));
+  pts.forEach((c, i) => dot(c, i ? 7 : 11, '#0a0c12'));
+  const key = JSON.stringify([pts, radius]);
+  if (key === fitted) return;
+  fitted = key;
+  if (pts.length) siteMap.fitBounds(rings.reduce((b, c) => b.extend(c.getBounds()), rings[0].getBounds()), { paddingTopLeft: [10, 66], paddingBottomRight: [10, 34], maxZoom: 18, animate: false });
+  else if (d.others.length) siteMap.fitBounds(d.others.map(s => [s.points[0].lat, s.points[0].lng]), { padding: [40, 60], maxZoom: 14, animate: false });
+}
+
+// ===== จอต่างๆ แต่ละจอคืนรายการ element =====
+const VIEWS = {
+  home: {
+    title: () => 'แอดมิน', has: () => home, get: () => api('adminHome'), keep: r => { home = r; }, always: true,
+    draw() {
+      const h = home || {}, n = home ? h.late + h.reports + h.leaves + h.users : 0, tile = (name, ic, value, note, open, todo) => {
+        const kids = [icon(ic, 27), el('b', '', name), el('small', '', note), value === undefined ? arrow() : el('strong', todo && value ? 'todo' : '', value)];
+        if (typeof open !== 'string') return button('tile', kids, open);
+        const a = el('a', 'tile', '', kids); a.href = open; return a;
+      };
+      const open = view => () => { if (view in want) want[view] = ''; got[view] = null; go({ view }); };
+      return [el('section', 'wait', '', !home ? [el('span', '', 'กำลังนับเรื่องที่รอคุณ...')] : n ? [el('div', '', '', [el('span', '', 'รอคุณตัดสิน'), el('p', '', '', [el('b', '', n), 'เรื่อง'])]), button('main mid', ['เริ่มดูทีละเรื่อง'], () => startRun(['late', 'reports', 'leaves', 'users'].filter(k => h[k]).flatMap(k => SRC[k]()), n))]
+        : [el('span', 'dot', '', [icon('check', 30)]), el('div', 'done', '', [el('b', '', 'ตัดสินครบแล้ว'), 'ไม่มีเรื่องรอคุณ'])]),
+      el('div', 'tiles', '', [
+        tile('ลงเวลา', 'clock', h.came ?? '', 'มาแล้ววันนี้', () => { dayR = null; cutOn = 'came'; open('day')(); }),
+        tile('รายงาน', 'clipboard-list', h.reports ?? '', 'รอตรวจ', open('reports'), true), tile('การลา', 'calendar-days', h.leaves ?? '', 'รออนุมัติ', open('leaves'), true),
+        tile('ปัญหา', 'triangle-alert', h.issues ?? '', 'ยังเปิดอยู่', open('issues')), tile('หน้างาน', 'map-pin', h.sites ?? '', 'แห่ง', open('sites')), tile('ผู้ใช้', 'users-round', h.users ?? '', 'รออนุมัติ', open('users'), true),
+        tile('แผนที่', 'map', undefined, 'ตำแหน่งตอนลงเวลา', 'map-new.html?from=admin'), tile('ตั้งค่า', 'settings', undefined, testOn ? 'เปิดโหมดทดสอบ' : 'ใช้ข้อมูลจริง', open('settings')),
+      ])].concat(home ? fresh(home) : []);
+    },
+  },
+  day: {
+    title: () => 'ลงเวลา', has: () => dayR, get: () => api('adminDay', want.day ? { date: want.day } : {}), keep: r => { dayR = r; want.day = r.date; },
+    draw() {
+      if (!dayR) return [];
+      const r = dayR, start = p => mins(p.officeIn || p.firstIn || p.lastOut) ?? 1440, came = r.people.filter(p => p.officeIn || p.firstIn || p.lastOut).sort((a, b) => start(a) - start(b)), rest = r.people.filter(p => !came.includes(p));
+      const groups = { came: ['มาแล้ว', came], late: ['มาสาย', came.filter(p => p.late)], leave: ['ลา', rest.filter(p => p.leave)], gone: ['ไม่ลงเวลา', rest.filter(p => !p.leave)] }, list = groups[cutOn][1], timed = cutOn === 'came' || cutOn === 'late';
+      const cuts = el('div', 'cuts', '', Object.keys(groups).map(k => { const [name, people] = groups[k], b = button('', [el('b', '', people.length), name], () => { cutOn = k; repaint(); }); b.setAttribute('aria-pressed', String(k === cutOn)); return b; }));
+      const open = p => () => go({ view: 'man', id: p.EmployeeID, name: p.Name });
+      const rows = list.map(p => {
+        if (timed) return dayRow(r, p, r.date, p.Name, placesOf(r, p), open(p));
+        const t = dayTags(Object.assign({}, p, { leave: '' }), r.date);
+        return button('row plain', [el('b', '', p.Name), el('span', '', p.leave === 'Approved' ? 'ลางาน อนุมัติแล้ว' : p.leave ? 'แจ้งลา รออนุมัติ' : r.date === today ? 'ยังไม่ลงเวลา' : 'ไม่ได้ลงเวลา'), ...(t.length ? [tagBox(t)] : [])], open(p));
+      });
+      const late = r.people.filter(p => waiting(p) && p.EmployeeID !== r.me).length, settled = came.some(p => lateNotes(p).length), told = r.people.filter(ahead).length;
+      return [...(told ? [button('other', ['แจ้งว่าจะถึงช้า ' + told + ' คน ดูเหตุผล', arrow()], () => startRun([aheadOf(r.date)], told))] : []), cuts, list.length ? el('div', 'rows' + (timed ? '' : ' plain'), '', (timed ? [hours()] : []).concat(rows)) : el('p', 'say', cutOn === 'came' ? 'ไม่มีใครลงเวลา' : 'ไม่มีใครในกลุ่มนี้'), fresh(r)]
+        .concat(late ? bar([button('main', [el('span', '', 'ตัดสินคนมาช้า'), el('span', '', late + ' คน')], () => startRun([lateOf(r.date)], late))]) : settled ? bar([button('line', [icon('undo-2'), 'แก้คำตัดสินคนมาช้า'], () => startRun([lateOf(r.date, true)], 0))]) : []);
+    },
+  },
+  man: {
+    title: () => cur.name, has: () => manR && manR.id === cur.id, get: () => api('adminPerson', { employeeId: cur.id }), keep: r => { manR = Object.assign(r, { id: cur.id }); },
+    draw() {
+      if (!this.has()) return [];
+      let month = '';
+      const rows = manR.days.flatMap(d => {
+        const n = num(d.date), m = MON[day(n).getUTCMonth()] + ' ' + (day(n).getUTCFullYear() + 543), top = m === month ? [] : [el('h2', 'month', month = m)];
+        return top.concat(dayRow(manR, d, d.date, DOW[day(n).getUTCDay()] + ' ' + day(n).getUTCDate(), placesOf(manR, d), () => go({ view: 'one', d: d.date })));
+      });
+      return rows.length ? [el('p', 'say', 'ประวัติล่าสุด แตะวันเพื่อดูรูป'), el('div', 'rows', '', [hours()].concat(rows)), fresh(manR)] : [el('p', 'say', 'ยังไม่เคยลงเวลา'), fresh(manR)];
+    },
+  },
+  one: {
+    title: () => cur.name, sub: () => dm(num(cur.d)) + ' ' + (day(num(cur.d)).getUTCFullYear() + 543), has: () => VIEWS.man.has(), get: () => VIEWS.man.get(), keep: r => VIEWS.man.keep(r),
+    draw() {
+      const d = this.has() && manR.days.find(x => x.date === cur.d);
+      if (!d) return this.has() ? [el('p', 'say', 'ไม่พบข้อมูลของวันนี้แล้ว')] : [];
+      const t = dayTags(d, d.date), single = d.visits.length === 1, tags = () => (t.length ? [tagBox(t)] : []);
+      const place = (ic, name, time, kids) => el('section', 'place', '', [icon(ic, 24), el('b', '', name), el('span', '', time)].concat(kids || []));
+      const due = d.siteLate && d.arriveBy ? [el('p', 'mute', 'ต้องถึงหน้างาน ' + d.arriveBy + (d.lateGrace ? ' ผ่อนผัน ' + d.lateGrace + ' นาที' : ''))] : [];
+      const at = s => clock(s, d.date);
+      const visits = d.visits.map((v, i) => place('map-pin', siteName(manR, v.projectId), (v.in || 'ไม่ได้กดเข้า') + ' ถึง ' + (v.out || 'ยังไม่ออก'), [
+        ...(single ? tags() : v.outOfArea || v.weakGps ? [tagBox([v.outOfArea && 'นอกพื้นที่', v.weakGps && weakText(v.weakGps)].filter(Boolean))] : []), ...(i ? [] : due),
+        ...(v.reason ? [el('p', '', v.reason)] : []),
+        ...(v.photos.length ? [el('div', 'shots', '', v.photos.map(p => shot(p.PhotoID, p.shotAt ? (p.early ? 'ถ่ายก่อนถึงงาน' : 'ถ่าย ' + at(p.shotAt)) : 'ไม่ทราบเวลาถ่าย', (p.early ? 'ถ่าย ' + at(p.shotAt) + ' ' : '') + 'ส่ง ' + at(p.sentAt), p.early, 'รูปงาน')))] : []),
+      ]));
+      const notices = [d.notice, ...d.sendNotices].filter(Boolean).map(n => place('clock-alert', n.type ? 'กดทันแต่ส่งถึงช้า' : 'แจ้งว่าจะถึงช้า', { Pending: 'รอตัดสิน', Counted: 'นับสาย', Excused: 'ไม่นับสาย' }[n.status] || n.status, [
+        el('p', 'mute', (n.type === 'Office' ? 'ออฟฟิศ' : siteName(manR, n.ProjectID)) + ' ส่ง ' + at(n.sentAt)), el('p', '', n.Reason),
+        n.photo ? el('div', 'shots', '', [shot(n.NoticeID, n.type ? 'รูปลงเวลา' : 'หลักฐาน', n.shotAt ? 'ถ่าย ' + at(n.shotAt) : n.type ? '' : 'ไม่ทราบเวลาถ่าย', false, n.type ? 'รูปลงเวลา' : 'รูปหลักฐาน')]) : el('p', 'mute', 'ไม่มีรูป'),
+      ]));
+      return [...(single ? [] : tags().map(x => { x.style.padding = '16px 4px 0'; return x; })), el('div', '', '', [place('briefcase', 'ออฟฟิศ', d.officeIn || 'ไม่ได้เช็ก')].concat(visits, notices)), bar([button('main mid', ['ปิด'], () => history.back())])];
+    },
+  },
+  pic: {
+    title: () => cur.name || 'รูป', sub: () => (cur.d ? dm(num(cur.d)) : ''), has: () => true,
+    draw() { const i = el('img', ''); i.id = 'big'; i.alt = cur.cap; i.src = pics.get(cur.pic) || ''; return [i, el('p', 'cap', cur.cap), bar([button('main mid', ['ปิด'], () => history.back())])]; },
+  },
+  cal: {
+    title: () => 'เลือกวันที่', has: () => true,
+    draw() {
+      const last = num(today), end = monthStart(month, 1) - 1, picked = num(want[cur.from] || today), due = cur.from === 'reports' && got.reports ? got.reports.pending.map(p => p.date) : [], days = el('div', ''), step = (name, d, path, off) => {
+        const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path'), b = button('round', [s], () => { month = monthStart(month, d); paint(); });
+        s.setAttribute('class', 'i'); s.setAttribute('width', 24); s.setAttribute('height', 24); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', path); s.append(p); b.setAttribute('aria-label', name); b.disabled = off; return b;
+      };
+      const label = el('b', '', MON[day(month).getUTCMonth()] + ' ' + (day(month).getUTCFullYear() + 543)), pick = n => () => { want[cur.from] = ymd(n); dayR = null; got.reports = null; history.back(); };
+      label.setAttribute('aria-live', 'polite'); days.id = 'days';
+      for (let n = month; n <= end; n++) {
+        const ok = n <= last, mark = due.includes(ymd(n)), on = (n === picked ? 'on l r' : '') + (mark ? ' due' : ''), b = ok ? button(on, [String(day(n).getUTCDate())], pick(n)) : el('span', '', day(n).getUTCDate());
+        if (ok) { b.setAttribute('aria-label', dm(n) + (mark ? ' มีรายงานรอตรวจ' : '')); b.setAttribute('aria-pressed', String(n === picked)); }
+        if (n === month) b.style.gridColumnStart = day(n).getUTCDay() + 1;
+        days.append(b);
+      }
+      const week = el('div', 'week', '', DOW.map(x => el('span', '', x))); week.setAttribute('aria-hidden', 'true');
+      return [el('div', 'nav', '', [step('เดือนก่อน', -1, 'M15 3 6 12l9 9'), label, step('เดือนถัดไป', 1, 'm9 3 9 9-9 9', end >= last)]), week, days, bar([...(due.length ? [el('p', 'hint', 'ขีดสีน้ำเงินคือวันที่ยังมีรายงานรอตรวจ')] : []), el('div', 'two', '', [button('main edge', ['เมื่อวาน'], pick(last - 1)), button('main', ['วันนี้'], pick(last))])])];
+    },
+  },
+  reports: {
+    title: () => 'รายงาน', has: () => got.reports, get: () => api('adminReports', want.reports ? { date: want.reports } : {}), keep: r => { got.reports = r; want.reports = r.date; },
+    draw() {
+      const r = got.reports;
+      if (!r) return [];
+      const other = r.pending.filter(p => p.date !== r.date), n = home ? home.reports : 0, kids = [];
+      if (other.length) kids.push(button('other', [dm(num(other[0].date)) + ' ยังรอตรวจ ' + other[0].count + ' รายงาน' + (other.length > 1 ? ' และอีก ' + (other.length - 1) + ' วัน' : ''), arrow()], () => { want.reports = other[0].date; got.reports = null; show(); }));
+      kids.push(...r.reports.map(x => button('rep', [el('b', '', siteName(r, x.ProjectID)), el('strong', '', x.ProgressPct + '%'), el('small', '', x.by), reportState(x), meter(x.ProgressPct)], () => single({ k: 'reports', x, r }))));
+      return kids.concat(r.reports.length ? [] : el('p', 'say', 'ยังไม่มีรายงาน'), fresh(r), n ? bar([button('main', [el('span', '', 'ตรวจรายงาน'), el('span', '', n + ' เรื่อง')], () => startRun(SRC.reports(), n))]) : []);
+    },
+  },
+  leaves: {
+    title: () => 'การลา', ...load('leaves', 'adminLeaves'),
+    draw() {
+      const r = got.leaves;
+      if (!r) return [];
+      const n = r.pending.filter(x => canJudge(x, r)).length, m = x => x.Date.slice(0, 7);
+      const all = r.pending.concat(r.recent).sort((a, b) => m(b).localeCompare(m(a)) || (b.Status === 'Pending') - (a.Status === 'Pending')); // ใบที่รออยู่บนสุดของเดือน
+      let month = '';
+      const rows = all.flatMap(x => {
+        const a = num(x.Date), b = num(x.EndDate), from = monthStart(a), days = monthStart(a, 1) - from, [kind, ic] = kindOf(x), top = m(x) === month ? [] : [el('h2', 'month', monthName(a))];
+        month = m(x);
+        const i = el('i', x.Status === 'Rejected' ? 'no' : ''), w = Math.min(b, from + days - 1) - a + 1; // ลาข้ามเดือน แถบหยุดที่สิ้นเดือน
+        i.style.left = 'min(' + (a - from) / days * 100 + '%, 100% - 16px)'; i.style.width = w / days * 100 + '%';
+        const wait = x.Status === 'Pending', text = wait ? (x.EmployeeID !== r.me && x.ownerOnly ? 'รอเจ้าของ' : x.EmployeeID === r.me ? 'รอคนอื่นอนุมัติ' : 'รออนุมัติ') : x.Status === 'Approved' ? 'อนุมัติแล้ว' : x.Status === 'Rejected' ? 'ไม่อนุมัติ' : x.Status;
+        return top.concat(button('lv', [el('b', '', x.Name), state(text, text === 'รออนุมัติ' ? 'todo' : '', wait ? 'hourglass' : x.Status === 'Approved' ? 'check' : 'x'), el('span', 'kind', '', [icon(ic, 20), kind + ' ' + x.days + ' วัน']), el('small', '', period(a, b)), el('span', 'span', '', [i]),
+          el('small', '', x.RequestID + (x.cert === 'yes' ? ' มีใบรับรองแพทย์' : x.cert === 'none' ? ' ยังไม่แนบใบรับรอง' : '')), el('small', '', x.ApprovedByName ? 'โดย ' + x.ApprovedByName : '')], () => single({ k: 'leaves', x, r })));
+      });
+      return (rows.length ? rows : [el('p', 'say', 'ยังไม่มีใบลา')]).concat(fresh(r), n ? bar([button('main', [el('span', '', 'ตรวจใบลา'), el('span', '', n + ' ใบ')], () => startRun(SRC.leaves(), n))]) : []);
+    },
+  },
+  issues: {
+    title: () => 'ปัญหา', ...load('issues', 'adminIssues'),
+    draw() {
+      const r = got.issues;
+      if (!r) return [];
+      return (r.issues.length ? r.issues.map(i => el('section', 'iss', '', [el('h2', '', '', [icon(CATEGORIES[i.Category] ? CATEGORIES[i.Category][1] : 'triangle-alert', 26), CATEGORIES[i.Category] ? CATEGORIES[i.Category][0] : i.Category]),
+        ...(issueTags(i).length ? [tagBox(issueTags(i))] : []), el('p', '', i.Description), el('small', '', siteName(r, i.ProjectID) + ' ' + dm(num(i.date)) + ' โดย ' + i.by)])) : [el('p', 'say', 'ไม่มีปัญหาที่ยังเปิดอยู่')]).concat(fresh(r));
+    },
+  },
+  users: {
+    title: () => 'ผู้ใช้', ...load('users', 'adminUsers'), side: () => [[icon('history', 20), 'ประวัติ'], () => { got.log = null; go({ view: 'log' }); }],
+    draw() {
+      const r = got.users;
+      if (!r) return [];
+      const n = r.users.filter(u => u.line === 'pending').length;
+      const rows = r.users.slice().sort((a, b) => (b.line === 'pending') - (a.line === 'pending')).map(u => {
+        const fixed = u.Role === 'Owner' || u.EmployeeID === r.me, wait = u.line === 'pending';
+        const kids = [el('span', 'face', '', [icon('user-round', 22)]), el('span', '', '', [el('b', '', u.Name + (u.EmployeeID === r.me ? ' (คุณ)' : '')), el('small', u.line === 'ok' ? '' : 'pend', u.EmployeeID + ' ' + { ok: 'ผูก LINE แล้ว', pending: 'รออนุมัติ', none: 'ยังไม่ลงทะเบียน' }[u.line])]), el('em', u.Role === 'Worker' || !u.Role ? '' : 'up', roleName(u))];
+        return fixed && !wait ? el('div', 'man', '', kids) : button('man', kids.concat(arrow()), wait ? () => single({ k: 'users', u, r }) : () => roleSheet(u));
+      });
+      return rows.concat(fresh(r), n ? bar([button('main', [el('span', '', 'ตรวจคนใหม่'), el('span', '', n + ' คน')], () => startRun(SRC.users(), n))]) : []);
+    },
+  },
+  log: {
+    title: () => 'ประวัติการแก้ไข', ...load('log', 'adminLog'),
+    draw() {
+      const r = got.log;
+      if (!r) return [];
+      return (r.log.length ? r.log.map(x => el('div', 'log', '', [el('div', '', '', [el('span', '', dm(num(x.time.slice(0, 10))) + ' ' + x.time.slice(11, 16)), el('span', '', x.by)]), el('p', '', x.Detail)])).concat(el('p', 'say', 'แสดง 100 รายการล่าสุด')) : [el('p', 'say', 'ยังไม่มีการแก้ไข')]).concat(fresh(r));
+    },
+  },
+  settings: {
+    title: () => 'ตั้งค่า', ...load('settings', 'adminSettings'),
+    draw() {
+      const r = got.settings;
+      if (!r) return [];
+      const b = button('switch', [el('i')], async () => {
+        const x = await send('adminSetTest', { on: !r.test });
+        if (!x) return;
+        if (!x.ok) return say(x.message, false, true);
+        stale(); home = null; got.settings = x; flash = [x.test ? 'เปิดข้อมูลทดสอบแล้ว' : 'กลับมาใช้ข้อมูลจริงแล้ว']; show();
+      });
+      b.setAttribute('role', 'switch'); b.setAttribute('aria-checked', String(r.test)); b.setAttribute('aria-label', 'ใช้ข้อมูลทดสอบ');
+      return [b, el('div', 'setting', '', [el('b', '', r.test ? 'กำลังใช้ข้อมูลทดสอบ' : 'ใช้ข้อมูลจริงอยู่'), 'เปิดแล้วลองกดได้ทุกอย่าง ไม่ปนข้อมูลจริง\nและไม่ส่ง LINE หาใคร มีผลกับคุณคนเดียว\nปิดเองตอนเที่ยงคืน เริ่มข้อมูลใหม่ทุกครั้งที่เปิด\nอย่าลงเวลาจริงตอนเปิดอยู่']), bar([button('line', [icon('history'), 'ประวัติการแก้ไข'], () => { got.log = null; go({ view: 'log' }); })])];
+    },
+  },
+  // ตัดสินทีละเรื่อง: run.src คือที่ที่ยังไม่ได้เปิดดู run.cases คือเรื่องที่โหลดมาแล้ว โหลดทีละวัน เรื่องแรกจึงขึ้นเร็ว
+  review: {
+    title: () => (run.cases[0] ? { late: 'คนมาช้า', reports: 'รายงาน', leaves: 'ใบลา', users: 'คนใหม่' }[run.cases[0].k] : ''), has: () => run.cases.length || !run.src.length,
+    get: () => api(run.src[0].act, run.src[0].data), keep: r => { const s = run.src.shift(); run.cases = s.pick(r); },
+    side: () => run.cases.length && total() > 1 && [['ข้าม'], () => { if (!sending) { run.skip++; next(); } }],
+    head() {
+      const n = total();
+      if (!this.has() || n < 2) return;
+      const box = el('span', 'steps', '', n > 12 ? [] : Array.from({ length: n }, (_, i) => el('i', i < run.at ? 'past' : i === run.at ? 'here' : ''))), text = 'เรื่องที่ ' + (run.at + 1) + ' จาก ' + n;
+      if (!run.cases.length) return;
+      if (n > 12) { $('title').textContent = text; return; }
+      box.setAttribute('role', 'img'); box.setAttribute('aria-label', text); $('title').replaceChildren(box);
+    },
+    draw() {
+      if (!this.has()) return [];
+      const c = run.cases[0];
+      if (c) return CASE[c.k](c);
+      const lines = run.at ? [run.at - run.skip > 0 && 'ผ่าน ' + run.ok + ' เรื่อง ไม่ผ่าน ' + run.no + ' เรื่อง', run.skip && 'ข้ามไว้ ' + run.skip + ' เรื่อง', run.gone && 'คนอื่นตัดสินไปก่อน ' + run.gone + ' เรื่อง', run.sent && (testOn ? 'โหมดทดสอบ ไม่ได้ส่ง LINE จริง' : 'ส่ง LINE ถึงเจ้าตัวแล้ว ' + run.sent + ' เรื่อง'), run.unsent.length && 'ส่ง LINE ไม่ได้ ช่วยบอก ' + run.unsent.join(', ') + ' ด้วย'].filter(Boolean) : [];
+      return [el('div', 'end', '', [el('span', '', '', [icon('check', 96)]), el('h2', '', run.skip ? 'ดูครบแล้ว' : 'ตัดสินครบแล้ว'), el('b', '', run.at ? run.at + ' เรื่อง' : 'ไม่มีเรื่องรอคุณ'), lines.join('\n')]), bar([button('main mid', ['เสร็จแล้ว'], () => history.back())])];
+    },
+  },
+  why: {
+    title: () => 'ตีกลับ', has: () => true,
+    draw() {
+      const c = run.cases[0], box = el('textarea'), no = button('main', [icon('file-x', 24), 'ตีกลับ'], () => ask('ตีกลับรายงาน ' + siteName(c.r, c.x.ProjectID) + '?', ['เหตุผล: ' + c.why.trim(), 'ระบบจะส่ง LINE บอก ' + c.x.by + ' แก้กลับไม่ได้'], 'ตีกลับ', () => decide(c, 'adminSetReport', { reportId: c.x.ReportID, op: 'return', note: c.why.trim() }, 'no', c.x.by)));
+      const chips = ['รูปไม่ชัด', 'ข้อมูลไม่ครบ', 'ตัวเลขไม่ตรงกับรูป'].map(w => button('line', [w], () => { box.value = (box.value.includes(w) ? box.value.replace(w, '').replace(/ +/g, ' ').trim() : (box.value.trim() + ' ' + w).trim()).slice(0, 300); typed(); }));
+      const typed = () => { c.why = box.value; no.disabled = !c.why.trim(); chips.forEach(b => b.setAttribute('aria-pressed', String(c.why.includes(b.textContent)))); };
+      box.maxLength = 300; box.value = c.why || ''; box.placeholder = 'พิมพ์เอง หรือกดปุ่มด้านล่าง'; box.setAttribute('aria-label', 'เหตุผลที่ตีกลับ'); box.oninput = typed; typed();
+      return [el('div', 'top', '', [el('b', '', 'ตีกลับเพราะอะไร')]), el('p', 'under', siteName(c.r, c.x.ProjectID) + ' ของ ' + c.x.by), box, el('div', 'chips', '', chips), el('p', 'under', 'คนเขียนจะเห็นเหตุผลนี้'), bar([two(button('main edge', ['ยกเลิก'], () => history.back()), no)])];
+    },
+  },
+  sites: {
+    title: () => 'หน้างาน', ...load('sites', 'adminSites'),
+    draw() {
+      const r = got.sites;
+      if (!r) return [];
+      const rows = r.sites.slice().reverse().map(s => button('site', [icon('map-pin', 26), el('b', '', s.ProjectName), state(SITE_STATUS[s.Status] || s.Status || 'ยังไม่กำหนดสถานะ', s.Status === 'Active' ? 'todo' : ''), arrow(),
+        el('small', '', (s.points.length ? s.points.length + ' จุด รัศมี ' + s.radius + ' ม. ' : '') + 'ช่าง ' + s.workers.length + ' คน'), el('small', '', 'ต้องถึง ' + s.arriveBy + (s.lateGrace ? ' ผ่อนผัน ' + s.lateGrace + ' นาที' : '')), ...(s.points.length ? [] : [tagBox(['ยังไม่มีพิกัด'])])], () => openSite(r, s)));
+      return [el('p', 'say', 'ช่างลงเวลาได้เฉพาะที่ "กำลังทำ"')].concat(rows.length ? rows : el('p', 'say', 'ยังไม่มีหน้างาน'), fresh(r), bar([button('main mid', ['เพิ่มหน้างาน'], () => openSite(r, { ProjectName: '', SiteAddress: '', Status: 'Active', radius: r.radius, arriveBy: r.arriveBy, lateGrace: 0, points: [], workers: [] }))]));
+    },
+  },
+  site: {
+    title: () => draft.name.trim() || 'หน้างานใหม่', has: () => true,
+    draw() {
+      const d = draft; d.points = d.points.filter(filled);
+      const link = (ic, name, value, view, need) => button('line' + (need ? ' need' : ''), [icon(ic, 19), name + (value ? ' ' + value : '')], () => go({ view }));
+      const step = (ic, name, key, by, o) => {
+        const i = el('input'); Object.assign(i, o, { value: d[key] }); i.setAttribute('aria-label', name);
+        i.oninput = () => { d[key] = i.value; if (key === 'radius') drawSite(); };
+        const b = (sign, word) => { const x = button('', [sign < 0 ? '−' : '+'], () => { d[key] = i.value = by(d[key], sign); if (key === 'radius') drawSite(); }); x.setAttribute('aria-label', word + ' ' + name); return x; };
+        return el('div', 'step', '', [icon(ic, 22), el('span', '', name), b(-1, 'ลด'), i, b(1, 'เพิ่ม')]);
+      };
+      const clamp = (n, a, b) => Math.max(a, Math.min(b, n)), status = Object.keys(SITE_STATUS).map(k => { const b = button('line', [k === 'Planned' ? 'เตรียม' : SITE_STATUS[k]], () => { d.status = k; repaint(); }); b.setAttribute('aria-pressed', String(d.status === k)); return b; });
+      setTimeout(drawSite);
+      return [el('div', 'three', '', [link('pencil-line', 'ชื่อ ที่อยู่', '', 'sname', !d.name.trim()), link('map-pin', 'จุด', d.points.length || '', 'points', !d.points.length || d.points.some(p => badAt(p.at))), link('users-round', 'ช่าง', d.workers.length || '', 'crew')]),
+        step('circle-dot', 'รัศมี เมตร', 'radius', (v, s) => String(clamp((+v || 0) + s * 10, 20, 2000)), { inputMode: 'numeric', maxLength: 4 }),
+        step('clock', 'ต้องถึงภายใน', 'arriveBy', (v, s) => { const m = clamp((mins(hm(v)) || 0) + s * 5, 0, 1435); return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); }, { inputMode: 'decimal', maxLength: 5 }),
+        step('hourglass', 'ผ่อนผัน นาที', 'lateGrace', (v, s) => String(clamp((+v || 0) + s * 5, 0, 15)), { inputMode: 'numeric', maxLength: 2 }),
+        el('div', 'four', '', status), bar([el('p', 'hint', d.status === 'Active' ? 'เริ่มใช้กับการลงเวลาครั้งต่อไป' : 'ช่างลงเวลาที่นี่ไม่ได้'), button('main mid', ['บันทึก'], () => saveSite())])];
+    },
+  },
+  sname: {
+    title: () => 'ชื่อและที่อยู่', has: () => true,
+    draw() { return [...field('ชื่อหน้างาน', 'input', draft.name, 150, 'เช่น อาคาร D', v => { draft.name = v; }), ...field('ที่อยู่ ไม่ใส่ก็ได้', 'textarea', draft.address, 300, 'บ้านเลขที่ ถนน ตำบล', v => { draft.address = v; }), done()]; },
+  },
+  points: {
+    title: () => 'จุดลงเวลา', has: () => true,
+    draw() {
+      const d = draft; d.points = d.points.filter(filled);
+      const n = d.points.length, rows = d.points.map((p, i) => button('site', [icon('map-pin', 26), el('b', '', i ? p.name.trim() || 'จุดที่ ' + (i + 1) : 'จุดหลัก'), el('span'), arrow(), el('small', '', p.at || 'ยังไม่ใส่พิกัด'), ...(badAt(p.at) ? [tagBox(['พิกัดไม่ถูกต้อง'])] : [])], () => go({ view: 'point', i })));
+      const add = button('line', [icon('plus'), n ? 'เพิ่มจุด' : 'ใส่จุดหลัก'], () => { d.points.push({ name: '', at: '' }); go({ view: 'point', i: n }); }); add.style.marginBottom = '12px';
+      return [el('p', 'say', 'อยู่ในรัศมีของจุดไหนก็ได้ นับว่าอยู่ในพื้นที่')].concat(rows, n ? [] : el('p', 'say', 'ยังไม่มีจุด ใส่อย่างน้อย 1 จุด'), bar([...(n < 10 ? [add] : []), button('main mid', ['เสร็จแล้ว'], () => history.back())]));
+    },
+  },
+  point: {
+    title: () => (cur.i ? 'จุดเพิ่ม' : 'จุดหลัก'), has: () => true, side: () => cur.i > 0 && [['ลบ'], () => { draft.points.splice(cur.i, 1); history.back(); }],
+    draw() {
+      const p = draft.points[cur.i];
+      if (!p) return [];
+      const at = field('พิกัด', 'input', p.at, 60, '7.8804, 98.3923', v => { p.at = v; link(); }), map = el('a', 'line', '', [icon('map'), 'เปิดดูในแผนที่']), note = el('p', 'say', 'ใน Google Maps กดค้างที่จุดนั้น\nคัดลอกตัวเลขพิกัด แล้วมาวางที่นี่'), here = button('line', [icon('map-pin'), 'ใช้จุดที่ยืนอยู่'], () => {
+        if (!navigator.geolocation) { note.textContent = 'เครื่องนี้ไม่มี GPS'; return; }
+        here.disabled = true; note.textContent = 'กำลังอ่าน GPS...';
+        navigator.geolocation.getCurrentPosition(g => {
+          p.at = at[1].value = g.coords.latitude.toFixed(6) + ', ' + g.coords.longitude.toFixed(6); link(); here.disabled = false;
+          note.textContent = 'อ่านตำแหน่งแล้ว คลาดเคลื่อนราว ' + Math.round(g.coords.accuracy) + ' ม.' + (g.coords.accuracy > 50 ? '\nออกไปที่โล่งแล้วกดใหม่จะแม่นกว่านี้' : '');
+        }, () => { here.disabled = false; note.textContent = 'อ่าน GPS ไม่ได้ เปิด Location ให้ LINE แล้วกดใหม่'; }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+      });
+      const link = () => { const c = pair(p.at); map.hidden = !c.length; map.href = 'https://www.google.com/maps?q=' + c.join(','); };
+      map.target = '_blank'; map.rel = 'noopener'; note.setAttribute('role', 'status'); note.style.whiteSpace = 'pre-line'; link();
+      return [...(cur.i ? field('ชื่อจุด', 'input', p.name, 60, 'เช่น ที่จอดรถ', v => { p.name = v; }) : []), ...at, note, here, map, bar([button('main mid', ['ใช้จุดนี้'], () => { const bad = badAt(p.at); if (bad) say(bad, false, true); else history.back(); })])];
+    },
+  },
+  crew: {
+    title: () => 'ช่างที่นี่', sub: () => 'เลือกแล้ว ' + draft.workers.length + ' คน', has: () => true,
+    draw() {
+      const d = draft;
+      return [el('p', 'say', 'แอดมินและเจ้าของลงเวลาได้ทุกที่อยู่แล้ว')].concat(d.people.length ? d.people.map(p => {
+        const b = button('mate', [el('i', '', '', [icon('check', 20)]), el('span', '', p.Name), el('small', '', p.EmployeeID)], () => { const i = d.workers.indexOf(p.EmployeeID); if (i < 0) d.workers.push(p.EmployeeID); else d.workers.splice(i, 1); repaint(); });
+        b.setAttribute('aria-pressed', String(d.workers.includes(p.EmployeeID))); return b;
+      }) : el('p', 'say', 'ยังไม่มีช่างในระบบ'), bar([el('p', 'hint', 'คนที่เอาออก ลงเวลาที่นี่ได้ถึงสิ้นวันนี้'), button('main mid', ['เสร็จแล้ว'], () => history.back())]));
+    },
+  },
+};
+let month = 0; // วันที่ 1 ของเดือนในปฏิทิน
+const monthStart = (n, add) => Date.UTC(day(n).getUTCFullYear(), day(n).getUTCMonth() + (add || 0), 1) / 864e5;
+$('date').onclick = () => { month = monthStart(num(want[cur.view] || today)); go({ view: 'cal', from: cur.view }); };
+
+// ===== รูป: ส่งผ่านเซิร์ฟเวอร์ทีละรูป ขอพร้อมกันหลายรูปอาจแย่งคิวกับช่างที่กำลังลงเวลา =====
+const pics = new Map();
+let queue = [], pulling = false;
+function shot(id, top, under, early, name) {
+  const box = el('span', '', 'กำลังโหลด'), cap = [name, top, under].filter(Boolean).join('\n');
+  const show = () => { const i = el('img', ''); i.alt = name; i.src = pics.get(id); box.replaceChildren(i); };
+  const job = { async pull() {
+    box.textContent = 'กำลังโหลด';
+    try {
+      const r = await api('adminPhoto', { photoId: id });
+      if (!r.ok) throw new Error(r.message);
+      pics.set(id, 'data:image/jpeg;base64,' + r.photoBase64); show();
+    } catch { box.textContent = 'เปิดไม่ได้ แตะเพื่อลองใหม่'; job.failed = true; }
+  } };
+  if (pics.has(id)) show(); else queue.push(job);
+  const b = button('shot' + (early ? ' early' : ''), [box, el('b', '', top), el('small', '', under)], () => {
+    if (pics.has(id)) go({ view: 'pic', pic: id, cap }); else if (job.failed) { job.failed = false; queue.push(job); pull(); }
+  });
+  b.setAttribute('aria-label', 'ดู' + cap.replace(/\n/g, ' '));
+  return b;
+}
+async function pull() {
+  if (pulling) return;
+  pulling = true;
+  while (queue.length) await queue.shift().pull();
+  pulling = false;
+}
+
+// ===== สลับจอ: ปุ่มย้อนกลับของเครื่องถอยทีละจอ ไม่ใช่ปิดหน้า =====
+history.scrollRestoration = 'manual';
+const tops = {}; // เลื่อนค้างไว้ตรงไหนของแต่ละจอ
+function paint() {
+  const v = VIEWS[cur.view]; queue = [];
+  $('title').textContent = v.title(); $('sub').textContent = v.sub ? v.sub() : ''; $('sub').hidden = !$('sub').textContent;
+  const at = want[cur.view]; $('view').inert = false;
+  $('date').hidden = at === undefined; $('sun').hidden = !['home', 'leaves', 'sites', 'sname', 'points'].includes(cur.view);
+  const side = v.side && v.side(); $('side').hidden = !side; if (side) { $('side').replaceChildren(...side[0]); $('side').onclick = side[1]; }
+  $('page').classList.toggle('mapped', cur.view === 'site'); $('map').hidden = cur.view !== 'site'; if (cur.view !== 'site') $('mapNote').hidden = true; $('date').disabled = !today;
+  if (today) { $('dateText').textContent = dayName(num(at || today), num(today)); $('date').setAttribute('aria-label', 'เลือกวันที่ ตอนนี้ ' + $('dateText').textContent); }
+  const kids = v.draw(); $('view').replaceChildren(...kids); $('view').classList.toggle('barred', !!kids.length && kids[kids.length - 1].className === 'bar');
+  if (v.head) v.head();
+  if (cur.view === 'review' || cur.view === 'why') hush();
+  $('back').setAttribute('aria-label', cur.view === 'home' ? 'กลับหน้าลงเวลา' : 'กลับ'); look(); pull();
+}
+// วาดใหม่โดยปุ่มที่เพิ่งกดยังถูกเลือกอยู่ (คนใช้แป้นพิมพ์หรือโปรแกรมอ่านจอ)
+function repaint() { const all = () => Array.from($('view').querySelectorAll('button')), i = all().indexOf(document.activeElement); paint(); if (i >= 0 && all()[i]) all()[i].focus({ preventScroll: true }); }
+let flash = []; // ข้อความที่ต้องเห็นในจอถัดไป [ข้อความ, เป็นคำเตือน]
+async function show(top) {
+  const v = VIEWS[cur.view], news = flash; flash = []; seq++; say(news[0] || '', false, news[1]); paint(); scrollTo(0, top || 0);
+  if (v.get && (v.always || !v.has())) { await refresh(news); if (top) scrollTo(0, top); }
+}
+function go(change) { tops[cur.view] = scrollY; cur = Object.assign({}, cur, change, { n: cur.n + 1 }); history.pushState(cur, ''); show(); $('title').focus({ preventScroll: true }); }
+const IN_SITE = ['site', 'sname', 'points', 'point', 'crew'];
+addEventListener('popstate', e => {
+  if (!$('gate').hidden) return;
+  let to = e.state && VIEWS[e.state.view] ? e.state : HOME;
+  if ($('sheet').open) $('sheet').close();
+  if (dirty() && !IN_SITE.includes(to.view)) { // แก้หน้างานค้าง: อยู่จอเดิมก่อนแล้วถาม
+    history.pushState(cur, '');
+    return ask('ยังไม่ได้บันทึก', ['ออกตอนนี้ ที่แก้ไว้จะหาย'], 'ออก ไม่บันทึก', () => { draft = null; history.back(); }, 'แก้ต่อ');
+  }
+  // จอที่ข้อมูลอยู่ในหน้าอย่างเดียว เปิดหน้าใหม่หรือกดไปข้างหน้าแล้วไม่มีข้อมูล
+  if ((IN_SITE.includes(to.view) && !draft) || (to.view === 'review' && !run) || (to.view === 'why' && !(run && run.cases[0] && run.cases[0].k === 'reports')) || (to.view === 'point' && !draft.points[to.i])) { to = HOME; history.replaceState(to, ''); }
+  if (!IN_SITE.includes(to.view)) draft = null;
+  tops[cur.view] = scrollY; cur = to; show(tops[cur.view]); $('title').focus({ preventScroll: true });
+});
+addEventListener('beforeunload', e => { if (dirty()) e.preventDefault(); });
+$('back').onclick = () => { if (cur.view === 'home') location.href = 'index-new.html'; else history.back(); };
+addEventListener('pageshow', e => { if (e.persisted && $('gate').hidden) refresh(); }); // กลับมาจากหน้าแผนที่หรือหน้าเดิม
+
+// ===== โหลดข้อมูล =====
+function say(text, retry, warn) { $('statusText').textContent = text; $('status').hidden = !text; $('status').className = retry || warn ? '' : 'calm'; $('retry').hidden = !retry; }
+$('retry').onclick = () => refresh();
+async function refresh(news = []) { // news = ข้อความจากจอก่อนที่ต้องยังเห็นหลังโหลดเสร็จ
+  const mine = ++seq, v = VIEWS[cur.view]; // seq: คำตอบของจอที่ออกไปแล้วต้องไม่ทับจอใหม่
+  if (!v.get) return;
+  const first = !v.has();
+  if (first) say('กำลังโหลด...'); else busy(true);
+  let r;
+  try { r = await v.get(); } catch (e) {
+    if (mine !== seq) return;
+    if (!today) throw e; // ยังไม่เคยเปิดได้เลย
+    busy(false);
+    return say(v.has() ? 'โหลดไม่สำเร็จ ยังเป็นข้อมูลเดิม ตรวจอินเทอร์เน็ต' : 'โหลดไม่สำเร็จ ตรวจอินเทอร์เน็ต', true);
+  }
+  if (mine !== seq) return;
+  if (!r.ok) {
+    if (r.message === NO_RIGHT) return gate('shield-check', 'เฉพาะแอดมิน', r.message, { go: true });
+    if (!today) return gate('triangle-alert', 'เปิดหน้าแอดมินไม่ได้', r.message, { go: true, reload: true });
+    busy(false);
+    return say(r.message, true);
+  }
+  today = r.timestamp.slice(0, 10); v.keep(r);
+  if (!v.has()) return refresh(news); // วันนี้ไม่มีเรื่องค้างแล้ว ไปวันถัดไป
+  if (first || !$('retry').hidden) say(news[0] || '', false, news[1]);
+  paint();
+}
+function gate(name, title, text, o) {
+  home = dayR = manR = run = draft = null; got = {}; queue = []; if ($('sheet').open) $('sheet').close(); pics.clear(); $('view').replaceChildren(); // ไม่มีสิทธิ์แล้วต้องไม่เหลือข้อมูลในหน้า
+  $('gateIcon').setAttribute('href', '#i-' + name); $('gateTitle').textContent = title; $('gateText').textContent = text;
+  $('gateCode').textContent = o.code || ''; $('gateCode').hidden = !o.code;
+  $('again').hidden = !!o.go; $('goIndex').hidden = !o.go; $('again2').hidden = !o.reload;
+  $('page').hidden = true; $('gate').hidden = false; look(); $('gateTitle').focus();
+}
+$('again').onclick = $('again2').onclick = () => location.reload();
+
+(async () => {
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    idToken = liff.getIDToken();
+    if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
+    history.replaceState(HOME, '');
+    look(); await refresh();
+  } catch (e) {
+    // e.code = รหัสข้อผิดพลาดของ LINE ไว้แจ้งแอดมิน นอกนั้นคือต่อระบบไม่ได้
+    gate('triangle-alert', 'เปิดไม่สำเร็จ', 'ตรวจอินเทอร์เน็ตแล้วโหลดใหม่\nถ้ายังไม่ได้ ปิดหน้านี้แล้วเปิดใหม่จาก LINE', { code: e.code });
+  } finally {
+    $('f2pLoad').classList.add('ready');
+  }
+})();
+</script>
+</body>
+</html>

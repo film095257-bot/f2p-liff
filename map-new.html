@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c12">
+<title>F2P แผนที่</title>
+<!-- ไอคอน: Lucide 1.98.0 https://lucide.dev
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+===
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+<style>
+:root { --bg:#0a0c12; --ink:#fff; --btn:#2b62ff; --mute:#aab2c2; --edge:#fff; --box:#151923; --off:#5b6273; --rule:#2b3040; --sel:#fff; --selink:#111318; --warn:#ffb020; --card:#fff; --shadow:none; --safe:env(safe-area-inset-bottom, 0px); }
+:root.sun, :root.light { --bg:#fff; --ink:#111318; --btn:#1f4fe0; --mute:#4a5260; --edge:#111318; --box:#fff; --off:#9aa3b2; --rule:#d3d8e1; --sel:#111318; --selink:#fff; --warn:#8a4b00; }
+:root.light:not(.sun) { --bg:#eceff4; --edge:#d3d9e3; --box:#f3f5f9; --shadow:0 7px 18px #26365c1f; }
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+[hidden] { display:none !important; }
+body { font:500 16px/1.4 Anuphan,"Noto Sans Thai",system-ui,sans-serif; background:var(--bg); color:var(--ink); -webkit-text-size-adjust:100%; overflow-wrap:anywhere; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; }
+button, a { font:inherit; color:inherit; background:none; border:0; text-decoration:none; cursor:pointer; touch-action:manipulation; }
+button:focus-visible, a:focus-visible, textarea:focus-visible, h1:focus-visible { outline:3px solid #ffb020; outline-offset:2px; }
+h1:focus { outline:0; }
+.i { flex:none; fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
+#testBar { position:sticky; top:0; z-index:6; padding:8px 12px; background:#b45309; color:#fff; font-size:14px; font-weight:600; text-align:center; }
+.head { display:flex; align-items:center; gap:12px; padding-top:16px; }
+.head h1 { flex:1; min-width:0; font-size:24px; line-height:1.25; }
+.round { width:48px; height:48px; flex:none; border-radius:50%; border:2px solid var(--edge); display:grid; place-items:center; }
+.round svg { stroke-width:3.2; }
+.light .round, .light #sun { background:#fff; box-shadow:var(--shadow); }
+#sun { display:flex; align-items:center; gap:8px; height:48px; padding:0 12px; border-radius:24px; border:2px solid var(--edge); font-size:17px; font-weight:600; flex:none; }
+.line { display:flex; align-items:center; justify-content:center; gap:8px; min-height:54px; padding:0 14px; border-radius:27px; border:2px solid var(--edge); font-size:20px; font-weight:600; }
+.bar { position:sticky; z-index:5; bottom:0; margin-top:auto; padding:14px 0 calc(16px + var(--safe)); background:linear-gradient(transparent,var(--bg) 14px); }
+.main { width:100%; min-height:74px; padding:0 30px; border-radius:37px; background:var(--btn); color:#fff; font-size:28px; font-weight:700; display:flex; align-items:center; justify-content:space-between; }
+.main.mid { justify-content:center; }
+.main:disabled { opacity:.6; cursor:wait; }
+.nav { display:flex; align-items:center; gap:8px; margin-top:14px; }
+.nav b { font-size:21px; text-align:center; flex:none; min-width:92px; }
+.nav .round { width:46px; height:46px; }
+.nav .round:disabled { opacity:.25; cursor:default; }
+.week, #days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin:0 -8px; text-align:center; }
+.week { font-size:16px; margin-top:4px; }
+#days > * { position:relative; z-index:0; display:grid; place-items:center; font-size:25px; font-weight:600; }
+#days > span { color:var(--off); font-weight:500; }
+#days > .on { color:#fff; font-weight:700; }
+#days > .on::before { content:""; position:absolute; z-index:-1; top:50%; left:0; right:0; height:44px; margin-top:-22px; background:var(--btn); }
+#days > .on.l::before { left:calc(50% - 22px); border-radius:22px 0 0 22px; }
+#days > .on.r::before { right:calc(50% - 22px); border-radius:0 22px 22px 0; }
+#days > .on.l.r::before { border-radius:22px; }
+.card { background:var(--card); box-shadow:var(--shadow); border-radius:28px; margin-top:7vh; padding:32px 20px; text-align:center; }
+.sun .card { border:2px solid var(--edge); }
+.dot { width:68px; height:68px; margin:0 auto 14px; border-radius:50%; display:grid; place-items:center; background:var(--btn); color:#fff; }
+.card h1 { font-size:27px; }
+.card p { font-size:18px; color:var(--mute); white-space:pre-line; margin-top:6px; }
+.card small { display:block; font-size:14px; color:var(--mute); margin-top:10px; }
+.card .line { margin:18px auto 0; padding:0 28px; border-color:var(--ink); }
+#digits { display:flex; justify-content:center; gap:8px; margin-top:16px; }
+#digits span { width:54px; height:66px; border-radius:16px; border:1.5px solid var(--edge); background:var(--box); display:grid; place-items:center; font-size:34px; font-weight:700; }
+.f2p-load { position:fixed; inset:0; z-index:10; background:var(--bg); display:grid; place-items:center; text-align:center; transition:opacity .3s,visibility .3s; }
+.f2p-load.ready { opacity:0; visibility:hidden; pointer-events:none; }
+.f2p-load strong { display:block; font-size:40px; line-height:1.3; }
+.f2p-load i { display:block; width:200px; height:6px; margin-top:16px; border-radius:3px; background:linear-gradient(90deg,var(--rule) 25%,var(--btn) 50%,var(--rule) 75%); background-size:250% 100%; animation:scan 1.25s linear infinite; }
+@keyframes scan { from { background-position:130% 0 } to { background-position:-30% 0 } }
+button:active:not(:disabled), a:active { transform:scale(.97); }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+
+/* ===== แผนที่ ===== */
+html, body { height:100%; }
+body { overflow:hidden; height:100svh; }
+#stage { position:relative; flex:1; min-height:0; overflow:hidden; --sheet:250px; }
+#stage.under { visibility:hidden; }
+#map { position:absolute; inset:0; z-index:0; isolation:isolate; background:#dfe4ec; font:inherit; }
+#noMap { position:absolute; inset:110px 24px auto; text-align:center; font-size:18px; font-weight:600; color:#111318; }
+/* ข้อความที่มาของแผนที่อยู่เหนือแผ่นล่างเสมอ */
+#map .leaflet-bottom { bottom:var(--sheet); }
+#map .leaflet-control-attribution { font-size:12px; line-height:18px; padding:0 8px; background:#ffffffd9; color:#111318; } #map .leaflet-control-attribution a { color:#1f4fe0; }
+#map .leaflet-top { top:104px; } #map .leaflet-bar { border:0; margin:0 16px 0 0; } #map .leaflet-bar a { width:44px; height:44px; line-height:44px; font-size:24px; color:var(--ink); background:var(--bg); border-color:var(--rule); }
+
+#top { position:absolute; z-index:3; top:16px; left:16px; right:16px; pointer-events:none; } #top > * > * { pointer-events:auto; }
+.keys { display:flex; align-items:center; gap:12px; }
+.keys > *, #tools button { background:var(--bg); }
+.keys #date { display:flex; align-items:center; justify-content:center; gap:8px; min-width:156px; height:48px; padding:0 16px 0 13px; border-radius:24px; border:2px solid var(--edge); font-size:17px; font-weight:700; } #dateText { flex:1; }
+.keys #sun { margin-left:auto; }
+#fixed { display:inline-block; margin-top:8px; padding:3px 14px; border-radius:14px; background:var(--bg); font-size:15px; font-weight:600; }
+#news { display:flex; margin-top:8px; } #status { padding:8px 14px; border-radius:18px; background:#ffb020; color:#111318; font-size:16px; font-weight:600; display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+#status.calm { background:var(--bg); color:var(--ink); } #retry { min-height:44px; padding:0 16px; border-radius:22px; background:#111318; color:#fff; font-weight:700; }
+#tools { position:absolute; z-index:2; left:16px; bottom:calc(var(--sheet) + 28px); display:flex; gap:8px; }
+#tools.off { visibility:hidden; }
+#tools button { display:flex; align-items:center; gap:7px; height:46px; padding:0 14px; border-radius:23px; border:2px solid var(--edge); font-size:17px; font-weight:700; }
+#tools [aria-pressed=true] { background:var(--sel); color:var(--selink); border-color:var(--sel); }
+
+/* แผ่นล่าง */
+#sheet { position:absolute; z-index:4; left:0; right:0; bottom:0; max-height:calc(100% - 200px); display:flex; flex-direction:column; padding:14px 16px calc(16px + var(--safe)); border-radius:28px 28px 0 0; background:var(--bg); }
+.sun #sheet { box-shadow:0 -2px 0 #111318; }
+.top { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:46px; padding:0 4px 4px; } .top h2 { min-width:0; font-size:26px; line-height:1.25; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; } .top h2:focus { outline:0; }
+.top > b { flex:none; font-size:26px; } .top .tags { justify-content:flex-end; flex:none; max-width:55%; }
+#fresh { flex:none; min-height:46px; display:flex; align-items:center; gap:8px; font-size:17px; } #fresh:disabled { opacity:.55; }
+.sub { padding:0 4px 4px; font-size:16px; }
+.rows { overflow-y:auto; min-height:44px; -webkit-overflow-scrolling:touch; } .rows > p { padding:6px 4px; font-size:19px; }
+.pick { display:grid; grid-template-columns:minmax(30%,1fr) auto minmax(0,auto) 14px; align-items:center; gap:10px; width:100%; min-height:44px; padding:3px 4px; text-align:left; font-size:19px; } .pick > b { font-variant-numeric:tabular-nums; }
+.pick > .tags, .pick > small { justify-self:end; } .pick > .tags { justify-content:flex-end; } .pick > small { font-size:18px; }
+.go { width:9px; height:15px; stroke-width:2.8; justify-self:end; }
+.log { display:grid; grid-template-columns:54px minmax(0,1fr) auto; gap:10px; padding:4px; font-size:19px; line-height:1.3; } .log b { font-variant-numeric:tabular-nums; } .log .far { color:var(--warn); font-weight:700; }
+.tags { display:flex; flex-wrap:wrap; gap:4px; } .tag { display:inline-flex; align-items:center; gap:5px; min-height:30px; padding:0 11px; border-radius:15px; background:#ffb020; color:#111318; font-size:17px; font-weight:700; line-height:1.2; white-space:nowrap; }
+.two { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:10px; margin-top:10px; } .two .line { padding:0 10px; } .two .line span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#sheet .main { flex:none; margin-top:12px; } .main[aria-disabled=true] { background:var(--box); color:var(--mute); font-size:20px; }
+.cuts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px; margin-top:6px; }
+.cuts button { min-height:80px; padding:4px 2px; border-radius:22px; border:2px solid var(--edge); font-size:16px; line-height:1.3; } .cuts b { display:block; font-size:33px; line-height:1.2; font-variant-numeric:tabular-nums; } #sheet .see b { color:var(--warn); }
+.cuts [aria-pressed=true] { background:var(--sel); color:var(--selink); border-color:var(--sel); }
+
+/* หมุด */
+.pin { position:relative; width:60px; height:60px; display:grid; place-items:center; color:#111318; font:700 16px/1 Anuphan,"Noto Sans Thai",sans-serif; }
+.pin > b { width:52px; height:52px; border-radius:50%; border:3px solid #fff; background:#2b62ff; color:#fff; display:grid; place-items:center; font-size:26px; } .pin.on > b { width:60px; height:60px; background:#0a0c12; }
+.pin > i { position:absolute; top:-3px; right:-3px; min-width:26px; height:26px; padding:0 5px; border-radius:13px; border:2.5px solid #fff; background:#ffb020; display:grid; place-items:center; font-style:normal; }
+.pin > span { position:absolute; top:58px; left:50%; transform:translateX(-50%); max-width:120px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:2px 4px; font-size:17px; line-height:1.35; text-shadow:0 0 3px #fff,0 0 3px #fff,1px 1px 2px #fff,-1px -1px 2px #fff,1px -1px 2px #fff,-1px 1px 2px #fff; }
+.pin.on > span { top:62px; }
+.pin.box { width:44px; height:44px; } .pin.box > b { width:36px; height:36px; border-radius:11px; background:#111318; font-size:15px; } .pin.box > span { top:40px; font-size:16px; } .pin.box.p > b { width:24px; height:24px; border-width:2px; border-radius:7px; font-size:14px; }
+.pin.man { width:44px; height:44px; } .pin.man > b { width:auto; min-width:36px; height:36px; padding:0 5px; border-radius:18px; background:#ffb020; color:#111318; font-size:16px; } .pin.man.on > b { box-shadow:0 0 0 4px #0a0c12; }
+.leaflet-marker-icon:focus-visible { outline:3px solid #ffb020; outline-offset:2px; border-radius:30px; }
+
+/* รายชื่อ และเลือกวันที่ */
+.over { position:absolute; inset:0; z-index:5; overflow-y:auto; background:var(--bg); } .over > div { min-height:100%; max-width:460px; margin:0 auto; padding:0 16px; display:flex; flex-direction:column; }
+.head > span { font-size:18px; }
+#list .cuts { position:sticky; top:0; z-index:1; margin:0; padding:16px 0 10px; background:var(--bg); }
+#names { list-style:none; padding-bottom:calc(20px + var(--safe)); } #names li { border-bottom:1px solid var(--rule); } #names .none { padding:14px 4px; border:0; font-size:19px; }
+.man-row { display:grid; grid-template-columns:minmax(50%,1fr) minmax(0,auto) 14px; align-items:center; gap:10px; width:100%; min-height:60px; padding:8px 4px; text-align:left; } .man-row > span:first-child b { display:block; font-size:20px; line-height:1.3; } .man-row small { font-size:16px; }
+.man-row .side { display:flex; flex-direction:column; align-items:flex-end; gap:3px; font-size:19px; text-align:right; max-width:190px; } .man-row .side .tags { justify-content:flex-end; } .man-row .side.say { font-size:17px; max-width:180px; } div.man-row { grid-template-columns:minmax(0,1fr) auto; }
+#cal .nav { justify-content:space-between; margin:26px 0 12px; } #cal .nav b { font-size:23px; } #cal .nav .round:disabled { opacity:.35; }
+#days { grid-template-rows:none; grid-auto-rows:clamp(44px,calc((100svh - 330px)/6),66px); } #days button { min-width:44px; font-weight:600; }
+#cal .two { padding-bottom:calc(16px + var(--safe)); margin-top:auto; padding-top:12px; } #cal .main { justify-content:center; gap:10px; font-size:23px; } #cal .main.edge { background:none; border:2px solid var(--edge); color:var(--ink); }
+#gate { overflow-y:auto; } #gate[hidden] { display:none; } #gate .bar { bottom:0; }
+@media (min-width:900px) { #sheet { left:16px; right:auto; bottom:16px; width:420px; border-radius:28px; max-height:calc(100% - 150px); padding-bottom:16px; } .sun #sheet { box-shadow:0 0 0 2px #111318; } #map .leaflet-bottom { bottom:0; } #tools { left:452px; bottom:28px; } }
+@media (max-width:359px) { .keys { gap:6px; } .keys #date { min-width:0; flex:1; padding:0 8px; } #sun { padding:0 10px; font-size:15px; gap:5px; } .cuts button { font-size:14px; } .cuts b { font-size:28px; } .two .line { font-size:17px; padding:0 6px; } .pick { gap:7px; font-size:17px; } .tag { font-size:15px; padding:0 8px; } #sheet .main { font-size:24px; } .top h2, .top > b { font-size:22px; } #fresh { font-size:15px; } }
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true">
+<symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></symbol>
+<symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-circle-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="12" cy="12" r="10"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-clock-alert" viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><path d="M20 12v5"/><path d="M20 21h.01"/><path d="M21.25 8.2A10 10 0 1 0 16 21.16"/></symbol>
+<symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+<symbol id="i-map-pin-off" viewBox="0 0 24 24"><path d="M12.75 7.09a3 3 0 0 1 2.16 2.16"/><path d="M17.072 17.072c-1.634 2.17-3.527 3.912-4.471 4.727a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 1.432-4.568"/><path d="m2 2 20 20"/><path d="M8.475 2.818A8 8 0 0 1 20 10c0 1.183-.31 2.377-.81 3.533"/><path d="M9.13 9.13a3 3 0 0 0 3.74 3.74"/></symbol>
+<symbol id="i-refresh-cw" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+<symbol id="i-users-round" viewBox="0 0 24 24"><path d="M14 21a6 6 0 0 0-12 0"/><path d="M22 17a6 6 0 0 0-6-6 4 4 0 1 0-3.2-6.4"/><circle cx="8" cy="11" r="4"/></symbol>
+</svg>
+<div id="testBar" role="status" hidden>โหมดทดสอบ: ไม่ใช่ข้อมูลจริง ปิดได้ที่หน้าแอดมิน &gt; ตั้งค่า</div>
+<div class="f2p-load" role="status" id="f2pLoad"><div><strong>F2P</strong><span>กำลังโหลดข้อมูล…</span><i></i></div></div>
+
+<div id="stage">
+  <div id="map" role="region" aria-label="แผนที่"></div>
+  <p id="noMap" role="status" hidden>โหลดแผนที่ไม่ได้ ตรวจอินเทอร์เน็ต<br>รายชื่อช่างด้านล่างยังดูได้</p>
+  <div id="top">
+    <div class="keys"><a class="round" href="index-new.html" aria-label="กลับหน้าลงเวลา"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3 6 12l9 9"/></svg></a><button type="button" id="date"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-calendar-days"/></svg><span id="dateText">วันนี้</span></button><button type="button" id="sun" aria-label="โหมดกลางแดด"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-sun"/></svg>แดด</button></div>
+    <div><span id="fixed">ตำแหน่งตอนกดลงเวลา ไม่ใช่ตำแหน่งสด</span></div>
+    <div id="news"><div id="status" role="status" hidden><span id="statusText"></span><button type="button" id="retry">โหลดใหม่</button></div></div>
+  </div>
+  <div id="tools"><button type="button" id="btnSat" aria-pressed="false"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-layers"/></svg>ดาวเทียม</button><button type="button" id="btnRadius" aria-pressed="true"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-circle-dot"/></svg>รัศมี</button></div>
+  <div id="sheet"></div>
+</div>
+
+<section id="list" class="over" hidden><div>
+  <div class="head"><button type="button" class="round" id="listBack" aria-label="กลับไปแผนที่"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3 6 12l9 9"/></svg></button><h1 id="listTitle" tabindex="-1">รายชื่อช่าง</h1><span id="listDate"></span></div>
+  <div class="cuts" id="cuts"></div>
+  <ul id="names"></ul>
+</div></section>
+
+<section id="cal" class="over" hidden><div>
+  <div class="head"><button type="button" class="round" id="calBack" aria-label="กลับไปแผนที่"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3 6 12l9 9"/></svg></button><h1 id="calTitle" tabindex="-1">เลือกวันที่</h1></div>
+  <div class="nav"><button type="button" class="round" id="prev" aria-label="เดือนก่อน"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3 6 12l9 9"/></svg></button><b id="month" aria-live="polite"></b><button type="button" class="round" id="next" aria-label="เดือนถัดไป"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 3 9 9-9 9"/></svg></button></div>
+  <div class="week" aria-hidden="true"><span>อา.</span><span>จ.</span><span>อ.</span><span>พ.</span><span>พฤ.</span><span>ศ.</span><span>ส.</span></div>
+  <div id="days"></div>
+  <div class="two"><button type="button" class="main edge" id="btnYesterday">เมื่อวาน</button><button type="button" class="main" id="btnToday"><svg class="i" width="22" height="22" aria-hidden="true"><use href="#i-clock"/></svg>วันนี้</button></div>
+</div></section>
+
+<section id="gate" class="over" hidden><div>
+  <div class="head"><a class="round" href="index-new.html" aria-label="กลับหน้าลงเวลา"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3 6 12l9 9"/></svg></a></div>
+  <div class="card"><span class="dot"><svg class="i" width="36" height="36" aria-hidden="true"><use id="gateIcon" href="#i-triangle-alert"/></svg></span><h1 id="gateTitle" tabindex="-1"></h1><p id="gateText"></p><div id="digits" role="img" hidden></div><small id="gateCode" hidden></small><button type="button" class="line" id="again2" hidden>โหลดใหม่</button></div>
+  <div class="bar"><button type="button" class="main mid" id="again" hidden>โหลดใหม่</button><a class="main mid" id="goIndex" href="index-new.html" hidden></a></div>
+</div></section>
+
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+<script>
+// ===== ตั้งค่า: ค่าเดียวกับ index.html (ไม่ใช่ความลับ) =====
+const LIFF_ID = '2013277949-RhVr6EP5';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxb5fz74yqU4OT0G6rxZQ16G6fCbYFm8_sO4xTQjFH6rswUME6uFuxP3SfNRl7nGZob/exec';
+const NO_RIGHT = 'แผนที่เปิดได้เฉพาะแอดมินและเจ้าของบริษัท'; // ข้อความเดียวกับ liveMap_ ใน Code.gs
+const $ = id => document.getElementById(id);
+const el = (tag, className, text, kids) => {
+  const e = document.createElement(tag);
+  e.className = className || '';
+  e.textContent = text == null ? '' : text;
+  e.append(...(kids || []));
+  return e;
+};
+const button = (className, kids, onclick) => { const b = el('button', className, '', kids); b.type = 'button'; b.onclick = onclick; return b; };
+const NS = 'http://www.w3.org/2000/svg';
+function icon(name, size = 22) {
+  const s = document.createElementNS(NS, 'svg'), u = document.createElementNS(NS, 'use');
+  s.setAttribute('class', 'i'); s.setAttribute('width', size); s.setAttribute('height', size); s.setAttribute('aria-hidden', 'true');
+  u.setAttribute('href', '#i-' + name); s.append(u);
+  return s;
+}
+function arrow() {
+  const s = document.createElementNS(NS, 'svg'), p = document.createElementNS(NS, 'path');
+  s.setAttribute('class', 'i go'); s.setAttribute('viewBox', '0 0 12 20'); s.setAttribute('aria-hidden', 'true');
+  p.setAttribute('d', 'm3 3 7 7-7 7'); s.append(p);
+  return s;
+}
+const MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'], DOW = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+// วันที่เป็นเลขวันนับจาก 1970 (UTC) บวกลบได้และไม่ขึ้นกับเขตเวลาของเครื่อง
+const num = ymd => Date.parse(ymd + 'T00:00:00Z') / 864e5, day = n => new Date(n * 864e5), ymd = n => day(n).toISOString().slice(0, 10);
+const dm = n => DOW[day(n).getUTCDay()] + ' ' + day(n).getUTCDate() + ' ' + MON[day(n).getUTCMonth()];
+const dayName = (n, today) => n === today ? 'วันนี้' : n === today - 1 ? 'เมื่อวาน' : dm(n) + (day(n).getUTCFullYear() === day(today).getUTCFullYear() ? '' : ' ' + (day(n).getUTCFullYear() + 543) % 100);
+function distM(lat1, lng1, lat2, lng2) {
+  const R = 6371000, rad = Math.PI / 180, dLat = (lat2 - lat1) * rad, dLng = (lng2 - lng1) * rad;
+  const a = Math.sin(dLat / 2) ** 2 + Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(a));
+}
+
+let idToken = null, data = null, seq = 0, wanted = ''; // wanted = วันที่ที่ขอล่าสุด ใช้ตอนกดโหลดใหม่
+// อยู่จอไหน: site = หน้างานที่เลือก, who = ช่างที่เลือก, all = กางรายชื่อ, group = ช่องในรายชื่อ, n = ห่างจากจอแรกกี่ขั้น
+const HOME = { view: 'map', site: '', who: '', all: false, group: 'came', n: 0 };
+let cur = HOME;
+
+// โหมดกลางแดด ใช้ค่าเดียวกับหน้าใหม่อื่นๆ
+let sun = false;
+try { sun = localStorage.getItem('f2p-sun') === 'true'; } catch {}
+function look() {
+  const c = document.documentElement.classList, gate = !$('gate').hidden;
+  c.toggle('sun', sun); c.toggle('light', gate);
+  $('sun').setAttribute('aria-pressed', String(sun));
+  document.querySelector('meta[name="theme-color"]').content = sun ? '#ffffff' : gate ? '#eceff4' : '#0a0c12';
+}
+$('sun').onclick = () => { sun = !sun; look(); try { localStorage.setItem('f2p-sun', String(sun)); } catch {} };
+
+// โหมดทดสอบของแอดมิน: แถบบนจอบอกว่าไม่ใช่ข้อมูลจริง และส่งโหมดที่หน้านี้เห็นไปให้เซิร์ฟเวอร์ตรวจ
+let testOn;
+function setTest(on) { testOn = on; $('testBar').hidden = !on; }
+
+async function api(action, extra) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action, test: testOn, idToken: liff.getIDToken() || idToken }, extra)),
+  });
+  const r = await res.json();
+  if (r.ok) setTest(!!r.test);
+  return r;
+}
+
+// ===== ใครอยู่กลุ่มไหน =====
+// กติกาเดียวสำหรับเลขเหลืองบนหมุด ช่อง "ต้องดู" และรายชื่อ ส่ง id มา = เฉพาะเรื่องที่เกิดที่หน้างานนั้น
+const logsAt = (p, id) => id ? p.logs.filter(l => l.ProjectID === id) : p.logs;
+function tagsOf(p, id) {
+  const logs = logsAt(p, id), here = l => !id || l.ProjectID === id, out = [];
+  if (!logs.length) return out;
+  if (here(p.logs[0])) { // เวลาเข้านับจากออฟฟิศและหน้างานแรกของวัน
+    if (p.late) out.push('มาสาย');
+    if (p.siteLate === 'Pending' || p.officeState === 'Pending') out.push('รอตัดสิน');
+  }
+  if (logs.some(l => l.flag === 'OutOfArea')) out.push('นอกพื้นที่');
+  if (p.earlyLeave && here(p.logs[p.logs.length - 1])) out.push('กลับก่อน');
+  return out;
+}
+const TAG_ICON = { 'มาสาย': 'clock-alert', 'รอตัดสิน': 'hourglass', 'นอกพื้นที่': 'map-pin-off', 'กลับก่อน': 'log-out' };
+const tagBox = names => el('span', 'tags', '', names.map(t => el('span', 'tag', '', [icon(TAG_ICON[t], 17), t])));
+const crew = id => data.people.filter(p => logsAt(p, id).length).sort((a, b) => logsAt(a, id)[0].time.localeCompare(logsAt(b, id)[0].time));
+const GROUPS = { came: 'มาแล้ว', see: 'ต้องดู', leave: 'ลา', gone: 'ยังไม่ถึง' };
+function groups() {
+  const came = crew(''), rest = data.people.filter(p => !p.logs.length);
+  return { came, see: came.filter(p => tagsOf(p).length), leave: rest.filter(p => p.leave), gone: rest.filter(p => !p.leave) };
+}
+const site = id => data.sites.find(s => s.ProjectID === id), siteName = id => (site(id) || {}).ProjectName || id;
+const person = id => data.people.find(p => p.EmployeeID === id);
+const placed = l => l.lat != null && l.lng != null;
+const isOut = l => l.flag === 'OutOfArea';
+const away = l => l.distanceM != null ? 'ห่าง ' + Math.round(l.distanceM).toLocaleString('th-TH') + ' ม.' : placed(l) ? 'ไม่มีระยะ' : 'ไม่มีพิกัด';
+const spot = logs => logs.find(isOut) || logs[0]; // ระยะที่บอกในรายชื่อ: ครั้งที่อยู่นอกพื้นที่ก่อน
+const lastSpot = p => p.logs.filter(placed).pop();
+const code = id => { const d = String(id).replace(/\D/g, '').replace(/^0+/, ''); return d ? d.padStart(2, '0') : String(id).slice(-3); };
+
+// ===== แผนที่ =====
+let map = null, street, satellite, pins, showSat = false, showRadius = true;
+function startMap() {
+  if (map) return;
+  if (!window.L) { $('noMap').hidden = false; $('tools').hidden = true; return; }
+  map = L.map('map', { zoomControl: false, zoomSnap: .5, attributionControl: false }).setView([7.875, 98.335], 12);
+  L.control.attribution({ prefix: false }).addTo(map);
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) L.control.zoom({ position: 'topright', zoomInTitle: 'ซูมเข้า', zoomOutTitle: 'ซูมออก' }).addTo(map); // มือถือใช้สองนิ้ว
+  street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>' });
+  satellite = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Tiles &copy; Esri' });
+  for (const t of [street, satellite]) {
+    t.on('tileerror', () => { if (!wait && !$('statusText').textContent) say('ภาพแผนที่โหลดไม่ครบ ตรวจอินเทอร์เน็ต', true); });
+  }
+  street.addTo(map);
+  pins = L.layerGroup().addTo(map);
+}
+function pin(at, size, html, label, onclick, o) {
+  const m = L.marker(at, Object.assign({ icon: L.divIcon({ className: '', html, iconSize: [size, size], iconAnchor: [size / 2 - ((o || {}).shift || 0) % 4 * 40, size / 2 - Math.floor(((o || {}).shift || 0) / 4) * 40] }), riseOnHover: true }, o)).addTo(pins), e = m.getElement();
+  e.setAttribute('aria-label', label);
+  if (o && 'on' in o) e.setAttribute('aria-pressed', String(o.on));
+  m.on('click', onclick).on('keydown', k => { if (k.originalEvent.key === ' ') onclick(); });
+}
+function nearest(s, l) {
+  return s && s.points.map(p => ({ p, d: distM(l.lat, l.lng, p.lat, p.lng) })).sort((a, b) => a.d - b.d).map(x => x.p)[0];
+}
+function drawPins() {
+  if (!map) return;
+  pins.clearLayers();
+  const line = showSat ? '#fff' : '#111318', ring = (p, r, o) => L.circle([p.lat, p.lng], Object.assign({ radius: r, interactive: false, color: line, weight: 2, fillColor: '#111318', fillOpacity: .07 }, o)).addTo(pins);
+  const path = (pts, color, dash) => L.polyline(pts, { color, weight: 3.5, dashArray: dash, interactive: false }).addTo(pins);
+  if (data.office) pin([data.office.lat, data.office.lng], 44, el('div', 'pin box', '', [el('b', '', '', [icon('briefcase', 20)]), el('span', '', data.office.name)]), data.office.name + ' ดูทุกหน้างาน', goHome);
+  data.sites.forEach(s => s.points.forEach((p, i) => {
+    const on = s.ProjectID === cur.site, open = () => go({ view: 'map', site: s.ProjectID, who: '', all: false });
+    if (showRadius) ring(p, s.radius, Object.assign(on ? { color: '#2b62ff', fillColor: '#2b62ff', fillOpacity: .22 } : {}, i ? { dashArray: '6 6', weight: 1.5 } : {}));
+    if (i) { if (showRadius) pin([p.lat, p.lng], 44, el('div', 'pin box p', '', [el('b', '', 'P')]), s.ProjectName + ' จุดลงเวลาเพิ่ม: ' + p.name, open); return; }
+    const men = crew(s.ProjectID), see = men.filter(m => tagsOf(m, s.ProjectID).length).length;
+    pin([p.lat, p.lng], 60, el('div', 'pin' + (on ? ' on' : ''), '', [el('b', '', men.length), ...(see ? [el('i', '', see)] : []), el('span', '', s.ProjectName)]),
+      s.ProjectName + ' ' + men.length + ' คน' + (see ? ' ต้องดู ' + see + ' คน' : ''), open, { on, zIndexOffset: on ? 900 : men.length ? 300 : 100 });
+  }));
+  // คนที่อยู่นอกพื้นที่: เส้นประไปจุดลงเวลาที่ใกล้ที่สุด กดหลายคนที่จุดเดียวกันให้เรียงข้างกันแถวละ 4 ไม่ทับกัน
+  const seen = [];
+  data.people.forEach(p => {
+    const l = p.logs.filter(x => isOut(x) && placed(x)).pop();
+    if (!l) return;
+    const near = nearest(site(l.ProjectID), l), on = p.EmployeeID === cur.who;
+    if (near) path([[near.lat, near.lng], [l.lat, l.lng]], line, '7 7');
+    const shift = seen.filter(x => distM(x.lat, x.lng, l.lat, l.lng) < 25).length; seen.push(l);
+    pin([l.lat, l.lng], 44, el('div', 'pin man' + (on ? ' on' : ''), '', [el('b', '', code(p.EmployeeID))]), p.Name + ' นอกพื้นที่', () => go({ view: 'map', site: l.ProjectID, who: p.EmployeeID, all: false }), { on, shift, zIndexOffset: on ? 950 : 600 });
+  });
+  const p = cur.who && person(cur.who);
+  if (p && new Set(p.logs.map(l => l.ProjectID)).size > 1) path(p.logs.filter(placed).map(l => [l.lat, l.lng]), '#2b62ff', '9 9');
+}
+// เลื่อนแผนที่ให้เห็นสิ่งที่เลือกในช่องว่างระหว่างปุ่มบนกับแผ่นล่าง
+function aim(slide) {
+  if (!map) return;
+  measure();
+  map.invalidateSize({ animate: false });
+  const size = map.getSize(), wide = innerWidth >= 900, s = cur.site && site(cur.site), p = cur.who && person(cur.who);
+  let pts;
+  if (p) pts = p.logs.filter(placed).concat(p.logs.filter(l => isOut(l) && placed(l)).map(l => nearest(site(l.ProjectID), l)).filter(Boolean));
+  else if (s) pts = s.points.concat(crew(cur.site).flatMap(m => logsAt(m, cur.site).filter(l => isOut(l) && placed(l))));
+  else pts = data.sites.flatMap(x => x.points).concat(data.office || [], data.people.flatMap(m => m.logs.filter(l => isOut(l) && placed(l))));
+  if (!pts.length) return;
+  const top = 140, under = $('sheet').offsetHeight + ($('tools').classList.contains('off') ? 40 : 84), bottom = wide ? 60 : Math.max(40, Math.min(under, size.y - top - 20));
+  map.fitBounds(pts.map(x => [x.lat, x.lng]), { paddingTopLeft: [wide ? 480 : 56, top], paddingBottomRight: [56, bottom], maxZoom: 17, animate: slide && !matchMedia('(prefers-reduced-motion:reduce)').matches });
+}
+// มาจากหน้าแอดมิน: ปุ่มกลับต้องกลับไปหน้าแอดมิน
+if (new URLSearchParams(location.search).get('from') === 'admin') { const b = document.querySelector('#top a'); b.href = 'admin-new.html'; b.setAttribute('aria-label', 'กลับหน้าแอดมิน'); }
+$('btnSat').onclick = () => {
+  showSat = !showSat; $('btnSat').setAttribute('aria-pressed', String(showSat));
+  map.removeLayer(showSat ? street : satellite); (showSat ? satellite : street).addTo(map); drawPins();
+};
+$('btnRadius').onclick = () => { showRadius = !showRadius; $('btnRadius').setAttribute('aria-pressed', String(showRadius)); drawPins(); };
+
+// ===== แผ่นล่าง =====
+const heading = (text, right) => { const h = el('h2', '', text); h.id = 'name'; h.tabIndex = -1; return el('div', 'top', '', [h].concat(right || [])); };
+const lineButton = (name, text, onclick) => button('line', [icon(name), el('span', '', text)], onclick);
+function mapsLink(text, l, none, route) {
+  if (!l) { const d = el('div', 'main mid', none); d.setAttribute('aria-disabled', 'true'); return d; }
+  const a = el('a', 'main mid', text), at = encodeURIComponent(l.lat + ',' + l.lng);
+  a.href = route ? 'https://www.google.com/maps/dir/?api=1&destination=' + at : 'https://www.google.com/maps?q=' + at;
+  a.target = '_blank'; a.rel = 'noopener';
+  return a;
+}
+function cuts(g, on) {
+  return Object.keys(GROUPS).map(k => {
+    const b = button(k === 'see' && g.see.length ? 'see' : '', [el('b', '', g[k].length), GROUPS[k]], () => go({ view: 'list', group: k }));
+    b.setAttribute('aria-label', GROUPS[k] + ' ' + g[k].length + ' คน');
+    if (on) b.setAttribute('aria-pressed', String(on === k));
+    return b;
+  });
+}
+function drawSheet() {
+  const s = cur.site && site(cur.site), p = cur.who && person(cur.who);
+  $('sheet').replaceChildren(...(p ? personSheet(p) : s ? siteSheet(s) : homeSheet()));
+}
+function homeSheet() {
+  const fresh = button('', ['ข้อมูลเมื่อ ' + data.timestamp.slice(11, 16) + ' น.', icon('refresh-cw', 18)], () => load(data.date));
+  fresh.id = 'fresh'; fresh.setAttribute('aria-label', 'ข้อมูลเมื่อ ' + data.timestamp.slice(11, 16) + ' น. กดเพื่อโหลดใหม่'); fresh.disabled = wait;
+  const box = el('div', 'cuts', '', cuts(groups()));
+  return [heading('ทุกหน้างาน', fresh), box, button('main mid', ['ดูรายชื่อช่าง'], () => go({ view: 'list', group: 'came' }))];
+}
+function siteSheet(s) {
+  const id = s.ProjectID, men = crew(id), see = men.filter(p => tagsOf(p, id).length), list = cur.all ? men : see, fine = men.length - see.length;
+  const rows = list.map(p => {
+    const logs = logsAt(p, id), t = tagsOf(p, id);
+    return button('pick', [el('span', '', p.Name), el('b', '', logs[0].time), t.length ? tagBox(t) : el('small', '', away(spot(logs)).replace('ห่าง ', '')), arrow()], () => go({ who: p.EmployeeID, all: false }));
+  });
+  if (!cur.all) rows.push(el('p', '', !men.length ? 'ไม่มีใครลงเวลาที่นี่' : !see.length ? 'ทุกคนปกติ' : fine ? 'อีก ' + fine + ' คน ปกติ' : ''));
+  const two = [lineButton('map', 'ทุกหน้างาน', goHome)];
+  if (cur.all || fine) two.push(lineButton(cur.all ? 'chevron-down' : 'users-round', cur.all ? 'ย่อรายชื่อ' : 'ดูทุกคน', () => go({ all: !cur.all })));
+  return [heading(s.ProjectName, el('b', '', men.length + ' คน')), el('div', 'rows', '', rows), el('div', 'two', '', two), mapsLink('นำทางไป', s.points[0], 'หน้างานนี้ยังไม่มีพิกัด', true)];
+}
+function personSheet(p) {
+  const t = tagsOf(p), end = p.logs[p.logs.length - 1], moved = new Set(p.logs.map(l => l.ProjectID)).size > 1;
+  const rows = p.logs.map(l => el('div', 'log', '', [el('b', '', l.time), el('span', '', (l.Type === 'In' ? 'เข้า ' : 'ออก ') + siteName(l.ProjectID)), el('span', isOut(l) ? 'far' : '', away(l))]));
+  return [heading(p.Name, t.length ? tagBox(t) : el('span', '', 'ปกติ')), el('div', 'sub', p.EmployeeID + ' · ' + (moved ? 'ย้ายหน้างานระหว่างวัน' : 'ล่าสุดที่ ' + (isOut(end) ? 'นอก' : '') + siteName(end.ProjectID))), el('div', 'rows', '', rows),
+    el('div', 'two', '', [button('line', [el('span', '', 'ดู' + siteName(end.ProjectID))], () => go({ site: end.ProjectID, who: '', all: false }))]), mapsLink('เปิดใน Google Maps', lastSpot(p), 'ช่างคนนี้ไม่มีพิกัด')];
+}
+
+// ===== รายชื่อช่าง =====
+function drawList() {
+  const g = groups(), today = data.date === data.today;
+  $('listDate').textContent = dayName(num(data.date), num(data.today));
+  $('cuts').replaceChildren(...cuts(g, cur.group));
+  $('names').replaceChildren(...g[cur.group].map(p => {
+    if (!p.logs.length) {
+      const say = p.leave ? (p.leave === 'Approved' ? 'ลางาน' : 'แจ้งลา รออนุมัติ')
+        : p.officeIn ? 'เข้าออฟฟิศ ' + p.officeIn + (p.officeState === 'Pending' ? ' รอตัดสิน' : p.late ? ' มาสาย' : '') : today ? 'ยังไม่ลงเวลา' : 'ไม่ได้ลงเวลา';
+      return el('li', '', '', [el('div', 'man-row', '', [el('span', '', '', [el('b', '', p.Name), el('small', '', p.EmployeeID)]), el('span', 'side say', say)])]);
+    }
+    const l = spot(p.logs), t = tagsOf(p);
+    return el('li', '', '', [button('man-row', [el('span', '', '', [el('b', '', p.Name), el('small', '', siteName(l.ProjectID) + ' ' + away(l))]),
+      el('span', 'side', '', [el('b', '', p.logs[0].time)].concat(t.length ? tagBox(t) : [])), arrow()], () => go({ view: 'map', site: l.ProjectID, who: p.EmployeeID, all: false }))]);
+  }));
+  if (!g[cur.group].length) $('names').append(el('li', 'none', 'ไม่มีใครในกลุ่มนี้'));
+}
+$('listBack').onclick = $('calBack').onclick = () => history.back();
+
+// ===== เลือกวันที่ =====
+let view = 0; // วันที่ 1 ของเดือนที่แสดง
+const monthStart = (n, add) => Date.UTC(day(n).getUTCFullYear(), day(n).getUTCMonth() + (add || 0), 1) / 864e5;
+function drawCal() {
+  const today = num(data.today), end = monthStart(view, 1) - 1, cells = [];
+  $('month').textContent = MON[day(view).getUTCMonth()] + ' ' + (day(view).getUTCFullYear() + 543);
+  $('next').disabled = end >= today;
+  for (let n = view; n <= end; n++) {
+    const ok = n <= today, b = el(ok ? 'button' : 'span', n === num(data.date) ? 'on l r' : '', day(n).getUTCDate());
+    if (ok) { b.type = 'button'; b.setAttribute('aria-label', dm(n)); b.setAttribute('aria-pressed', String(n === num(data.date))); b.onclick = () => pickDay(n); }
+    if (n === view) b.style.gridColumnStart = day(n).getUTCDay() + 1;
+    cells.push(b);
+  }
+  $('days').replaceChildren(...cells);
+}
+function pickDay(n) { history.back(); load(ymd(n)); }
+$('date').onclick = () => { if (data) { view = monthStart(num(data.date)); go({ view: 'cal' }); } };
+$('prev').onclick = () => { view = monthStart(view, -1); drawCal(); };
+$('next').onclick = () => { view = monthStart(view, 1); drawCal(); };
+$('btnToday').onclick = () => pickDay(num(data.today));
+$('btnYesterday').onclick = () => pickDay(num(data.today) - 1);
+
+// ===== สลับจอ: ปุ่มย้อนกลับของเครื่องกลับมาแผนที่ ไม่ใช่ปิดหน้า =====
+function show(slide) {
+  if (cur.site && !site(cur.site)) cur = Object.assign({}, cur, { site: '', who: '', all: false }); // เปลี่ยนวันแล้วไม่มีหน้างานหรือคนนี้
+  if (cur.who && !(person(cur.who) || { logs: [] }).logs.length) cur = Object.assign({}, cur, { who: '' });
+  $('stage').classList.toggle('under', cur.view !== 'map'); $('list').hidden = cur.view !== 'list'; $('cal').hidden = cur.view !== 'cal';
+  $('dateText').textContent = dayName(num(data.date), num(data.today)); $('date').setAttribute('aria-label', 'เลือกวันที่ ตอนนี้ ' + $('dateText').textContent);
+  if (cur.view === 'list') drawList(); else if (cur.view === 'cal') drawCal();
+  drawSheet(); drawPins(); aim(slide);
+}
+function focusTop() { $(cur.view === 'list' ? 'listTitle' : cur.view === 'cal' ? 'calTitle' : 'name').focus({ preventScroll: true }); }
+function go(change) {
+  const next = Object.assign({}, cur, change), same = next.view === cur.view && cur.n > 0;
+  if (!same) next.n = cur.n + 1;
+  history[same ? 'replaceState' : 'pushState'](next, '');
+  const list = cur.view !== next.view || cur.group !== next.group;
+  cur = next; show(true); if (list) $('list').scrollTop = 0;
+  focusTop();
+}
+function goHome() { if (cur.n) history.go(-cur.n); else aim(true); }
+addEventListener('popstate', e => { if (data) { cur = e.state && e.state.view ? e.state : HOME; show(true); focusTop(); } });
+// แผ่นล่างสูงจนเหลือที่น้อย: ซ่อนปุ่มดาวเทียมกับรัศมี จะได้ไม่บังหมุดที่เลือก
+function measure() {
+  const h = $('sheet').offsetHeight;
+  $('stage').style.setProperty('--sheet', h + 'px');
+  $('tools').classList.toggle('off', innerWidth < 900 && $('stage').clientHeight - h < 240);
+}
+new ResizeObserver(measure).observe($('sheet'));
+let turned; addEventListener('resize', () => { clearTimeout(turned); turned = setTimeout(() => { if (data) aim(); }, 200); });
+
+// ===== โหลดข้อมูล =====
+let wait = false;
+function say(text, retry) { $('statusText').textContent = text; $('status').hidden = !text; $('status').className = retry ? '' : 'calm'; $('retry').hidden = !retry; }
+$('retry').onclick = () => { if (map) (showSat ? satellite : street).redraw(); load(wanted); };
+function busy(on) { wait = on; if ($('sheet').querySelector('#fresh')) $('sheet').querySelector('#fresh').disabled = on; }
+function gate(name, title, text, o) {
+  data = null; $('sheet').replaceChildren(); $('names').replaceChildren(); if (pins) pins.clearLayers(); // ไม่มีสิทธิ์แล้วต้องไม่เหลือรายชื่อในหน้า
+  $('gateIcon').setAttribute('href', '#i-' + name); $('gateTitle').textContent = title; $('gateText').textContent = text;
+  $('gateCode').textContent = o.code || ''; $('gateCode').hidden = !o.code;
+  $('digits').replaceChildren(...String(o.digits || '').split('').map(d => el('span', '', d))); $('digits').hidden = !o.digits; $('digits').setAttribute('aria-label', 'รหัสยืนยัน ' + (o.digits || ''));
+  $('again').hidden = !!o.go; $('goIndex').hidden = !o.go; $('goIndex').textContent = o.go || ''; $('again2').hidden = !o.reload;
+  $('stage').hidden = true; $('list').hidden = true; $('cal').hidden = true; $('gate').hidden = false; look();
+}
+$('again').onclick = $('again2').onclick = () => location.reload();
+const onlyAdmin = () => gate('shield-check', 'เฉพาะแอดมิน', 'แผนที่เปิดได้\nเฉพาะแอดมินและเจ้าของบริษัท', { go: 'กลับหน้าลงเวลา' });
+
+async function load(date) {
+  const mine = ++seq;
+  wanted = date || ''; busy(true); if (data) say('กำลังโหลด...');
+  let r;
+  try { r = await api('liveMap', date ? { date } : {}); } catch (e) {
+    if (mine !== seq) return;
+    busy(false);
+    if (!data) throw e;
+    return say('โหลดไม่สำเร็จ ยังเป็นข้อมูลเดิม ตรวจอินเทอร์เน็ต', true);
+  }
+  if (mine !== seq) return; // กดวันอื่นไปแล้ว คำตอบเก่าต้องไม่ทับ
+  busy(false);
+  if (!r.ok) return r.message === NO_RIGHT ? onlyAdmin() : data ? say(r.message, true) : gate('triangle-alert', 'เปิดแผนที่ไม่ได้', r.message, { go: 'กลับหน้าลงเวลา', reload: true });
+  if (!r.registered) return r.pending
+    ? gate('hourglass', 'รอแอดมินอนุมัติ', 'ส่งรหัสนี้ให้แอดมิน', { digits: r.code, go: 'กลับหน้าลงเวลา' })
+    : gate('user-round', 'ยังไม่ได้ลงทะเบียน', 'ลงทะเบียนที่หน้าลงเวลาก่อน\nแล้วค่อยกลับมาหน้านี้', { go: 'ไปลงทะเบียน' });
+  if (r.employee.Role !== 'Owner' && r.employee.Role !== 'Admin') return onlyAdmin(); // เซิร์ฟเวอร์รุ่นก่อนยังส่งข้อมูลให้ทุกคน
+  data = r; say(''); startMap(); show(false);
+}
+
+(async () => {
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    idToken = liff.getIDToken();
+    if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
+    history.replaceState(HOME, '');
+    await load();
+  } catch (e) {
+    // e.code = รหัสข้อผิดพลาดของ LINE ไว้แจ้งแอดมิน นอกนั้นคือต่อระบบไม่ได้
+    gate('triangle-alert', 'เปิดไม่สำเร็จ', 'ตรวจอินเทอร์เน็ตแล้วโหลดใหม่\nถ้ายังไม่ได้ ปิดหน้านี้แล้วเปิดใหม่จาก LINE', { code: e.code });
+  } finally {
+    $('f2pLoad').classList.add('ready');
+  }
+})();
+</script>
+</body>
+</html>

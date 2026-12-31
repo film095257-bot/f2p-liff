@@ -233,7 +233,7 @@ textarea::placeholder, input::placeholder { color:var(--mute); opacity:1; }
   <div id="ring"><svg viewBox="0 0 340 340" role="img" aria-labelledby="clock under"><g id="track"></g><g id="fill"></g><g id="ringOk"><circle cx="170" cy="86" r="20"/><path d="m162 86 6 6 10-12"/></g><g id="ringOt"><rect x="142" y="70" width="56" height="32" rx="16"/><text x="170" y="93">OT</text></g><text id="clock" x="170" y="184"></text><text id="under" x="170" y="217"></text></svg></div>
   <div class="two"><button type="button" class="line" id="btnSkip">ไม่ได้เข้าออฟฟิศ</button><button type="button" class="line" id="btnShots"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-image-plus"/></svg><span id="shotCount"></span></button><button type="button" class="line" id="btnLate"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-clock-alert"/></svg>แจ้งถึงช้า</button><button type="button" class="line" id="btnOffice">เช็กเข้าออฟฟิศ</button><button type="button" class="line" id="btnToday"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-clock"/></svg>วันนี้</button><button type="button" class="line" id="btnChange">เปลี่ยนหน้างาน</button></div>
   <!-- ซ่อนปุ่มแอดมินเพื่อความสะดวกเท่านั้น สิทธิ์จริงตรวจใน admin_ ของ Code.gs -->
-  <nav class="nav4"><a href="report-new.html"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-clipboard-list"/></svg>รายงาน</a><a href="leave-new.html"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-calendar-days"/></svg>แจ้งลา</a><a id="mapLink" href="map.html"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-map"/></svg>แผนที่</a><a id="adminLink" href="admin.html" hidden><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-shield-check"/></svg>แอดมิน</a></nav>
+  <nav class="nav4"><a href="report-new.html"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-clipboard-list"/></svg>รายงาน</a><a href="leave-new.html"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-calendar-days"/></svg>แจ้งลา</a><a id="mapLink" href="map-new.html" hidden><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-map"/></svg>แผนที่</a><a id="adminLink" href="admin-new.html" hidden><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-shield-check"/></svg>แอดมิน</a></nav>
   <div class="bar"><label class="main pale" id="btnCamera" for="photo"><span id="nextText"></span><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-camera"/></svg></label></div>
 </section>
 
@@ -827,7 +827,7 @@ function enter(r) {
   if (!r.registered) return r.pending ? gate('hourglass', 'รอแอดมินอนุมัติ', 'บอกรหัสนี้กับแอดมินด้วยตัวเอง\nเมื่ออนุมัติแล้ว กดโหลดใหม่', { digits: r.code }) : show('register');
   person = r.employee.EmployeeID; projects = r.projects; office = r.office; workStart = r.workStart || '';
   siteId = projects.length ? projects[0].ProjectID : ''; warnings = Object.assign({ In: [], Out: [] }, r.warnings);
-  $('adminLink').hidden = r.employee.Role !== 'Owner' && r.employee.Role !== 'Admin';
+  $('mapLink').hidden = $('adminLink').hidden = r.employee.Role !== 'Owner' && r.employee.Role !== 'Admin';
   history.replaceState({ screen: 'home', d: 0 }, '');
   show('home'); setToday(r.today);
   pickSite();
@@ -854,7 +854,7 @@ $('btnRegister').onclick = async () => {
     const params = new URLSearchParams(location.search);
     const liffState = params.get('liff.state') || '';
     if (params.get('page') === 'leave' || /(^|[?&])page=leave(&|$)|^\/?leave\.html(\?|$)/.test(liffState)) return location.replace('leave-new.html');
-    if (params.get('page') === 'map' || /(^|[?&])page=map(&|$)|^\/?map\.html(\?|$)/.test(liffState)) return location.replace('map.html');
+    if (params.get('page') === 'map' || /(^|[?&])page=map(&|$)|^\/?map\.html(\?|$)/.test(liffState)) return location.replace('map-new.html');
     const r = await api('me', {});
     if (!r.ok) return gate('triangle-alert', 'เปิดไม่ได้', r.message);
     enter(r);
