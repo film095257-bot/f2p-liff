@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c12">
+<title>F2P แจ้งลา</title>
+<!-- ไอคอน: Lucide 1.98.0 https://lucide.dev
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+===
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#0a0c12; --ink:#fff; --btn:#2b62ff; --mute:#aab2c2; --edge:#fff; --box:#151923; --off:#5b6273; --rule:#2b3040; --sel:#fff; --selink:#111318; --warn:#ffb020; --card:#fff; --shadow:none; --safe:env(safe-area-inset-bottom, 0px); }
+:root.sun, :root.light { --bg:#fff; --ink:#111318; --btn:#1f4fe0; --mute:#4a5260; --edge:#111318; --box:#fff; --off:#9aa3b2; --rule:#d3d8e1; --sel:#111318; --selink:#fff; --warn:#8a4b00; }
+:root.light:not(.sun) { --bg:#eceff4; --edge:#d3d9e3; --box:#f3f5f9; --shadow:0 7px 18px #26365c1f; }
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+[hidden] { display:none !important; }
+html { scroll-padding-bottom:130px; }
+body { font:500 16px/1.4 Anuphan,"Noto Sans Thai",system-ui,sans-serif; background:var(--bg); color:var(--ink); -webkit-text-size-adjust:100%; overflow-wrap:anywhere; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; }
+.sentbg:not(.sun) body { background:linear-gradient(170deg,#0a0c12,#0f1c4a 25%,#2b62ff 66%) fixed; }
+button, a { font:inherit; color:inherit; background:none; border:0; text-decoration:none; cursor:pointer; touch-action:manipulation; }
+button:focus-visible, a:focus-visible, textarea:focus-visible, h1:focus-visible { outline:3px solid #ffb020; outline-offset:2px; }
+h1:focus { outline:0; }
+.i { flex:none; fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
+#testBar { position:sticky; top:0; z-index:6; padding:8px 12px; background:#b45309; color:#fff; font-size:14px; font-weight:600; text-align:center; }
+main { flex:1; display:flex; flex-direction:column; width:100%; max-width:460px; margin:0 auto; padding:0 16px; }
+section { flex:1; display:flex; flex-direction:column; }
+.head { display:flex; align-items:center; gap:12px; padding-top:16px; }
+.head h1 { flex:1; min-width:0; font-size:24px; line-height:1.25; }
+.round { width:48px; height:48px; flex:none; border-radius:50%; border:2px solid var(--edge); display:grid; place-items:center; }
+.round svg { stroke-width:3.2; }
+.light .round, .light #sun { background:#fff; box-shadow:var(--shadow); }
+#sun { display:flex; align-items:center; gap:8px; height:48px; padding:0 12px; border-radius:24px; border:2px solid var(--edge); font-size:17px; font-weight:600; flex:none; }
+.line { display:flex; align-items:center; justify-content:center; gap:8px; min-height:54px; padding:0 14px; border-radius:27px; border:2px solid var(--edge); font-size:20px; font-weight:600; }
+.line[aria-pressed=true] { background:var(--sel); color:var(--selink); border-color:var(--sel); font-weight:700; }
+.line:disabled { opacity:.55; cursor:wait; }
+/* ปุ่มหลักติดล่างจอแต่ยังอยู่ในเนื้อหา เลื่อนสุดแล้วจึงไม่ทับรายการสุดท้าย */
+.bar { position:sticky; z-index:5; bottom:0; margin-top:auto; padding:14px 0 calc(16px + var(--safe)); background:linear-gradient(transparent,var(--bg) 14px); }
+.sentbg .bar { background:none; }
+.main { width:100%; min-height:74px; padding:0 30px; border-radius:37px; background:var(--btn); color:#fff; font-size:28px; font-weight:700; display:flex; align-items:center; justify-content:space-between; }
+.main.mid { justify-content:center; }
+.main:disabled { opacity:.6; cursor:wait; }
+.note { text-align:center; font-size:22px; line-height:1.3; font-weight:700; margin-bottom:14px; white-space:pre-line; }
+.note.long { font-size:19px; }
+.note.warn { color:var(--warn); font-size:18px; }
+
+.nav { display:flex; align-items:center; gap:8px; margin-top:14px; }
+.nav b { font-size:21px; text-align:center; flex:none; min-width:92px; }
+.nav .round { width:46px; height:46px; }
+.nav .round:disabled { opacity:.25; cursor:default; }
+.nav .line { flex:1; min-width:0; min-height:48px; font-size:18px; padding:0 8px; white-space:nowrap; }
+.week, #days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin:0 -8px; text-align:center; }
+.week { font-size:16px; margin-top:4px; }
+#days { grid-template-rows:repeat(6,44px); grid-template-rows:repeat(6,clamp(44px,calc((100svh - 392px)/6),78px)); }
+#days > * { position:relative; z-index:0; display:grid; place-items:center; font-size:25px; font-weight:600; }
+#days > span { color:var(--off); font-weight:500; }
+#days > .on { color:#fff; font-weight:700; }
+#days > .on::before { content:""; position:absolute; z-index:-1; top:50%; left:0; right:0; height:44px; margin-top:-22px; background:var(--btn); animation:grow .25s ease-out backwards; }
+#days > .on.l::before { left:calc(50% - 22px); border-radius:22px 0 0 22px; }
+#days > .on.r::before { right:calc(50% - 22px); border-radius:0 22px 22px 0; }
+#days > .on.l.r::before { border-radius:22px; }
+#days > .had::after { content:""; position:absolute; top:calc(50% + 16px); left:calc(50% - 9px); width:18px; height:4px; border-radius:2px; background:var(--btn); }
+#days > .on.had::after { background:#fff; }
+@keyframes grow { from { opacity:0; transform:scaleX(.6) } }
+.kinds { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:14px 0 4px; }
+
+.what { display:flex; align-items:center; gap:10px; font-size:28px; font-weight:700; margin-top:12px; }
+#whyWhen { font-size:19px; }
+#reason { display:block; width:100%; height:clamp(104px,calc(100vh - 560px),150px); margin-top:14px; padding:16px 18px; border-radius:22px; border:2px solid var(--edge); background:var(--box); color:var(--ink); font:500 20px/1.4 Anuphan,"Noto Sans Thai",sans-serif; resize:none; }
+#reason::placeholder { color:var(--mute); opacity:1; }
+#reason[aria-invalid=true] { border-color:var(--warn); }
+#chips { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0 18px; }
+#chips .line { min-height:48px; font-size:19px; padding:0 17px; }
+#certBox .line { width:100%; }
+#certBox p { text-align:center; font-size:16px; margin-top:8px; }
+
+#mineNote { font-size:18px; font-weight:700; margin-top:14px; white-space:pre-line; }
+#mineNote.warn { color:var(--warn); }
+#items { list-style:none; padding-bottom:calc(16px + var(--safe)); }
+#items li { padding:16px 4px; border-bottom:1px solid var(--rule); }
+.row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.row b { font-size:22px; line-height:1.3; }
+.row.low { align-items:baseline; }
+.row p { font-size:18px; min-width:0; }
+.row small { font-size:15px; color:var(--mute); flex:none; }
+.state { display:flex; align-items:center; gap:7px; font-size:18px; font-weight:600; white-space:nowrap; }
+.state.wait { background:var(--btn); color:#fff; border-radius:15px; padding:2px 10px; font-size:17px; font-weight:700; }
+#items .line { width:100%; margin-top:10px; min-height:46px; font-size:18px; }
+#items .has { display:flex; align-items:center; gap:8px; font-size:17px; margin-top:8px; }
+#items .none { text-align:center; font-size:18px; padding:40px 0; border:0; }
+
+#sent { align-items:center; text-align:center; padding-top:15vh; }
+#sent .bar { width:100%; }
+#sent > svg { width:198px; height:198px; fill:none; stroke:var(--ink); stroke-width:14; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+.sun #sent > svg { stroke:var(--btn); }
+#sent circle { stroke-dasharray:100; animation:draw .7s ease-out backwards; }
+#sent path { stroke-dasharray:100; animation:draw .35s .45s ease-out backwards; }
+@keyframes draw { from { stroke-dashoffset:100 } }
+#sent h1 { font-size:29px; margin-top:22px; }
+#sentWhat { font-size:24px; font-weight:700; }
+#sentWarn { background:#ffb020; color:#111318; border-radius:16px; padding:4px 14px; font-size:18px; font-weight:700; margin:6px 0; }
+#sentRows { font-size:19px; line-height:1.5; white-space:pre-line; margin-bottom:12px; }
+.sentbg:not(.sun) #sent .main { background:#fff; color:#111318; }
+
+.card { background:var(--card); box-shadow:var(--shadow); border-radius:28px; margin-top:7vh; padding:32px 20px; text-align:center; }
+.sun .card { border:2px solid var(--edge); }
+.dot { width:68px; height:68px; margin:0 auto 14px; border-radius:50%; display:grid; place-items:center; background:var(--btn); color:#fff; }
+.card h1 { font-size:27px; }
+.card p { font-size:18px; color:var(--mute); white-space:pre-line; margin-top:6px; }
+.card small { display:block; font-size:14px; color:var(--mute); margin-top:10px; }
+.card .line { margin:18px auto 0; padding:0 28px; border-color:var(--ink); }
+#digits { display:flex; justify-content:center; gap:8px; margin-top:16px; }
+#digits span { width:54px; height:66px; border-radius:16px; border:1.5px solid var(--edge); background:var(--box); display:grid; place-items:center; font-size:34px; font-weight:700; }
+
+.f2p-load { position:fixed; inset:0; z-index:10; background:var(--bg); display:grid; place-items:center; text-align:center; transition:opacity .3s,visibility .3s; }
+.f2p-load.ready { opacity:0; visibility:hidden; pointer-events:none; }
+.f2p-load strong { display:block; font-size:40px; line-height:1.3; }
+.f2p-load i { display:block; width:200px; height:6px; margin-top:16px; border-radius:3px; background:linear-gradient(90deg,var(--rule) 25%,var(--btn) 50%,var(--rule) 75%); background-size:250% 100%; animation:scan 1.25s linear infinite; }
+@keyframes scan { from { background-position:130% 0 } to { background-position:-30% 0 } }
+button:active:not(:disabled), a:active { transform:scale(.97); }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+@media (max-height:655px) { .kinds { order:-1; } } /* จอเตี้ย: แถบปุ่มล่างบังปุ่มลาป่วย/ลากิจ */
+@media (max-width:359px) { .head { gap:8px; } .head h1 { font-size:20px; } .week, #days { margin:0 -16px; } .nav b { min-width:0; font-size:19px; } .nav { gap:6px; } .nav .line { font-size:16px; } .main { padding:0 22px; font-size:25px; } }
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true">
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0"/></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol>
+<symbol id="i-file-plus" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M9 15h6"/><path d="M12 18v-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
+<symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+</svg>
+<div id="testBar" role="status" hidden>โหมดทดสอบ: ไม่ใช่ข้อมูลจริง ปิดได้ที่หน้าแอดมิน &gt; ตั้งค่า</div>
+<div class="f2p-load" role="status" id="f2pLoad"><div><strong>F2P</strong><span>กำลังโหลดข้อมูล…</span><i></i></div></div>
+
+<main>
+<div class="head" id="head"><a class="round" id="back" href="index-new.html" aria-label="กลับหน้าลงเวลา"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3 6 12l9 9"/></svg></a><h1 id="title" tabindex="-1"></h1><button type="button" id="sun" aria-label="โหมดกลางแดด"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-sun"/></svg>แดด</button></div>
+
+<section id="pick" hidden>
+  <div class="nav"><button type="button" class="round" id="prev" aria-label="เดือนก่อน"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><b id="month" aria-live="polite"></b><button type="button" class="round" id="next" aria-label="เดือนถัดไป"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button><button type="button" class="line" id="goMine">ใบลาของฉัน</button></div>
+  <div class="week" aria-hidden="true"><span>อา.</span><span>จ.</span><span>อ.</span><span>พ.</span><span>พฤ.</span><span>ศ.</span><span>ส.</span></div>
+  <div id="days"></div>
+  <div class="kinds" id="typeGroup"><button type="button" class="line" data-type="sick"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-thermometer"/></svg>ลาป่วย</button><button type="button" class="line" data-type="personal"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-briefcase"/></svg>ลากิจ</button></div>
+  <div class="bar"><div class="note" id="pickNote" role="status"></div><button type="button" class="main" id="goWhy"><span>ต่อไป</span><span id="pickDays"></span></button></div>
+</section>
+
+<section id="why" hidden>
+  <div class="what"><svg class="i" width="30" height="30" aria-hidden="true"><use id="whyIcon" href="#i-thermometer"/></svg><span id="whyWhat"></span></div>
+  <div id="whyWhen"></div>
+  <textarea id="reason" maxlength="250" aria-label="เหตุผลการลา" aria-describedby="status" placeholder="พิมพ์เอง หรือกดปุ่มด้านล่าง"></textarea>
+  <div id="chips"></div>
+  <div id="certBox"><button type="button" class="line" id="btnCert" aria-pressed="false"></button><input id="cert" type="file" accept="image/*" hidden>
+    <p>ไม่มีก็ส่งได้ แนบทีหลังได้<br>ใช้พิจารณาการลาเท่านั้น<br>เปิดดูได้เฉพาะแอดมินและเจ้าของ</p></div>
+  <div class="bar"><div class="note" id="status" role="status" hidden></div><button type="button" class="main" id="btnSubmit"><span id="submitText">ส่งใบลา</span><span id="whyDays"></span></button></div>
+</section>
+
+<section id="mine" hidden><div id="mineNote" role="status" hidden></div><ul id="items"></ul></section>
+
+<section id="sent" hidden>
+  <svg viewBox="0 0 198 198" aria-hidden="true"><circle cx="99" cy="99" r="92" pathLength="100"/><path d="m63 103 23 23 48-49" pathLength="100"/></svg>
+  <h1 id="sentTitle" tabindex="-1">ส่งใบลาแล้ว</h1><div id="sentWhat"></div><div id="sentWarn" hidden>แนบใบรับรองแพทย์ไม่สำเร็จ</div><div id="sentRows"></div>
+  <div class="bar"><a class="main mid" id="sentHome" href="index-new.html">กลับหน้าลงเวลา</a><button type="button" class="main mid" id="sentMine" hidden>ไปแนบที่ใบลาของฉัน</button></div>
+</section>
+
+<section id="gate" hidden><div class="card"><span class="dot"><svg class="i" width="36" height="36" aria-hidden="true"><use id="gateIcon" href="#i-triangle-alert"/></svg></span><h1 id="gateTitle"></h1><p id="gateText"></p><div id="digits" role="img" hidden></div><small id="gateCode" hidden></small><button type="button" class="line" id="again2" hidden>โหลดใหม่</button></div>
+  <div class="bar"><button type="button" class="main mid" id="again" hidden>โหลดใหม่</button><a class="main mid" id="goIndex" href="index-new.html" hidden></a></div></section>
+</main>
+
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+// ===== ตั้งค่า: ค่าเดียวกับ index.html (ไม่ใช่ความลับ) =====
+const LIFF_ID = '2013277949-RhVr6EP5';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxb5fz74yqU4OT0G6rxZQ16G6fCbYFm8_sO4xTQjFH6rswUME6uFuxP3SfNRl7nGZob/exec';
+const $ = id => document.getElementById(id);
+const el = (tag, className, text, kids) => {
+  const e = document.createElement(tag);
+  e.className = className || '';
+  e.textContent = text == null ? '' : text;
+  e.append(...(kids || []));
+  return e;
+};
+const NS = 'http://www.w3.org/2000/svg';
+function icon(name) {
+  const s = document.createElementNS(NS, 'svg'), u = document.createElementNS(NS, 'use');
+  s.setAttribute('class', 'i'); s.setAttribute('width', 22); s.setAttribute('height', 22); s.setAttribute('aria-hidden', 'true');
+  u.setAttribute('href', '#i-' + name); s.append(u);
+  return s;
+}
+let idToken = null;
+
+// โหมดกลางแดด: คนละค่ากับ f2p-dark ที่หน้าเดิมยังใช้อยู่
+let sun = false;
+try { sun = localStorage.getItem('f2p-sun') === 'true'; } catch {}
+function look() {
+  const c = document.documentElement.classList;
+  c.toggle('sun', sun); c.toggle('light', screen === 'gate'); c.toggle('sentbg', screen === 'sent');
+  $('sun').setAttribute('aria-pressed', String(sun));
+  document.querySelector('meta[name="theme-color"]').content = sun ? '#ffffff' : screen === 'gate' ? '#eceff4' : '#0a0c12';
+}
+$('sun').onclick = () => { sun = !sun; look(); try { localStorage.setItem('f2p-sun', String(sun)); } catch {} };
+
+// โหมดทดสอบของแอดมิน: แถบบนจอบอกว่าไม่ใช่ข้อมูลจริง และส่งโหมดที่หน้านี้เห็นไปให้เซิร์ฟเวอร์ตรวจ กันบันทึกผิดที่
+let testOn;
+function setTest(on) { testOn = on; $('testBar').hidden = !on; }
+
+async function api(action, data) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action, test: testOn, idToken: liff.getIDToken() || idToken }, data)),
+  });
+  const r = await res.json();
+  if (r.ok) setTest(!!r.test);
+  return r;
+}
+
+// ย่อรูปให้ด้านยาวไม่เกิน 1600 px (ตัวหนังสือบนใบรับรองต้องอ่านออก) แล้วเป็น JPEG
+function certJpeg(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const scale = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/jpeg', 0.8).split(',')[1]);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('เปิดรูปใบรับรองแพทย์ไม่ได้ เลือกรูปใหม่')); };
+    img.src = url;
+  });
+}
+
+// วันลาที่ติดกันและเหตุผลเดียวกัน = ใบลาเดียวกัน ใช้ใบรับรองรูปเดียว (list เรียงวันใหม่ไปเก่า)
+function certDays(list, x) {
+  const next = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 86400000).toISOString().slice(0, 10);
+  const find = d => list.find(y => y.Date === d && y.cert === 'none' && y.Reason === x.Reason && y.Status !== 'Rejected');
+  const days = [x];
+  for (const n of [-1, 1]) for (let y = x; (y = find(next(y.Date, n))) && days.length < 14;) days.push(y);
+  return days;
+}
+
+// ===== วันที่: นับเป็นเลขวัน ใช้วันนี้จากเซิร์ฟเวอร์ ไม่ใช้นาฬิกาเครื่อง =====
+const PAST = 7, AHEAD = 90, LONGEST = 14; // ตรงกับ LEAVE_PAST_DAYS, LEAVE_FUTURE_DAYS, MAX_LEAVE_DAYS ใน Code.gs ซึ่งตรวจซ้ำอีกครั้ง
+const MON = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'], DOW = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+const num = ymd => Date.parse(ymd + 'T00:00:00Z') / 864e5, at = n => new Date(n * 864e5), ymd = n => at(n).toISOString().slice(0, 10);
+const dm = n => at(n).getUTCDate() + ' ' + MON[at(n).getUTCMonth()] + (n < today - 300 ? ' ' + (at(n).getUTCFullYear() + 543) : '');
+const day = n => DOW[at(n).getUTCDay()] + ' ' + dm(n), when = (a, b) => a === b ? day(a) : day(a) + ' ถึง ' + day(b);
+
+const KINDS = { sick: { name: 'ลาป่วย', icon: 'thermometer', words: ['มีไข้', 'ปวดท้อง', 'ไปพบแพทย์'] }, personal: { name: 'ลากิจ', icon: 'briefcase', words: ['ธุระครอบครัว', 'ไปทำเอกสาร', 'พาลูกไปโรงเรียน'] } };
+let today = 0, leaves = [], taken = new Set(), from = 0, to = 0, view = 0; // to = 0: รอกดวันสุดท้าย, view = วันแรกของเดือนที่ดูอยู่
+const WAIT = 'กำลังส่งใบลา รอสักครู่';
+let sending = false, kind = 'sick', cert = '', unsure = null; // unsure = ใบที่ส่งไปแล้วไม่รู้ผล
+const reasons = { sick: '', personal: '' };
+const last = () => to || from, count = () => last() - from + 1 + ' วัน';
+
+function setLeaves(r) {
+  today = num(r.today); leaves = r.leaves || [];
+  taken = new Set(leaves.filter(x => x.Status !== 'Rejected').map(x => num(x.Date)));
+}
+function problem(a, b) {
+  if (b - a + 1 > LONGEST) return 'ลาได้ครั้งละไม่เกิน ' + LONGEST + ' วัน';
+  for (let n = a; n <= b; n++) if (taken.has(n)) return 'แจ้งลา ' + dm(n) + ' ไว้แล้ว';
+  return '';
+}
+
+// ===== จอ 1 เลือกวัน =====
+const monthStart = (n, add) => Date.UTC(at(n).getUTCFullYear(), at(n).getUTCMonth() + (add || 0), 1) / 864e5;
+function drawMonth() {
+  const end = monthStart(view, 1) - 1;
+  $('month').textContent = MON[at(view).getUTCMonth()] + ' ' + (at(view).getUTCFullYear() + 543);
+  $('prev').disabled = view <= today - PAST; $('next').disabled = end >= today + AHEAD;
+  const cells = [];
+  for (let n = view; n <= end; n++) {
+    const ok = n >= today - PAST && n <= today + AHEAD, b = el(ok ? 'button' : 'span', '', at(n).getUTCDate());
+    if (ok) { b.type = 'button'; b.onclick = () => tap(n); }
+    if (n === view) b.style.gridColumnStart = at(n).getUTCDay() + 1;
+    b.dataset.day = n;
+    cells.push(b);
+  }
+  $('days').replaceChildren(...cells);
+  paint();
+}
+function paint(note) {
+  for (const b of $('days').children) {
+    const n = +b.dataset.day, on = n >= from && n <= last(), c = at(n).getUTCDay();
+    b.classList.toggle('on', on); b.classList.toggle('had', taken.has(n));
+    b.classList.toggle('l', on && (n === from || !c || n === view)); b.classList.toggle('r', on && (n === last() || c === 6 || !b.nextSibling));
+    if (b.type) { b.setAttribute('aria-pressed', String(on)); b.setAttribute('aria-label', day(n) + (taken.has(n) ? ' แจ้งลาแล้ว' : '')); }
+  }
+  const text = when(from, last());
+  $('pickNote').className = 'note' + (note ? ' warn' : text.length > 24 ? ' long' : '');
+  $('pickNote').textContent = note || text; $('pickDays').textContent = count();
+  for (const b of $('typeGroup').children) b.setAttribute('aria-pressed', String(b.dataset.type === kind));
+}
+// กดครั้งแรก = วันเริ่ม ครั้งที่สอง = วันสุดท้าย กดอีกครั้ง = เริ่มใหม่
+function tap(n) {
+  if (sending) return paint(WAIT);
+  const start = to || n < from, bad = problem(start ? n : from, n);
+  if (bad) to = last(); // ปิดช่วงเดิมไว้ กดครั้งต่อไปจึงเริ่มเลือกใหม่ได้
+  else if (start) { from = n; to = 0; }
+  else to = n;
+  paint(bad);
+}
+$('prev').onclick = () => { view = monthStart(view, -1); drawMonth(); };
+$('next').onclick = () => { view = monthStart(view, 1); drawMonth(); };
+$('typeGroup').onclick = e => { if (sending) return paint(WAIT); const b = e.target.closest('button'); if (b) { reasons[kind] = $('reason').value; kind = b.dataset.type; $('reason').value = reasons[kind]; paint(); } };
+$('goWhy').onclick = () => { const bad = problem(from, last()); if (bad) return paint(bad); go('why'); };
+$('goMine').onclick = () => go('mine');
+
+// ===== จอ 2 เหตุผล =====
+function status(text, warn) {
+  $('status').className = 'note' + (warn ? ' warn' : ' long'); $('status').textContent = text || ''; $('status').hidden = !text;
+}
+function drawWhy() {
+  const k = KINDS[kind];
+  $('whyIcon').setAttribute('href', '#i-' + k.icon); $('whyWhat').textContent = k.name + ' ' + count(); $('whyWhen').textContent = when(from, last()); $('whyDays').textContent = count();
+  $('chips').replaceChildren(...k.words.map(w => {
+    const b = el('button', 'line', w);
+    b.type = 'button';
+    b.onclick = () => {
+      const t = $('reason').value, next = t.includes(w) ? t.replace(w, '').replace(/ +/g, ' ').trim() : (t.trim() + ' ' + w).trim();
+      if (next.length > 250) return;
+      $('reason').value = next; typed();
+    };
+    return b;
+  }));
+  $('certBox').hidden = kind !== 'sick';
+  drawCert(); typed(); if (!sending) status('');
+}
+function typed() {
+  for (const b of $('chips').children) b.setAttribute('aria-pressed', String($('reason').value.includes(b.textContent)));
+  if ($('reason').getAttribute('aria-invalid')) { $('reason').removeAttribute('aria-invalid'); status(''); }
+}
+$('reason').oninput = typed;
+function drawCert() {
+  $('btnCert').setAttribute('aria-pressed', String(!!cert));
+  $('btnCert').replaceChildren(icon(cert ? 'check' : 'file-plus'), cert ? 'แนบใบรับรองแล้ว' : 'แนบใบรับรองแพทย์');
+}
+$('btnCert').onclick = () => { if (!cert) return $('cert').click(); cert = ''; drawCert(); }; // กดซ้ำ = เอาออก
+$('cert').onchange = async () => {
+  const f = $('cert').files[0];
+  if (!f) return;
+  $('btnCert').disabled = $('btnSubmit').disabled = true; status('');
+  try { cert = await certJpeg(f); } catch (e) { status(e.message, true); }
+  $('cert').value = ''; $('btnCert').disabled = $('btnSubmit').disabled = false; drawCert();
+};
+
+$('btnSubmit').onclick = async () => {
+  const reason = $('reason').value.replace(/\s+/g, ' ').trim(), a = from, b = last(), k = kind, photoBase64 = k === 'sick' ? cert : '';
+  if (!reason) { $('reason').setAttribute('aria-invalid', 'true'); return status('ใส่เหตุผลก่อนส่ง', true); }
+  const lock = on => { sending = on; ['btnSubmit', 'btnCert', 'reason'].forEach(id => { $(id).disabled = on; }); $('submitText').textContent = on ? 'กำลังส่ง...' : 'ส่งใบลา'; };
+  const fail = text => { if (screen !== 'why') go('why'); status(text, true); }; // กดย้อนกลับระหว่างส่ง: พากลับมาให้เห็นว่าไม่สำเร็จ
+  lock(true); status('');
+  try {
+    let ids;
+    if (unsure) { // ครั้งก่อนเน็ตหลุด ใบลาอาจถึงเซิร์ฟเวอร์แล้ว ดูก่อนส่งซ้ำ
+      const now = await api('myLeaves', {});
+      if (!now.ok) return fail(now.message);
+      if (now.registered) {
+        setLeaves(now);
+        const u = unsure, saved = leaves.filter(x => x.Status === 'Pending' && x.Reason === KINDS[u.k].name + ': ' + u.reason && num(x.Date) >= u.a && num(x.Date) <= u.b);
+        if (saved.length === u.b - u.a + 1) {
+          if (u.k !== k || u.a !== a || u.b !== b || u.reason !== reason) {
+            unsure = null;
+            return fail('ใบลาครั้งก่อนบันทึกแล้ว ' + KINDS[u.k].name + ' ' + when(u.a, u.b) + '\n' + (problem(a, b) ? 'ถ้าต้องการแก้ ให้แจ้งแอดมิน' : 'ถ้าจะลา ' + when(a, b) + ' เพิ่มด้วย กดส่งอีกครั้ง'));
+          }
+          ids = saved.map(x => x.RequestID);
+        }
+      }
+    }
+    if (!ids) {
+      unsure = { k, a, b, reason };
+      const r = await api('submitLeave', { leaveType: k, startDate: ymd(a), endDate: ymd(b), reason });
+      unsure = null;
+      if (!r.ok) return fail(String(r.message).replace('ดูรายการด้านล่าง', 'ดูได้ที่ใบลาของฉัน'));
+      setLeaves(r); ids = r.createdIds;
+    }
+    unsure = null;
+    let failed = false;
+    if (photoBase64) {
+      const r = await api('leaveCert', { requestIds: ids, photoBase64 }).catch(() => ({}));
+      if (r.ok) setLeaves(r); else failed = true;
+    }
+    reasons.sick = reasons.personal = cert = $('reason').value = '';
+    from = to = today; view = monthStart(today);
+    $('sentWhat').textContent = KINDS[k].name + ' ' + (b - a + 1) + ' วัน';
+    $('sentWarn').hidden = !failed; $('sentHome').hidden = failed; $('sentMine').hidden = !failed;
+    $('sentRows').textContent = [when(a, b), ...(failed ? ['ไม่ต้องส่งใบลาใหม่'] : k === 'sick' ? [photoBase64 ? 'แนบใบรับรองแพทย์แล้ว' : 'แนบใบรับรองแพทย์ทีหลังได้'] : []), 'รอแอดมินอนุมัติ'].join('\n');
+    go('sent', screen === 'why');
+  } catch (e) {
+    fail('ส่งข้อมูลไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่');
+  } finally {
+    lock(false);
+  }
+};
+$('sentMine').onclick = () => go('mine', true);
+
+// ===== จอ 4 ใบลาของฉัน =====
+const STATE = { Pending: ['รออนุมัติ'], Approved: ['อนุมัติแล้ว', 'check'], Rejected: ['ไม่อนุมัติ', 'x'] };
+function mineNote(text, warn) { $('mineNote').className = warn ? 'warn' : ''; $('mineNote').textContent = text || ''; $('mineNote').hidden = !text; }
+// วันที่ติดกันซึ่งเหตุผล สถานะ และใบรับรองเหมือนกัน = รายการเดียว (รายการเรียงใหม่ไปเก่า)
+function joinDays(list) {
+  const out = [];
+  for (const x of list) {
+    const g = out[out.length - 1], y = g && g[0];
+    if (y && y.Reason === x.Reason && y.Status === x.Status && y.cert === x.cert && num(y.Date) - num(x.Date) === 1) g.unshift(x);
+    else out.push([x]);
+  }
+  return out;
+}
+function certButton(group) {
+  const days = certDays(leaves, group[0]), input = el('input'), b = el('button', 'line');
+  input.type = 'file'; input.accept = 'image/*'; input.hidden = true; b.type = 'button';
+  const label = text => b.replaceChildren(icon('file-plus'), text), idle = 'แนบใบรับรองแพทย์' + (days.length !== group.length ? ' (ใช้กับ ' + days.length + ' วัน)' : '');
+  label(idle);
+  b.onclick = () => input.click();
+  input.onchange = async () => {
+    const f = input.files[0];
+    if (!f) return;
+    b.disabled = true; label('กำลังส่ง...'); mineNote('');
+    try {
+      const r = await api('leaveCert', { requestIds: days.map(d => d.RequestID), photoBase64: await certJpeg(f) });
+      if (!r.ok) throw new Error(r.message);
+      setLeaves(r); drawMine(); mineNote('แนบใบรับรองแพทย์แล้ว');
+    } catch (e) {
+      mineNote('แนบใบรับรองแพทย์ไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่' + (/[ก-๙]/.test(e.message) ? '\n' + e.message : ''), true);
+      input.value = ''; b.disabled = false; label(idle);
+    }
+    $('mineNote').scrollIntoView({ block: 'center' });
+  };
+  return [b, input];
+}
+function drawMine() {
+  $('items').replaceChildren(...(leaves.length ? joinDays(leaves).map(g => {
+    const x = g[0], a = num(x.Date), b = num(g[g.length - 1].Date), [text, mark] = STATE[x.Status] || [x.Status];
+    return el('li', '', '', [
+      el('div', 'row', '', [el('b', '', a === b ? day(a) : dm(a) + ' ถึง ' + dm(b)), el('span', 'state' + (mark ? '' : ' wait'), '', [...(mark ? [icon(mark)] : []), text])]),
+      el('div', 'row low', '', [el('p', '', x.Reason), el('small', '', x.RequestID)]),
+      ...(x.cert === 'yes' ? [el('div', 'has', '', [icon('check'), 'แนบใบรับรองแพทย์แล้ว'])] : x.cert === 'none' && x.Status !== 'Rejected' ? certButton(g) : []),
+    ]);
+  }) : [el('li', 'none', 'ยังไม่มีรายการแจ้งลา')]));
+}
+
+// ===== สลับจอ: ปุ่มย้อนกลับของเครื่องกลับจอก่อน ไม่ใช่ปิดหน้า =====
+const TITLES = { pick: 'แจ้งลา', why: 'เหตุผลการลา', mine: 'ใบลาของฉัน', sent: '', gate: '' };
+let screen = '';
+function show(name) {
+  screen = name;
+  for (const k in TITLES) $(k).hidden = k !== name;
+  $('head').hidden = name === 'sent'; $('title').textContent = TITLES[name];
+  $('back').setAttribute('aria-label', name === 'why' || name === 'mine' ? 'กลับ' : 'กลับหน้าลงเวลา');
+  look();
+  if (name === 'pick') drawMonth(); else if (name === 'why') drawWhy(); else if (name === 'mine') { mineNote(''); drawMine(); }
+  scrollTo(0, 0);
+}
+function go(name, replace) {
+  history[replace ? 'replaceState' : 'pushState']({ screen: name }, '');
+  show(name); $(name === 'sent' ? 'sentTitle' : 'title').focus({ preventScroll: true });
+}
+addEventListener('popstate', e => { if (screen && screen !== 'gate') show((e.state && e.state.screen) || (location.hash === '#mine' ? 'mine' : 'pick')); });
+$('back').onclick = e => {
+  if (screen !== 'why' && screen !== 'mine') return;
+  e.preventDefault();
+  if (history.state || history.length > 1) history.back(); else show('pick');
+};
+
+// ===== เปิดไม่ได้ =====
+function gate(icon, title, text, o) {
+  $('gateIcon').setAttribute('href', '#i-' + icon); $('gateTitle').textContent = title; $('gateText').textContent = text;
+  $('gateCode').textContent = o.code || ''; $('gateCode').hidden = !o.code;
+  $('digits').replaceChildren(...String(o.digits || '').split('').map(d => el('span', '', d))); $('digits').hidden = !o.digits; $('digits').setAttribute('aria-label', 'รหัสยืนยัน ' + (o.digits || ''));
+  $('again').hidden = !!o.go; $('goIndex').hidden = !o.go; $('goIndex').textContent = o.go || ''; $('again2').hidden = !o.reload;
+  show('gate');
+}
+$('again').onclick = $('again2').onclick = () => location.reload();
+
+(async () => {
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    idToken = liff.getIDToken();
+    if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
+    const r = await api('myLeaves', {});
+    if (!r.ok) return gate('triangle-alert', 'เปิดหน้าแจ้งลาไม่ได้', r.message, { go: 'กลับหน้าลงเวลา', reload: true });
+    if (!r.registered) return r.pending
+      ? gate('hourglass', 'รอแอดมินอนุมัติ', 'ส่งรหัสนี้ให้แอดมิน', { digits: r.code, go: 'กลับหน้าลงเวลา' })
+      : gate('user-round', 'ยังไม่ได้ลงทะเบียน', 'ลงทะเบียนที่หน้าลงเวลาก่อน\nแล้วค่อยกลับมาหน้านี้', { go: 'ไปลงทะเบียน' });
+    setLeaves(r); from = to = today; view = monthStart(today);
+    // โหลดใหม่กลางทาง: ใบลาของฉันยังอยู่ที่เดิม จออื่นเริ่มจากเลือกวัน
+    const mine = location.hash === '#mine' || (history.state && history.state.screen === 'mine');
+    if (!mine) history.replaceState(null, '');
+    show(mine ? 'mine' : 'pick');
+  } catch (e) {
+    // e.code = รหัสข้อผิดพลาดของ LINE ไว้แจ้งแอดมิน นอกนั้นคือต่อระบบไม่ได้
+    gate('triangle-alert', 'เปิดไม่สำเร็จ', 'ตรวจอินเทอร์เน็ตแล้วโหลดใหม่\nถ้ายังไม่ได้ ปิดหน้านี้แล้วเปิดใหม่จาก LINE', { code: e.code });
+  } finally {
+    $('f2pLoad').classList.add('ready');
+  }
+})();
+</script>
+</body>
+</html>

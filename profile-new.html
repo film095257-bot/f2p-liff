@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#eceff4">
+<title>F2P โปรไฟล์</title>
+<!-- ไอคอน: Lucide 1.98.0 https://lucide.dev
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+===
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --bg:#eceff4; --ink:#111318; --btn:#1f4fe0; --mute:#4a5260; --edge:#d3d9e3; --pad:#f3f5f9; --line:1.5px; --shadow:0 7px 18px #26365c1f; --safe:env(safe-area-inset-bottom, 0px); }
+:root.sun { --bg:#fff; --edge:#111318; --pad:#fff; --line:2px; --shadow:none; }
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+[hidden] { display:none !important; }
+body { font:500 16px/1.4 Anuphan,"Noto Sans Thai",system-ui,sans-serif; background:var(--bg); color:var(--ink); -webkit-text-size-adjust:100%; overflow-wrap:anywhere; }
+button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; touch-action:manipulation; }
+a { color:inherit; text-decoration:none; }
+button:focus-visible, a:focus-visible, h1:focus-visible { outline:3px solid #ffb020; outline-offset:3px; }
+h1:focus { outline:0; }
+.i { flex:none; fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
+.go { stroke-width:2.8; }
+.wrap { max-width:460px; margin:0 auto; padding:0 16px; }
+#testBar { position:sticky; top:0; z-index:6; padding:8px 12px; background:#b45309; color:#fff; font-size:14px; font-weight:600; text-align:center; }
+.head { display:flex; align-items:center; gap:12px; padding-top:16px; }
+.head > div { flex:1; min-width:0; }
+.round, #sun, .card, .bar > * { background:#fff; box-shadow:var(--shadow); }
+.round { width:48px; height:48px; flex:none; border-radius:50%; border:2px solid var(--edge); display:grid; place-items:center; }
+.round svg { stroke-width:3.5; }
+#sun { display:flex; align-items:center; gap:8px; height:48px; padding:0 12px; border-radius:24px; border:2px solid var(--edge); font-size:17px; font-weight:600; flex:none; }
+.head h1 { font-size:22px; line-height:1.25; }
+.head small { font-size:15px; color:var(--mute); }
+.card { border-radius:28px; border:0 solid var(--edge); }
+.sun .card, .sun .bar > * { border-width:2px; }
+main.wrap { padding-bottom:calc(108px + var(--safe)); }
+
+.who { text-align:center; margin-top:-30px; }
+#btnPhoto { position:relative; width:96px; height:96px; border-radius:50%; background:#e3e8f1; border:4px solid #fff; box-shadow:0 0 0 1px var(--edge),var(--shadow); }
+.sun #btnPhoto { box-shadow:0 0 0 2px var(--edge); }
+#btnPhoto > img, #btnPhoto > .nobody { width:100%; height:100%; display:block; border-radius:50%; object-fit:cover; }
+#btnPhoto > .cam { position:absolute; right:-8px; bottom:-4px; width:38px; height:38px; border-radius:50%; border:3px solid #fff; background:var(--ink); color:#fff; display:grid; place-items:center; }
+#btnPhoto:disabled { opacity:.55; cursor:wait; }
+.who h2 { font-size:26px; line-height:1.3; margin-top:8px; }
+#code { font-size:17px; color:var(--mute); }
+#status { margin-top:8px; font-weight:600; white-space:pre-line; }
+#status.warn { background:#ffb020; color:#111318; border-radius:16px; padding:10px 14px; }
+.month { display:flex; align-items:center; gap:18px; padding:12px 16px; margin-top:14px; }
+.month b { display:block; font-size:24px; line-height:1.3; }
+.month span { font-size:18px; color:var(--mute); }
+.ring { position:relative; width:72px; height:72px; flex:none; }
+.ring svg { display:block; transform:rotate(-90deg); fill:none; stroke-width:8; }
+.ring strong { position:absolute; inset:0; display:grid; place-items:center; font-size:25px; }
+#arc { stroke:var(--btn); stroke-linecap:round; transition:stroke-dashoffset .45s cubic-bezier(.4,0,.2,1); }
+.stats { padding:14px; margin-top:14px; }
+.tiles { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; }
+.tile { display:flex; flex-direction:column; text-align:left; min-height:92px; padding:8px 13px; border-radius:18px; background:var(--pad); border:var(--line) solid var(--edge); }
+.tile:disabled { cursor:default; }
+.tile:disabled .go { display:none; }
+.tt { display:flex; align-items:center; gap:7px; font-size:18px; font-weight:600; white-space:nowrap; }
+.tt > span { margin-right:auto; }
+.num { display:flex; flex-wrap:wrap; align-items:baseline; gap:0 8px; font-size:18px; font-weight:600; line-height:1.1; }
+.num b { font-size:36px; }
+.tile small { font-size:15px; line-height:1.3; color:var(--mute); margin-top:auto; }
+.foot { text-align:center; color:var(--mute); font-size:15px; margin-top:8px; }
+@media (min-height:740px) {
+  .who { margin-top:-14px; }
+  #btnPhoto { width:128px; height:128px; }
+  .month { padding:18px 16px; margin-top:22px; }
+  .tile { min-height:128px; padding:16px 13px 12px; }
+  .num b { font-size:44px; } #num-ot b { font-size:38px; }
+}
+.bar { position:fixed; z-index:5; left:0; right:0; bottom:0; padding-bottom:calc(16px + var(--safe)); display:flex; gap:10px; pointer-events:none; background:linear-gradient(transparent,var(--bg) 45%); padding-top:24px; }
+.bar > * { pointer-events:auto; }
+.links { flex:1; min-width:0; display:flex; border-radius:33px; border:0 solid var(--edge); }
+.links a { position:relative; flex:1; min-height:66px; display:flex; align-items:center; justify-content:center; gap:7px; font-size:19px; font-weight:600; white-space:nowrap; }
+.links a + a::before { content:""; position:absolute; left:0; width:1.5px; height:26px; background:var(--edge); }
+.bar .go1, .bar .main { background:var(--btn); color:#fff; display:grid; place-items:center; font-weight:700; border:0 solid var(--edge); }
+.bar .go1 { width:122px; border-radius:33px; font-size:22px; }
+.bar .main { flex:1; min-height:74px; border-radius:37px; font-size:28px; }
+
+.sum { display:flex; align-items:center; gap:16px; padding:18px; margin-top:16px; }
+.dot { width:56px; height:56px; border-radius:50%; flex:none; display:grid; place-items:center; background:var(--btn); color:#fff; }
+.sum b { display:block; font-size:29px; line-height:1.25; }
+.sum small { font-size:16px; line-height:1.3; color:var(--mute); display:block; }
+#items { padding:4px 20px; margin-top:16px; list-style:none; }
+#items li { padding:12px 0; }
+#items li + li { border-top:1px solid #d3d8e1; }
+.row { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+.row b { font-size:20px; line-height:1.3; }
+.state { font-size:18px; font-weight:700; white-space:nowrap; }
+.tag { border-radius:15px; padding:3px 10px; font-size:17px; font-weight:700; white-space:nowrap; background:var(--btn); color:#fff; }
+.tag.warn { background:#ffb020; color:#111318; }
+#items p { font-size:17px; white-space:pre-line; }
+#items small { display:block; font-size:15px; color:var(--mute); }
+#items .none { padding:22px 0; text-align:center; font-size:18px; }
+
+#gate .card { margin-top:7vh; padding:32px 20px; text-align:center; }
+#gate .dot { width:68px; height:68px; margin:0 auto 14px; }
+#gate h1 { font-size:27px; }
+#gate p { font-size:18px; color:var(--mute); white-space:pre-line; margin-top:6px; }
+#gate small { display:block; font-size:14px; color:var(--mute); margin-top:10px; }
+#again2 { margin-top:18px; min-height:54px; padding:0 28px; border-radius:27px; border:2px solid var(--ink); font-size:20px; font-weight:600; }
+
+.f2p-load { position:fixed; inset:0; z-index:10; background:var(--bg); display:grid; place-items:center; text-align:center; transition:opacity .3s,visibility .3s; }
+.f2p-load.ready { opacity:0; visibility:hidden; pointer-events:none; }
+.f2p-load strong { display:block; font-size:40px; line-height:1.3; }
+.f2p-load i { display:block; width:200px; height:6px; margin-top:16px; border-radius:3px; background:linear-gradient(90deg,#d3d8e1 25%,var(--btn) 50%,#d3d8e1 75%); background-size:250% 100%; animation:scan 1.25s linear infinite; }
+@keyframes scan { from { background-position:130% 0 } to { background-position:-30% 0 } }
+#home .card, #items li { animation:rise .35s cubic-bezier(.2,.7,.2,1) backwards; }
+@keyframes rise { from { transform:translateY(20px); opacity:0 } }
+button:active:not(:disabled), a:active { transform:scale(.97); }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+@media (max-width:359px) { .links .i { display:none; } .bar .go1 { width:100px; } .tile { padding-inline:10px; } .tt { font-size:17px; } .tt .i:not(.go) { display:none; } }
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true">
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="i-clock-alert" viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><path d="M20 12v5"/><path d="M20 21h.01"/><path d="M21.25 8.2A10 10 0 1 0 16 21.16"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></symbol>
+<symbol id="i-timer" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/></symbol>
+<symbol id="i-log-out" viewBox="0 0 24 24"><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/></symbol>
+<symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+</svg>
+<div id="testBar" role="status" hidden>โหมดทดสอบ: ไม่ใช่ข้อมูลจริง ปิดได้ที่หน้าแอดมิน &gt; ตั้งค่า</div>
+<div class="f2p-load" role="status" id="f2pLoad"><div><strong>F2P</strong><span>กำลังโหลดข้อมูล…</span><i></i></div></div>
+
+<main class="wrap">
+<div class="head"><a class="round" id="back" href="index-new.html" aria-label="กลับหน้าลงเวลา"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3 6 12l9 9"/></svg></a><div><h1 id="listName" tabindex="-1" hidden></h1><small id="listMonth" hidden></small></div><button type="button" id="sun" aria-label="โหมดกลางแดด"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-sun"/></svg>แดด</button></div>
+
+<section id="home" hidden>
+  <div class="who">
+    <button type="button" id="btnPhoto"><img id="face" alt="" hidden><svg class="nobody" id="nobody" viewBox="0 0 96 96" fill="#8e9bb3" aria-hidden="true"><circle cx="48" cy="38" r="15"/><circle cx="48" cy="90" r="31"/></svg><span class="cam"><svg class="i" width="20" height="20" aria-hidden="true"><use href="#i-camera"/></svg></span></button>
+    <input id="photo" type="file" accept="image/*" hidden>
+    <h2 id="name"></h2><div id="code"></div>
+    <div id="status" role="status" hidden></div>
+  </div>
+  <div class="card month">
+    <div class="ring"><svg width="72" height="72" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="32" stroke="#d3d8e1"/><circle id="arc" cx="36" cy="36" r="32" pathLength="100" stroke-dasharray="100 200" stroke-dashoffset="100"/></svg><strong id="ringNum" aria-hidden="true"></strong></div>
+    <div><b id="complete"></b><span id="came"></span></div>
+  </div>
+  <div class="card stats"><div class="tiles">
+    <button type="button" class="tile" id="tile-late" data-list="late" disabled><span class="tt"><span>มาสาย</span><svg class="i" width="23" height="23" aria-hidden="true"><use href="#i-clock-alert"/></svg><svg class="i go" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="m3 3 7 7-7 7"/></svg></span><span class="num" id="num-late"></span><small id="note-late"></small></button>
+    <button type="button" class="tile" id="tile-leave" data-list="leave" disabled><span class="tt"><span>ลา</span><svg class="i" width="23" height="23" aria-hidden="true"><use href="#i-calendar-days"/></svg><svg class="i go" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="m3 3 7 7-7 7"/></svg></span><span class="num" id="num-leave"></span><small id="note-leave"></small></button>
+    <button type="button" class="tile" id="tile-ot" data-list="ot" disabled><span class="tt"><span>OT</span><svg class="i" width="23" height="23" aria-hidden="true"><use href="#i-timer"/></svg><svg class="i go" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="m3 3 7 7-7 7"/></svg></span><span class="num" id="num-ot"></span><small id="note-ot"></small></button>
+    <button type="button" class="tile" id="tile-noOut" data-list="noOut" disabled><span class="tt"><span>ลืมกดออก</span><svg class="i" width="23" height="23" aria-hidden="true"><use href="#i-log-out"/></svg><svg class="i go" width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="m3 3 7 7-7 7"/></svg></span><span class="num" id="num-noOut"></span><small id="note-noOut"></small></button>
+  </div>
+  <p class="foot">ลงเวลาย้อนหลัง ยังไม่เปิดใช้<br>เห็นเฉพาะข้อมูลของคุณ ถ้าไม่ถูกต้องแจ้งแอดมิน</p></div>
+</section>
+
+<section id="list" hidden>
+  <div class="card sum"><span class="dot"><svg class="i" width="30" height="30" aria-hidden="true"><use id="listIcon" href="#i-timer"/></svg></span><div><b id="listTotal"></b><small id="listNote"></small></div></div>
+  <ul class="card" id="items"></ul>
+</section>
+
+<section id="gate" hidden><div class="card"><span class="dot"><svg class="i" width="36" height="36" aria-hidden="true"><use id="gateIcon" href="#i-triangle-alert"/></svg></span><h1 id="gateTitle"></h1><p id="gateText"></p><small id="gateCode" hidden></small><button type="button" id="again2" hidden>โหลดใหม่</button></div></section>
+</main>
+
+<nav class="wrap bar" id="homeBar" hidden><div class="links"><a href="report-new.html"><svg class="i" width="21" height="21" aria-hidden="true"><use href="#i-clipboard-list"/></svg>รายงาน</a><a href="leave-new.html"><svg class="i" width="21" height="21" aria-hidden="true"><use href="#i-calendar-days"/></svg>แจ้งลา</a></div><a class="go1" href="index-new.html">ลงเวลา</a></nav>
+<div class="wrap bar" id="listBar" hidden><button type="button" class="main" id="close">ปิด</button><a class="main" id="allLeaves" href="leave-new.html#mine">ดูใบลาทั้งหมด</a></div>
+<div class="wrap bar" id="gateBar" hidden><button type="button" class="main" id="again">โหลดใหม่</button><a class="main" id="goIndex" href="index-new.html">กลับหน้าลงเวลา</a></div>
+
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+// ===== ตั้งค่า: ค่าเดียวกับ index.html (ไม่ใช่ความลับ) =====
+const LIFF_ID = '2013277949-RhVr6EP5';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxb5fz74yqU4OT0G6rxZQ16G6fCbYFm8_sO4xTQjFH6rswUME6uFuxP3SfNRl7nGZob/exec';
+
+const $ = id => document.getElementById(id);
+const el = (tag, className, text, kids) => {
+  const e = document.createElement(tag);
+  e.className = className || '';
+  e.textContent = text == null ? '' : text;
+  e.append(...(kids || []));
+  return e;
+};
+let idToken = null;
+
+// โหมดกลางแดด: คนละค่ากับ f2p-dark ที่หน้าเดิมยังใช้อยู่
+function setSun(on) {
+  document.documentElement.classList.toggle('sun', on);
+  $('sun').setAttribute('aria-pressed', String(on));
+  document.querySelector('meta[name="theme-color"]').content = on ? '#ffffff' : '#eceff4';
+}
+let sun = false;
+try { sun = localStorage.getItem('f2p-sun') === 'true'; } catch {}
+setSun(sun);
+$('sun').onclick = () => { setSun(sun = !sun); try { localStorage.setItem('f2p-sun', String(sun)); } catch {} };
+
+function status(text, kind) {
+  $('status').className = kind || '';
+  $('status').textContent = text || '';
+  $('status').hidden = !text;
+}
+
+// โหมดทดสอบของแอดมิน: แถบบนจอบอกว่าไม่ใช่ข้อมูลจริง และส่งโหมดที่หน้านี้เห็นไปให้เซิร์ฟเวอร์ตรวจ กันบันทึกผิดที่
+let testOn;
+function setTest(on) { testOn = on; $('testBar').hidden = !on; }
+
+async function api(action, data) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(Object.assign({ action, test: testOn, idToken: liff.getIDToken() || idToken }, data)),
+  });
+  const r = await res.json();
+  if (r.ok) setTest(!!r.test);
+  return r;
+}
+
+// ตัดเป็นสี่เหลี่ยมจัตุรัสตรงกลาง 480 px แล้วเป็น JPEG
+function faceJpeg(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file), img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const side = Math.min(img.width, img.height), c = document.createElement('canvas');
+      c.width = c.height = 480;
+      c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 480, 480);
+      resolve(c.toDataURL('image/jpeg', 0.8).split(',')[1]);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('เปิดรูปนี้ไม่ได้ เลือกรูปใหม่')); };
+    img.src = url;
+  });
+}
+
+
+function showFace(photo) {
+  $('face').hidden = !photo; $('nobody').style.display = photo ? 'none' : '';
+  if (photo) $('face').src = 'data:image/jpeg;base64,' + photo;
+  $('btnPhoto').setAttribute('aria-label', photo ? 'เปลี่ยนรูปโปรไฟล์' : 'เพิ่มรูปโปรไฟล์');
+}
+$('btnPhoto').onclick = () => $('photo').click();
+$('photo').onchange = async () => {
+  const f = $('photo').files[0];
+  if (!f) return;
+  $('btnPhoto').disabled = true; status('กำลังส่งรูป...');
+  try {
+    const photo = await faceJpeg(f), r = await api('profilePhoto', { photoBase64: photo });
+    if (!r.ok) throw new Error(r.message);
+    showFace(photo); status('บันทึกรูปโปรไฟล์แล้ว');
+  } catch (e) { status('บันทึกรูปไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่' + (/[ก-๙]/.test(e.message) ? '\n' + e.message : ''), 'warn'); }
+  $('photo').value = ''; $('btnPhoto').disabled = false;
+};
+
+// ===== วันที่และเวลา =====
+const DAY = 864e5, noon = ymd => new Date(ymd + 'T12:00:00+07:00');
+const th = (ymd, o) => noon(ymd).toLocaleDateString('th-TH-u-nu-latn', Object.assign({ timeZone: 'Asia/Bangkok' }, o));
+const dayName = ymd => ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'][noon(ymd).getUTCDay()] + ' ' + th(ymd, { day: 'numeric', month: 'short' });
+const mins = t => { const [h, m] = t.split(/[:.]/); return h * 60 + +m; }; // แอดมินพิมพ์ 8:25 เองได้
+const span = m => [m >= 60 ? Math.floor(m / 60) + ' ชม.' : '', m % 60 || !m ? m % 60 + ' นาที' : ''].filter(Boolean).join(' ');
+
+// ===== รายการหลังตัวเลข =====
+const PLACE = { office: 'ออฟฟิศ', site: 'หน้างาน' }, LATE = { Late: 'นับว่าสาย', Pending: 'รอตัดสิน' }, LEAVE = { Approved: 'อนุมัติแล้ว', Pending: 'รออนุมัติ' };
+const item = (date, state, lines) => el('li', '', '', [el('div', 'row', '', [el('b', '', dayName(date)), ...(state ? [state] : [])]), ...lines]);
+const stateOf = (text, wait, warn) => el('span', wait ? 'tag' + (warn ? ' warn' : '') : 'state', text);
+// วันลาที่ติดกัน เหตุผลและสถานะเหมือนกัน = รายการเดียว (รายการเรียงใหม่ไปเก่า)
+function joinDays(rows) {
+  const out = [];
+  rows.forEach(r => {
+    const last = out[out.length - 1];
+    if (last && last.reason === r.reason && last.status === r.status && noon(last.from) - noon(r.date) === DAY) { last.from = r.date; last.days++; }
+    else out.push({ from: r.date, to: r.date, days: 1, reason: r.reason, status: r.status });
+  });
+  return out;
+}
+const LISTS = {
+  late: { name: 'มาสาย', icon: 'clock-alert', note: 'ไม่รวมครั้งที่รอแอดมินตัดสิน', total: r => r.late + ' ครั้ง',
+    rows: list => list.map(x => item(x.date, stateOf(x.late ? LATE.Late : LATE.Pending, !x.late), x.times.flatMap(t => [
+      el('p', '', PLACE[t.place] + ' ถึง ' + t.at + ' ต้องถึง ' + t.due),
+      el('small', '', 'ช้า ' + span(mins(t.at) - mins(t.due)) + (x.late && x.pending ? ' ' + LATE[t.state] : ''))]))) },
+  leave: { name: 'ลา', icon: 'calendar-days', note: 'นับเฉพาะวันที่อนุมัติแล้ว', total: r => r.leave + ' วัน',
+    rows: list => joinDays(list).map(x => item(x.from, stateOf(LEAVE[x.status], x.status === 'Pending'), [el('p', '', x.reason),
+      el('small', '', x.days + ' วัน' + (x.days > 1 ? ' ถึง ' + th(x.to, { day: 'numeric', month: 'short' }) : ''))])) },
+  ot: { name: 'OT', icon: 'timer', note: 'นับรอบ OT ที่กดออกแล้ว', total: r => span(r.otMinutes),
+    rows: list => list.map(x => item(x.date, x.out ? stateOf(span(x.minutes)) : stateOf(x.forgot ? 'ยังไม่นับ' : 'กำลังทำ', true, x.forgot),
+      [el('p', '', x.in + (x.out ? ' ถึง ' + x.out : x.forgot ? ' ไม่ได้กดออก' : ' ยังไม่กดออก')), el('small', '', x.site)])) },
+  noOut: { name: 'ลืมกดออก', icon: 'log-out', note: 'ไม่รวมงานที่ยังทำอยู่', total: r => r.noOut + ' ครั้ง',
+    rows: list => list.map(x => item(x.date, null, [el('p', '', 'เข้า ' + x.in + ' ไม่ได้กดออก'), el('small', '', x.site)])) },
+};
+
+let data = null, homeY = 0;
+function show(key) {
+  const l = data && data.lists && LISTS[key];
+  if (l && $('list').hidden) homeY = scrollY;
+  $('home').hidden = $('homeBar').hidden = !!l;
+  $('list').hidden = $('listBar').hidden = $('listName').hidden = $('listMonth').hidden = !l;
+  $('back').setAttribute('aria-label', l ? 'กลับหน้าโปรไฟล์' : 'กลับหน้าลงเวลา');
+  if (!l) return scrollTo(0, homeY);
+  $('listName').textContent = l.name; $('listMonth').textContent = th(data.month + '-15', { month: 'long' }) + ' ' + th(data.month + '-15', { year: 'numeric' }).replace(/\D/g, '');
+  $('listIcon').setAttribute('href', '#i-' + l.icon); $('listTotal').textContent = l.total(data); $('listNote').textContent = l.note;
+  const rows = l.rows(data.lists[key]);
+  $('items').replaceChildren(...(rows.length ? rows : [el('li', 'none', 'เดือนนี้ไม่มี')]));
+  $('close').hidden = key === 'leave'; $('allLeaves').hidden = key !== 'leave';
+  scrollTo(0, 0); $('listName').focus({ preventScroll: true });
+}
+// ปุ่มย้อนกลับของเครื่องกลับมาหน้าโปรไฟล์ ไม่ใช่ปิดหน้า
+addEventListener('popstate', e => {
+  if (!data) return;
+  const from = $('list').hidden ? null : $('listName').textContent;
+  show((e.state && e.state.list) || location.hash.slice(1));
+  const k = Object.keys(LISTS).find(k => LISTS[k].name === from);
+  if (k && $('list').hidden) $('tile-' + k).focus({ preventScroll: true });
+});
+document.querySelectorAll('.tile').forEach(b => { b.onclick = () => { history.pushState({ list: b.dataset.list }, ''); show(b.dataset.list); }; });
+$('close').onclick = () => history.back();
+$('back').onclick = e => { if (!$('list').hidden) { e.preventDefault(); history.back(); } };
+
+function render(r) {
+  data = r;
+  $('name').textContent = r.employee.Name; $('code').textContent = 'รหัสช่าง ' + r.employee.EmployeeID;
+  showFace(r.photoBase64);
+  const month = th(r.month + '-15', { month: 'short' }) + ' ' + th(r.month + '-15', { year: 'numeric' }).replace(/\D/g, '');
+  $('ringNum').textContent = r.complete; $('complete').textContent = 'มาครบ ' + r.complete + ' วัน'; $('came').textContent = 'จาก ' + r.days + ' วันที่มา ' + month;
+  $('arc').style.display = r.complete ? '' : 'none';
+  $('arc').style.strokeDashoffset = r.days ? 100 - 100 * r.complete / r.days : 100;
+  const running = r.lists && !r.lists.ot.some(x => x.forgot);
+  const tile = (key, parts, note) => {
+    $('num-' + key).replaceChildren(...parts.flatMap(([n, unit]) => [el('span', '', '', [el('b', '', n), ' ' + unit])]));
+    $('note-' + key).textContent = note || '';
+    $('tile-' + key).disabled = !r.lists; // เซิร์ฟเวอร์รุ่นเก่าไม่ส่งรายการ แสดงตัวเลขอย่างเดียว
+  };
+  tile('late', [[r.late, 'ครั้ง']], r.latePending ? 'รอตัดสินอีก ' + r.latePending + ' ครั้ง' : '');
+  tile('leave', [[r.leave, 'วัน']], r.leavePending ? 'รออนุมัติอีก ' + r.leavePending + ' วัน' : '');
+  tile('ot', [[Math.floor(r.otMinutes / 60), 'ชม.'], [r.otMinutes % 60, 'น.']], r.otOpen ? (running ? 'ไม่รวมรอบที่ยังทำอยู่' : 'ไม่รวมวันที่ลืมกดออก') : '');
+  tile('noOut', [[r.noOut, 'ครั้ง']]);
+  show((history.state && history.state.list) || location.hash.slice(1)); // โหลดหน้าใหม่ระหว่างดูรายการ ยังอยู่ที่รายการเดิม
+}
+
+// เปิดไม่ได้: ต่อระบบไม่ได้ (code = รหัสข้อผิดพลาดของ LINE ไว้แจ้งแอดมิน) หรือเซิร์ฟเวอร์ตอบข้อความมา
+function gate(icon, title, text, code, reload) {
+  $('gateIcon').setAttribute('href', '#i-' + icon); $('gateTitle').textContent = title; $('gateText').textContent = text;
+  $('gateCode').textContent = code || ''; $('gateCode').hidden = !code;
+  $('again').hidden = !reload; $('goIndex').hidden = reload; $('again2').hidden = reload;
+  $('gate').hidden = $('gateBar').hidden = false;
+}
+$('again').onclick = $('again2').onclick = () => location.reload();
+
+(async () => {
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    idToken = liff.getIDToken();
+    if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
+    const r = await api('myProfile', {});
+    if (!r.ok) return gate('user-round', 'เปิดโปรไฟล์ไม่ได้', r.message, '', false);
+    render(r);
+  } catch (e) {
+    gate('triangle-alert', 'เปิดไม่สำเร็จ', 'ตรวจอินเทอร์เน็ตแล้วโหลดใหม่\nถ้ายังไม่ได้ ปิดหน้านี้แล้วเปิดใหม่จาก LINE', e.code, true);
+  } finally {
+    $('f2pLoad').classList.add('ready');
+  }
+})();
+</script>
+</body>
+</html>

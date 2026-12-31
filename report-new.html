@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>F2P รายงาน</title>
+<!-- ไอคอน: Lucide 1.98.0 https://lucide.dev
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+===
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --pic:#dfe4ec; --bg:#0a0c12; --ink:#fff; --btn:#2b62ff; --mute:#aab2c2; --edge:#fff; --box:#151923; --off:#5b6273; --rule:#2b3040; --sel:#fff; --selink:#111318; --warn:#ffb020; --card:#fff; --shadow:none; --safe:env(safe-area-inset-bottom, 0px); }
+:root.sun, :root.light { --bg:#fff; --ink:#111318; --btn:#1f4fe0; --mute:#4a5260; --edge:#111318; --box:#fff; --off:#9aa3b2; --rule:#d3d8e1; --sel:#111318; --selink:#fff; --warn:#8a4b00; }
+:root.light:not(.sun) { --bg:#eceff4; --edge:#d3d9e3; --box:#f3f5f9; --shadow:0 7px 18px #26365c1f; }
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+[hidden], dialog:not([open]) { display:none !important; }
+html { scroll-padding-bottom:130px; }
+body { font:500 16px/1.4 Anuphan,"Noto Sans Thai",system-ui,sans-serif; background:var(--bg); color:var(--ink); -webkit-text-size-adjust:100%; overflow-wrap:anywhere; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; }
+.sentbg:not(.sun) body { background:linear-gradient(170deg,#0a0c12,#0f1c4a 25%,#2b62ff 66%) fixed; }
+button, a { font:inherit; color:inherit; background:none; border:0; text-decoration:none; cursor:pointer; touch-action:manipulation; }
+button:focus-visible, a:focus-visible, textarea:focus-visible, h1:focus-visible { outline:3px solid #ffb020; outline-offset:2px; }
+h1:focus { outline:0; }
+.i { flex:none; fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
+#testBar { position:sticky; top:0; z-index:6; padding:8px 12px; background:#b45309; color:#fff; font-size:14px; font-weight:600; text-align:center; }
+main { flex:1; display:flex; flex-direction:column; width:100%; max-width:460px; margin:0 auto; padding:0 16px; }
+section { flex:1; display:flex; flex-direction:column; }
+.head { display:flex; align-items:center; gap:12px; padding-top:16px; }
+.head h1 { flex:1; min-width:0; font-size:24px; line-height:1.25; }
+.round { width:48px; height:48px; flex:none; border-radius:50%; border:2px solid var(--edge); display:grid; place-items:center; }
+.round svg { stroke-width:3.2; }
+.light .round, .light #sun { background:#fff; box-shadow:var(--shadow); }
+#sun { display:flex; align-items:center; gap:8px; height:48px; padding:0 12px; border-radius:24px; border:2px solid var(--edge); font-size:17px; font-weight:600; flex:none; }
+.line { display:flex; align-items:center; justify-content:center; gap:8px; min-height:54px; padding:0 14px; border-radius:27px; border:2px solid var(--edge); font-size:20px; font-weight:600; }
+.line[aria-pressed=true] { background:var(--sel); color:var(--selink); border-color:var(--sel); font-weight:700; }
+.line:disabled { opacity:.55; cursor:wait; }
+/* ปุ่มหลักติดล่างจอแต่ยังอยู่ในเนื้อหา เลื่อนสุดแล้วจึงไม่ทับรายการสุดท้าย */
+.bar { position:sticky; z-index:5; bottom:0; margin-top:auto; padding:14px 0 calc(16px + var(--safe)); background:linear-gradient(transparent,var(--bg) 14px); }
+.sentbg .bar { background:none; }
+.main { width:100%; min-height:74px; padding:0 30px; border-radius:37px; background:var(--btn); color:#fff; font-size:28px; font-weight:700; display:flex; align-items:center; justify-content:space-between; }
+.main.mid { justify-content:center; }
+.main:disabled { opacity:.6; cursor:wait; }
+.note { text-align:center; font-size:22px; line-height:1.3; font-weight:700; margin-bottom:14px; white-space:pre-line; }
+.note.long { font-size:19px; }
+.note.warn { color:var(--warn); font-size:18px; }
+
+.card { background:var(--card); box-shadow:var(--shadow); border-radius:28px; margin-top:7vh; padding:32px 20px; text-align:center; }
+.sun .card { border:2px solid var(--edge); }
+.dot { width:68px; height:68px; margin:0 auto 14px; border-radius:50%; display:grid; place-items:center; background:var(--btn); color:#fff; }
+.card h1 { font-size:27px; }
+.card p { font-size:18px; color:var(--mute); white-space:pre-line; margin-top:6px; }
+.card small { display:block; font-size:14px; color:var(--mute); margin-top:10px; }
+
+.f2p-load { position:fixed; inset:0; z-index:10; background:var(--bg); display:grid; place-items:center; text-align:center; transition:opacity .3s,visibility .3s; }
+.f2p-load.ready { opacity:0; visibility:hidden; pointer-events:none; }
+.f2p-load strong { display:block; font-size:40px; line-height:1.3; }
+.f2p-load i { display:block; width:200px; height:6px; margin-top:16px; border-radius:3px; background:linear-gradient(90deg,var(--rule) 25%,var(--btn) 50%,var(--rule) 75%); background-size:250% 100%; animation:scan 1.25s linear infinite; }
+@keyframes scan { from { background-position:130% 0 } to { background-position:-30% 0 } }
+button:active:not(:disabled), a:active { transform:scale(.97); }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+.vh { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+fieldset { display:contents; }
+label { cursor:pointer; touch-action:manipulation; }
+input { font:inherit; color:inherit; background:none; border:0; border-radius:0; }
+input:focus-visible, dialog:focus-visible { outline:3px solid #ffb020; outline-offset:2px; }
+#sun[aria-pressed=true] { background:var(--sel); color:var(--selink); }
+.bar .line { width:100%; margin-bottom:12px; }
+
+/* หัวหน้ารายงาน */
+.who { flex:1; min-width:0; min-height:48px; text-align:left; }
+.who b { display:flex; align-items:center; gap:8px; font-size:21px; line-height:1.25; }
+.who b span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.who small { display:block; font-size:16px; line-height:1.3; color:var(--mute); }
+.who:disabled { cursor:default; opacity:1; } .who.one .i { display:none; }
+#banner { display:flex; align-items:center; gap:9px; width:100%; min-height:44px; margin-top:12px; padding:0 18px; border-radius:22px; background:#ffb020; color:#111318; font-size:18px; font-weight:700; text-align:left; }
+#banner span { flex:1; min-width:0; } #banner.soft { background:#fff3d6; font-size:17px; } #banner.soft em { font-weight:500; } #banner em { font-style:normal; }
+
+/* ความคืบหน้า */
+#pctBox { position:relative; display:flex; align-items:center; gap:10px; height:84px; margin:8px 0 4px; }
+#pctBox > label { flex:1; font-size:34px; line-height:1.2; font-weight:700; }
+#pctBox.need > label { color:var(--warn); }
+#pctNum { flex:1; min-width:0; display:flex; align-items:baseline; font-size:84px; line-height:1; font-weight:700; }
+#pctSize { display:flex; align-items:baseline; }
+#pct { width:calc(var(--n,1)*.58em + 2px); padding:0; font-weight:700; line-height:1; text-align:left; border-radius:12px; }
+#pctBox.empty:not(:focus-within) #pctNum { position:absolute; opacity:0; pointer-events:none; }
+#pctBox.empty:not(:focus-within) button, #pctBox:not(.empty) > label, #pctBox:focus-within > label { display:none; }
+.step { width:54px; height:54px; flex:none; border-radius:50%; border:2px solid var(--edge); display:grid; place-items:center; }
+.step svg { stroke-width:3.4; }
+#slide { -webkit-appearance:none; appearance:none; display:block; width:100%; height:44px; margin:4px 0 8px; border-radius:22px; cursor:pointer; touch-action:pan-y; background:linear-gradient(90deg,#a9bdf6 calc(22px + (100% - 44px)*var(--p,0)),#d3d8e1 0); }
+#slide::-webkit-slider-thumb { -webkit-appearance:none; width:44px; height:44px; border-radius:50%; border:2px solid transparent; background:linear-gradient(90deg,transparent 13px,#fff 13px 16px,transparent 16px 24px,#fff 24px 27px,transparent 27px) center/40px 14px no-repeat padding-box,var(--btn) padding-box; }
+#slide::-moz-range-thumb { box-sizing:border-box; width:44px; height:44px; border-radius:50%; border:2px solid transparent; background:linear-gradient(90deg,transparent 13px,#fff 13px 16px,transparent 16px 24px,#fff 24px 27px,transparent 27px) center/40px 14px no-repeat padding-box,var(--btn) padding-box; }
+
+/* แถวรายการ */
+.row { display:flex; align-items:center; gap:16px; width:100%; min-height:67px; padding:8px 4px; text-align:left; border-bottom:1px solid var(--rule); }
+#rows { flex:1; display:flex; flex-direction:column; } #rows .row { flex:1; max-height:96px; }
+.list > .row:last-child, #rows .row:last-child { border:0; }
+.row > span { flex:1; min-width:0; } .row b { display:block; font-size:21px; line-height:1.3; }
+.row small { display:block; font-size:17px; line-height:1.35; color:var(--mute); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.row.need small { color:var(--warn); font-weight:700; }
+.go { stroke-width:3; }
+.lead { font-size:18px; color:var(--mute); margin:14px 4px 0; }
+.list { margin-top:6px; }
+.dotz { width:34px; height:34px; flex:none; border-radius:50%; border:2px solid var(--edge); display:grid; place-items:center; } .dotz .i { display:none; stroke-width:3.4; }
+.done .dotz { background:var(--btn); border-color:var(--btn); color:#fff; } .done .dotz .i { display:block; } .done small { color:var(--ink); font-weight:700; }
+.zone.row { min-height:88px; } .zone b { font-size:23px; }
+.tag { flex:none; font-style:normal; background:#ffb020; color:#111318; border-radius:15px; padding:3px 10px; font-size:16px; font-weight:700; }
+.none { text-align:center; font-size:19px; padding:36px 0; color:var(--mute); }
+
+/* พิมพ์ */
+textarea { display:block; width:100%; margin-top:16px; padding:16px 18px; border-radius:22px; border:2px solid var(--edge); background:var(--box); color:var(--ink); font:500 20px/1.4 Anuphan,"Noto Sans Thai",sans-serif; resize:none; }
+textarea::placeholder { color:var(--mute); opacity:1; }
+.tall { height:clamp(200px,calc(100vh - 480px),360px); }
+#desc { height:clamp(112px,calc(100vh - 560px),220px); }
+[aria-invalid=true] { border-color:var(--warn); }
+.chips { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; }
+.chips .line { min-height:48px; font-size:19px; padding:0 17px; }
+
+/* โซน */
+.num { display:flex; align-items:center; gap:6px; min-height:68px; } .num label { flex:1; min-width:0; font-size:20px; font-weight:700; }
+.num input { width:78px; height:58px; border-radius:18px; border:2px solid var(--edge); text-align:center; font-size:23px; font-weight:600; }
+.stage { display:flex; align-items:center; gap:8px; min-height:86px; border-top:1px solid var(--rule); } .stage > div:first-child { width:88px; flex:none; }
+.stage b { display:block; white-space:nowrap; font-size:19px; line-height:1.3; } .stage small { font-size:16px; color:var(--mute); }
+.strip { flex:1; min-width:0; display:flex; gap:6px; overflow-x:auto; padding:10px 10px 6px 0; }
+.pic { position:relative; flex:none; width:62px; height:62px; } .pic img { width:62px; height:62px; border-radius:14px; object-fit:cover; display:block; background:var(--pic); }
+.pic button { position:absolute; top:-10px; right:-10px; width:44px; height:44px; display:grid; place-items:start end; padding:3px; }
+.pic button .i { width:24px; height:24px; padding:5px; border-radius:50%; background:#111318; color:#fff; stroke-width:4; }
+.add { flex:none; width:64px; height:64px; border-radius:16px; border:2px dashed var(--edge); display:grid; place-items:center; }
+body:has(#ph0:focus-visible) label[for=ph0], body:has(#ph1:focus-visible) label[for=ph1], body:has(#ph2:focus-visible) label[for=ph2] { outline:3px solid #ffb020; outline-offset:2px; }
+
+/* ปัญหา */
+#cats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 10px; margin-top:14px; } #cats .line { min-height:48px; font-size:18px; padding:0 8px; }
+#cats[data-bad] .line { border-color:var(--warn); }
+.check { display:flex; align-items:center; gap:14px; min-height:52px; font-size:20px; padding:0 2px; }
+.check input { width:30px; height:30px; flex:none; margin:0; accent-color:#111318; }
+#btnDel { min-height:48px; padding:0 22px; font-size:18px; flex:none; }
+
+/* ตีกลับ และเลือกหน้างาน */
+.why { background:#fff3d6; color:#111318; border-radius:24px; padding:18px 20px; margin:18px 0; } .why small { font-size:17px; } .why b { display:block; font-size:23px; line-height:1.35; white-space:pre-line; }
+#backName { font-size:25px; line-height:1.3; margin-top:18px; } #backDate { font-size:18px; color:var(--mute); } #back1 > p:not(#backDate) { font-size:19px; line-height:1.5; }
+.site { display:flex; align-items:center; gap:14px; width:100%; min-height:80px; margin-top:12px; padding:12px 18px; border-radius:26px; border:2px solid var(--edge); text-align:left; }
+.site > span { flex:1; min-width:0; } .site b { display:block; font-size:22px; line-height:1.3; } .site small { font-size:17px; }
+.site[aria-pressed=true] { background:var(--sel); color:var(--selink); } .site .mark { visibility:hidden; } .site[aria-pressed=true] .mark { visibility:visible; }
+
+/* ถามก่อนทิ้งข้อมูล */
+dialog { margin:auto auto calc(16px + var(--safe)); width:calc(100% - 32px); max-width:428px; border:2px solid #111318; border-radius:32px; padding:24px 18px 18px; background:#fff; color:#111318; }
+dialog::backdrop { background:#0a0c128c; }
+dialog h2 { font-size:24px; line-height:1.3; } dialog p { font-size:18px; margin:6px 0 18px; white-space:pre-line; } dialog .line { width:100%; margin-top:10px; }
+
+/* สำเร็จ */
+#sent { align-items:center; text-align:center; padding-top:15vh; } #sent .bar { width:100%; }
+#sent > svg { width:198px; height:198px; fill:none; stroke:var(--ink); stroke-width:14; stroke-linecap:round; stroke-linejoin:round; flex:none; } .sun #sent > svg { stroke:var(--btn); }
+#sent circle { stroke-dasharray:100; animation:draw .7s ease-out backwards; } #sent path { stroke-dasharray:100; animation:draw .35s .45s ease-out backwards; }
+@keyframes draw { from { stroke-dashoffset:100 } }
+#sent h1 { font-size:29px; margin-top:22px; } #sentWhat { font-size:24px; font-weight:700; } #sentRows { font-size:19px; line-height:1.5; white-space:pre-line; margin-bottom:12px; }
+.sentbg:not(.sun) #sent .main { background:#fff; color:#111318; }
+@media (max-height:640px) { #sent { padding-top:28px; } #sent > svg { width:120px; height:120px; } #sent h1 { margin-top:12px; } }
+@media (max-width:359px) { #sun span { display:none; } .head { gap:8px; } .head h1 { font-size:20px; } .main { padding:0 22px; font-size:25px; } #pctBox > label { font-size:29px; } #pctNum { font-size:60px; } .stage > div:first-child { width:78px; } .stage b { font-size:17px; } .num label { font-size:18px; } #pctBox { gap:6px; } .chips .line { font-size:18px; padding:0 14px; } #cats .line { font-size:16px; gap:5px; } .num input { width:66px; } }
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true">
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-pencil-line" viewBox="0 0 24 24"><path d="M13 21h8"/><path d="m15 5 4 4"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></symbol>
+<symbol id="i-file-x" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="m14.5 12.5-5 5"/><path d="m9.5 12.5 5 5"/></symbol>
+<symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></symbol>
+<symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
+<symbol id="i-package" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></symbol>
+<symbol id="i-users-round" viewBox="0 0 24 24"><path d="M14 21a6 6 0 0 0-12 0"/><path d="M22 17a6 6 0 0 0-6-6 4 4 0 1 0-3.2-6.4"/><circle cx="8" cy="11" r="4"/></symbol>
+<symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"/></symbol>
+<symbol id="i-hard-hat" viewBox="0 0 24 24"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5"/><path d="M14 6a6 6 0 0 1 6 6v3"/><path d="M4 15v-3a6 6 0 0 1 6-6"/><rect x="2" y="15" width="20" height="4" rx="1"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+</svg>
+<div id="testBar" role="status" hidden>โหมดทดสอบ: ไม่ใช่ข้อมูลจริง ปิดได้ที่หน้าแอดมิน &gt; ตั้งค่า</div>
+<div class="f2p-load" role="status" id="f2pLoad"><div><strong>F2P</strong><span>กำลังโหลดข้อมูล…</span><i></i></div></div>
+<main>
+<div class="head" id="head" hidden><a class="round" id="back" href="index-new.html" aria-label="กลับหน้าลงเวลา"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3 6 12l9 9"/></svg></a><button type="button" class="who" id="project"><b><span id="siteName"></span><svg class="i" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6"/></svg></b><small id="attendance"></small></button><h1 id="title" tabindex="-1"></h1><button type="button" class="line" id="btnDel">ลบ</button><button type="button" id="sun" aria-label="โหมดกลางแดด"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-sun"/></svg><span>แดด</span></button></div>
+
+<!-- ล็อกทั้งฟอร์มระหว่างเตรียมรูป ส่ง หรือเมื่อไม่รู้ผลการส่ง -->
+<section id="report" hidden>
+<fieldset>
+  <button type="button" id="banner"><svg class="i" id="bannerIcon" width="24" height="24" aria-hidden="true"><use href="#i-file-x"/></svg><span id="bannerText"></span><em id="bannerGo"></em></button>
+  <div id="pctBox"><label for="pct">ลากบอกว่าเสร็จกี่ %</label><div id="pctNum"><div id="pctSize"><input id="pct" inputmode="decimal" autocomplete="off" aria-label="ความคืบหน้าทั้งงาน เปอร์เซ็นต์"><span aria-hidden="true">%</span></div></div><button type="button" class="step" id="pctLess" aria-label="ลด 1"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/></svg></button><button type="button" class="step" id="pctMore" aria-label="เพิ่ม 1"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></button></div>
+  <input id="slide" type="range" min="0" max="100" step="1" value="0" aria-label="ความคืบหน้าทั้งงาน">
+  <div id="rows">
+    <button type="button" class="row" id="rowWork"><svg class="i" width="28" height="28" aria-hidden="true"><use href="#i-pencil-line"/></svg><span><b>งานที่ทำวันนี้</b><small></small></span><svg class="i go" width="11" height="20" viewBox="0 0 11 20" aria-hidden="true"><path d="m1 1 9 9-9 9"/></svg></button>
+    <button type="button" class="row" id="rowZones"><svg class="i" width="28" height="28" aria-hidden="true"><use href="#i-layers"/></svg><span><b>โซนและรูป</b><small></small></span><svg class="i go" width="11" height="20" viewBox="0 0 11 20" aria-hidden="true"><path d="m1 1 9 9-9 9"/></svg></button>
+    <button type="button" class="row" id="rowProbs"><svg class="i" width="28" height="28" aria-hidden="true"><use href="#i-triangle-alert"/></svg><span><b>ปัญหา</b><small></small></span><svg class="i go" width="11" height="20" viewBox="0 0 11 20" aria-hidden="true"><path d="m1 1 9 9-9 9"/></svg></button>
+    <button type="button" class="row" id="rowPlan"><svg class="i" width="28" height="28" aria-hidden="true"><use href="#i-calendar-days"/></svg><span><b>แผนพรุ่งนี้</b><small></small></span><svg class="i go" width="11" height="20" viewBox="0 0 11 20" aria-hidden="true"><path d="m1 1 9 9-9 9"/></svg></button>
+  </div>
+</fieldset>
+  <div class="bar" id="sendBar"></div>
+</section>
+<fieldset>
+<section id="work" hidden><textarea id="workDone" class="tall" maxlength="2000" aria-label="งานที่ทำวันนี้" placeholder="ทำอะไรไปบ้าง ผลเป็นอย่างไร"></textarea><div class="chips" id="workChips"></div><div class="bar"><button type="button" class="main mid" data-close>เสร็จแล้ว</button></div></section>
+<section id="planPage" hidden><textarea id="plan" class="tall" maxlength="2000" aria-label="แผนพรุ่งนี้" placeholder="พรุ่งนี้จะทำอะไรต่อ"></textarea><div class="chips" id="planChips"></div><div class="bar"><button type="button" class="main mid" data-close>เสร็จแล้ว</button></div></section>
+<section id="zones" hidden><p class="lead" id="zonesLead"></p><div class="list" id="zoneList"></div><div class="bar"><button type="button" class="main mid" data-close>เสร็จแล้ว</button></div></section>
+<section id="zone" hidden><p class="lead" id="zoneInfo"></p>
+  <div class="num"><label for="sqm">ตร.ม. วันนี้</label><button type="button" class="step" data-step="sqm" data-by="-1" aria-label="ลด ตร.ม."><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/></svg></button><input id="sqm" inputmode="decimal" autocomplete="off"><button type="button" class="step" data-step="sqm" data-by="1" aria-label="เพิ่ม ตร.ม."><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></button></div>
+  <div class="num"><label for="pts">จุดซ่อมเสร็จ</label><button type="button" class="step" data-step="pts" data-by="-1" aria-label="ลดจุดซ่อม"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18"/></svg></button><input id="pts" inputmode="numeric" autocomplete="off"><button type="button" class="step" data-step="pts" data-by="1" aria-label="เพิ่มจุดซ่อม"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M12 3v18"/></svg></button></div>
+  <div class="stage"><div><b>ก่อนทำ</b><small></small></div><div class="strip"></div><input id="ph0" class="vh" type="file" accept="image/*" multiple aria-label="เพิ่มรูปก่อนทำ"><label class="add" for="ph0"><svg class="i" width="28" height="28" aria-hidden="true"><use href="#i-image-plus"/></svg></label></div>
+  <div class="stage"><div><b>ระหว่างทำ</b><small></small></div><div class="strip"></div><input id="ph1" class="vh" type="file" accept="image/*" multiple aria-label="เพิ่มรูประหว่างทำ"><label class="add" for="ph1"><svg class="i" width="28" height="28" aria-hidden="true"><use href="#i-image-plus"/></svg></label></div>
+  <div class="stage"><div><b>หลังทำ</b><small></small></div><div class="strip"></div><input id="ph2" class="vh" type="file" accept="image/*" multiple aria-label="เพิ่มรูปหลังทำ"><label class="add" for="ph2"><svg class="i" width="28" height="28" aria-hidden="true"><use href="#i-image-plus"/></svg></label></div>
+  <div class="bar"><button type="button" class="main mid" data-close>เสร็จแล้ว</button></div></section>
+<section id="probs" hidden><div class="list" id="probList"></div><div class="bar"><button type="button" class="line" id="btnAddIssue">เพิ่มปัญหา</button><button type="button" class="main mid" data-close>เสร็จแล้ว</button></div></section>
+<section id="prob" hidden><div id="cats"></div><textarea id="desc" maxlength="2000" aria-label="รายละเอียดปัญหา" placeholder="เกิดอะไรขึ้น"></textarea>
+  <div style="margin-top:8px"><label class="check"><input type="checkbox" id="stop">งานต้องหยุด</label><label class="check"><input type="checkbox" id="aff">กระทบราคาหรือกำหนดส่ง</label></div>
+  <div class="bar"><button type="button" class="main mid" id="btnKeep">บันทึกปัญหา</button></div></section>
+<section id="backs" hidden><div class="list" id="backList"></div><div class="bar"><button type="button" class="main mid" data-close>ปิด</button></div></section>
+<section id="back1" hidden><h2 id="backName"></h2><p id="backDate"></p><div class="why"><small>เหตุผลจากแอดมิน</small><b id="backNote"></b></div><p>ข้อมูลเดิมเปิดให้แก้ต่อได้เลย<br>รูปเดิมไม่ตามมา ต้องแนบรูปใหม่</p>
+  <div class="bar"><button type="button" class="main mid" id="btnFix">แก้แล้วส่งใหม่</button></div></section>
+<section id="pick" hidden><div id="sites"></div><div class="bar"><button type="button" class="main mid" id="btnUse">ใช้หน้างานนี้</button></div></section>
+</fieldset>
+
+<section id="sent" hidden>
+  <svg viewBox="0 0 198 198" aria-hidden="true"><circle cx="99" cy="99" r="92" pathLength="100"/><path d="m63 103 23 23 48-49" pathLength="100"/></svg>
+  <h1 id="sentTitle" tabindex="-1">ส่งรายงานแล้ว</h1><div id="sentWhat"></div><div id="sentRows"></div>
+  <div class="bar"><button type="button" class="line" id="btnMore">เขียนอีกฉบับ</button><a class="main mid" href="index-new.html">กลับหน้าลงเวลา</a></div>
+</section>
+<section id="gate" hidden><div class="card"><span class="dot"><svg class="i" width="36" height="36" aria-hidden="true"><use id="gateIcon" href="#i-triangle-alert"/></svg></span><h1 id="gateTitle"></h1><p id="gateText"></p><small id="gateCode" hidden></small></div>
+  <div class="bar"><button type="button" class="main mid" id="reload">โหลดใหม่</button><a class="main mid" id="goIndex" href="index-new.html">ไปหน้าลงเวลา</a></div></section>
+</main>
+<div class="note" id="status" role="status" hidden></div>
+<!-- อยู่นอก fieldset: ส่งซ้ำได้แม้ฟอร์มถูกล็อก -->
+<button type="button" class="main mid" id="btnSubmit">ส่งรายงาน</button>
+<dialog id="ask" aria-labelledby="askTitle"><h2 id="askTitle"></h2><p id="askText"></p><button type="button" class="main mid" id="askYes"></button><button type="button" class="line" id="askNo"></button></dialog>
+
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+// ===== ตั้งค่า: ค่าเดียวกับ index.html (ไม่ใช่ความลับ) =====
+const LIFF_ID = '2013277949-RhVr6EP5';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxb5fz74yqU4OT0G6rxZQ16G6fCbYFm8_sO4xTQjFH6rswUME6uFuxP3SfNRl7nGZob/exec';
+const PHOTO_MAX_SIDE = 1280, PHOTO_QUALITY = 0.7, MAX_PHOTOS = 12, MAX_ISSUES = 20; // สองค่าหลังตรงกับ Code.gs
+const STAGES = [['Before', 'ก่อนทำ'], ['During', 'ระหว่างทำ'], ['After', 'หลังทำ']];
+const CATEGORIES = [['Weather', 'สภาพอากาศ', 'wind'], ['Client', 'ลูกค้า', 'message-circle'], ['Material', 'วัสดุ', 'package'],
+  ['Labour', 'แรงงาน', 'users-round'], ['Technical', 'เทคนิค', 'wrench'], ['Safety', 'ความปลอดภัย', 'hard-hat']];
+const JOBS = ['ทาสีผนังนอก', 'กันซึม', 'ซ่อมรอยร้าว', 'ล้างผนัง', 'เก็บงาน'];
+
+const $ = id => document.getElementById(id);
+const el = (tag, className, text, kids) => { const e = document.createElement(tag); e.className = className || ''; e.textContent = text == null ? '' : text; e.append(...(kids || [])); return e; };
+const NS = 'http://www.w3.org/2000/svg';
+const svg = (tag, attrs, kids) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); e.append(...(kids || [])); return e; };
+const icon = (name, size) => svg('svg', { class: 'i', width: size || 24, height: size || 24, 'aria-hidden': 'true' }, [svg('use', { href: '#i-' + name })]);
+const goIcon = () => svg('svg', { class: 'i go', width: 11, height: 20, viewBox: '0 0 11 20', 'aria-hidden': 'true' }, [svg('path', { d: 'm1 1 9 9-9 9' })]);
+const button = (className, kids, onclick) => { const b = el('button', className, '', kids); b.type = 'button'; b.onclick = onclick; return b; };
+const dm = ymd => +ymd.slice(8) + ' ' + ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'][ymd.slice(5, 7) - 1];
+
+let idToken = null, form = null, busy = false, need = false;
+let unsure = false; // ไม่รู้ผลการส่ง: ฟอร์มล็อกอยู่ แต่ปุ่มส่งต้องกดซ้ำได้
+let projectId = '', zones = {}, issues = []; // zones: { ZoneID: { sqmDone, pointsDone } } เป็นข้อความตามที่พิมพ์
+let photos = []; // { zoneId, stage, photoBase64 }
+let zoneId = '', issueAt = 0, backAt = 0, pickId = ''; // ตัวที่เปิดอยู่ในหน้าย่อย
+// รหัสคำขอ: ใช้ตัวเดิมเมื่อกดส่งซ้ำ เซิร์ฟเวอร์จึงไม่สร้างรายงานซ้ำ
+const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+let requestId = newId();
+let replaces = null; // รายงานที่ถูกตีกลับซึ่งกำลังแก้เพื่อส่งแทน (ERP-5)
+
+// ===== ฉบับร่างในเครื่อง: ปิดหน้าแล้วเปิดใหม่ข้อมูลยังอยู่ (IndexedDB เพราะรูปใหญ่เกิน localStorage) =====
+const db = new Promise((ok, no) => {
+  const r = indexedDB.open('f2p-report', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('draft');
+  r.onsuccess = () => ok(r.result);
+  r.onerror = () => no(r.error);
+});
+let draftOk = false; // บันทึกร่างล่าสุดสำเร็จไหม
+// ถ้าเครื่องใช้ IndexedDB ไม่ได้หรือค้าง หน้ารายงานต้องยังใช้ได้ จึงไม่โยน error
+async function draft(mode, run) {
+  try {
+    const value = await Promise.race([
+      db.then(d => new Promise((ok, no) => {
+        const t = d.transaction('draft', mode), q = run(t.objectStore('draft'));
+        t.oncomplete = () => ok(q.result);
+        t.onerror = t.onabort = () => no(t.error);
+      })),
+      new Promise((_, no) => setTimeout(() => no(new Error('IndexedDB ไม่ตอบ')), 5000)),
+    ]);
+    draftOk = true;
+    return value;
+  } catch (e) { draftOk = false; console.warn(e); }
+}
+const saveText = () => draft('readwrite', s => s.put(Object.assign({ requestId, employeeId: form.employee.EmployeeID,
+  date: form.attendance.date }, collect()), 'text'));
+const savePhotos = () => draft('readwrite', s => s.put({ requestId, photos }, 'photos'));
+const clearDraft = () => draft('readwrite', s => s.clear());
+const save = () => { saveText(); if (need && !busy) status(''); render(); }; // แก้แล้ว ข้อความ "ก่อนส่ง" เดิมไม่ตรงแล้ว
+
+// ข้อมูลในฟอร์ม (ไม่รวมรูป) ใช้ทั้งส่งและเก็บร่าง รูปแบบเดียวกับ report.html ร่างจึงเปิดต่อได้ทั้งสองหน้า
+function collect() {
+  return {
+    replaces: replaces ? replaces.ReportID : '', projectId, workDone: $('workDone').value, progressPct: $('pct').value, planTomorrow: $('plan').value,
+    zones: Object.keys(zones).map(id => Object.assign({ zoneId: id }, zones[id])).filter(z => z.sqmDone !== '' || z.pointsDone !== ''),
+    issues: issues.filter(i => !blank(i)),
+  };
+}
+const blank = i => !i.category && !i.description.trim() && !i.workStopped && !i.affects;
+const whole = i => i.category && i.description.trim();
+const dirty = () => { const d = collect(); return !!(d.workDone || d.progressPct || d.planTomorrow || d.zones.length || d.issues.length || photos.length); };
+const returned = () => form.returned || []; // หลังบ้านเวอร์ชันเก่าไม่ส่งมา
+const choices = () => (replaces ? [replaces] : form.projects);
+const siteZones = () => form.zones.filter(z => z.ProjectID === projectId);
+const did = id => { const z = zones[id]; return !!(z && (z.sqmDone !== '' || z.pointsDone !== '')) || photos.some(p => p.zoneId === id); };
+
+function clearForm() {
+  $('workDone').value = $('plan').value = ''; setPct('');
+  issues = []; need = false;
+  setReplaces(null);
+  requestId = newId();
+}
+// แก้ฉบับที่ถูกตีกลับใช้หน้างานและวันที่เดิม
+function setReplaces(r) { replaces = r; setSite(choices().length ? choices()[0].ProjectID : ''); }
+function setSite(id) { projectId = id; zones = {}; photos = []; }
+// คืน false เมื่อหน้างานเดิมไม่ได้มอบหมายแล้ว ตัวเลขโซนและรูปจึงใส่คืนไม่ได้
+function restore(d, savedPhotos) {
+  requestId = d.requestId;
+  $('workDone').value = d.workDone; setPct(String(d.progressPct)); $('plan').value = d.planTomorrow;
+  issues = d.issues.map(i => Object.assign({}, i));
+  if (!choices().some(p => p.ProjectID === d.projectId)) return !d.zones.length && !savedPhotos.length;
+  setSite(d.projectId);
+  const ids = siteZones().map(z => z.ZoneID); // โซนที่ถูกลบจากชีตแล้วไม่ใส่คืน
+  d.zones.filter(z => ids.includes(z.zoneId)).forEach(z => { zones[z.zoneId] = { sqmDone: String(z.sqmDone), pointsDone: String(z.pointsDone) }; });
+  photos = savedPhotos.filter(p => ids.includes(p.zoneId));
+  return true;
+}
+
+// ===== ข้อความสถานะ: ช่องเดียว ย้ายไปเหนือปุ่มหลักของจอที่เปิดอยู่ =====
+function status(text, warn) { $('status').className = 'note' + (warn ? ' warn' : ' long'); $('status').textContent = text || ''; $('status').hidden = !text; }
+function setBusy(on) { busy = on; unsure = false; document.querySelectorAll('fieldset').forEach(f => { f.disabled = on; }); $('project').disabled = $('btnDel').disabled = on; render(); }
+
+// ถามก่อนทิ้งข้อมูล คืน true เมื่อกดปุ่มหลัก กดย้อนกลับหรือ Esc = null (ไม่ทำอะไร)
+function ask(title, text, yes, no) {
+  if (!$('ask').showModal) return Promise.resolve(confirm([title, text, 'ตกลง = ' + yes + '\nยกเลิก = ' + no].filter(Boolean).join('\n\n'))); // iOS ก่อน 15.4
+  $('askTitle').textContent = title; $('askText').textContent = text; $('askYes').textContent = yes; $('askNo').textContent = no;
+  return new Promise(ok => {
+    let answer = null;
+    $('askYes').onclick = () => { answer = true; $('ask').close(); };
+    $('askNo').onclick = () => { answer = false; $('ask').close(); };
+    $('ask').onclose = () => ok(answer);
+    $('ask').showModal();
+  });
+}
+
+// ===== สลับจอ: ปุ่มย้อนกลับของเครื่องกลับหน้ารายงานก่อน ไม่ใช่ปิดหน้า =====
+const TITLES = { report: '', work: 'งานที่ทำวันนี้', planPage: 'แผนพรุ่งนี้', zones: 'โซนและรูป', zone: '', probs: 'ปัญหา', prob: '', backs: 'รายงานถูกตีกลับ', back1: 'รายงานถูกตีกลับ', pick: 'เลือกหน้างาน', sent: '', gate: '' };
+let screen = '', sun = false, isNew = false;
+const canShow = (name, at) => ({ report: true, work: true, planPage: true, zones: true, zone: siteZones().some(z => z.ZoneID === at), probs: issues.length > 0, prob: !!issues[at],
+  backs: !replaces && returned().length > 1, back1: !replaces && !!returned()[at], pick: !replaces && form.projects.length > 1 })[name] || false;
+function look() {
+  const c = document.documentElement.classList, dark = screen === 'sent' && !sun, card = screen === 'gate' && !sun;
+  c.toggle('sun', !dark && !card); c.toggle('light', card); c.toggle('sentbg', dark);
+  $('sun').setAttribute('aria-pressed', String(sun));
+  document.querySelector('meta[name="theme-color"]').content = dark ? '#0a0c12' : card ? '#eceff4' : '#ffffff';
+}
+function show(name) {
+  if (screen === 'prob' && name !== 'prob') issues = issues.filter(i => !blank(i)); // เปิดแล้วไม่ได้ใส่อะไร = ไม่มีปัญหา
+  screen = name;
+  for (const k in TITLES) $(k).hidden = k !== name;
+  $('head').hidden = name === 'sent' || name === 'gate';
+  $('project').hidden = $('sendBar').hidden = name !== 'report'; $('title').hidden = name === 'report';
+  $('btnDel').hidden = name !== 'prob' || isNew; $('sun').hidden = name === 'report' || !$('btnDel').hidden;
+  $('back').setAttribute('aria-label', name === 'report' ? 'กลับหน้าลงเวลา' : 'กลับ');
+  $(name).querySelector('.bar').prepend($('status')); $('sendBar').append($('btnSubmit'));
+  look(); render(); scrollTo(0, 0);
+}
+const setAt = (name, at) => { document.activeElement.blur(); /* ช่องเลขของโซนเดิมต้องจบก่อนเปลี่ยนโซน (iPhone ไม่ปล่อยช่องให้เอง) */ if (name === 'zone') zoneId = at; else if (name === 'prob') issueAt = at; else if (name === 'back1') backAt = at; };
+function go(name, at, replace) {
+  const d = (history.state && history.state.d) || 0;
+  history[replace ? 'replaceState' : 'pushState']({ screen: name, at: at, d: replace ? d : d + 1 }, '');
+  status(''); setAt(name, at); show(name);
+  (name === 'sent' ? $('sentTitle') : $('title')).focus({ preventScroll: true });
+}
+let later = null;
+// กลับหน้ารายงานไม่ว่าอยู่ลึกแค่ไหน
+function home(text, warn) {
+  const d = (history.state && history.state.d) || 0;
+  if (!d) { show('report'); return status(text, warn); }
+  later = [text, warn]; history.go(-d);
+}
+addEventListener('popstate', e => {
+  if (!form || screen === 'gate') return;
+  if ($('ask').open) $('ask').close(); // กดย้อนกลับระหว่างคำถาม = ไม่ทำอะไร
+  const s = e.state || {};
+  const was = screen, ok = canShow(s.screen, s.at);
+  if (ok) setAt(s.screen, s.at);
+  isNew = false;
+  show(ok ? s.screen : 'report');
+  if (!busy) status(...(later || ['']));
+  later = null;
+  if (was === 'prob' && !busy) saveText();
+});
+$('back').onclick = e => { if (screen !== 'report') { e.preventDefault(); history.back(); } };
+document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => history.back(); });
+try { sun = localStorage.getItem('f2p-sun') === 'true'; } catch {}
+$('sun').onclick = () => { sun = !sun; look(); try { localStorage.setItem('f2p-sun', String(sun)); } catch {} };
+
+// ===== ความคืบหน้า: เริ่มว่าง ไม่ใช่ 0 ลากทีละ 5 ปุ่มทีละ 1 แตะตัวเลขพิมพ์ได้ =====
+function setPct(v) {
+  $('pct').value = v; $('pct').style.setProperty('--n', Math.max(1, v.length - (v.includes('.') ? .5 : 0)));
+  $('pctSize').style.fontSize = v.length > 3 ? '.62em' : v.length > 2 ? '.88em' : '';
+  $('pctBox').classList.toggle('empty', v === '');
+  $('slide').value = v || 0; $('slide').style.setProperty('--p', (Number(v) || 0) / 100); $('slide').setAttribute('aria-valuetext', v === '' ? 'ยังไม่ได้บอก' : v + ' เปอร์เซ็นต์');
+}
+const bump = by => { const now = Number($('pct').value) || 0; setPct(String(Math.max(0, Math.min(100, +(now + by).toFixed(2))))); save(); };
+$('pctLess').onclick = () => bump(-1); $('pctMore').onclick = () => bump(1);
+const slid = () => { setPct(String(Math.round($('slide').value / 5) * 5)); save(); };
+let slideFrom = null;
+$('slide').onpointerdown = () => { slideFrom = $('pct').value; };
+$('slide').oninput = slid;
+$('slide').onclick = () => { if ($('pct').value === '') slid(); }; // แตะที่ 0 ค่าไม่เปลี่ยน จึงไม่มี input
+$('slide').onpointercancel = () => { if (slideFrom !== null) { setPct(slideFrom); save(); } }; // นิ้วเลื่อนจอ ไม่ได้ตั้งใจลาก
+$('slide').onkeydown = e => { const by = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1 }[e.key]; if (by) { e.preventDefault(); bump(by); } };
+// ช่องตัวเลข: รับเฉพาะตัวเลข คีย์บอร์ดบางเครื่องพิมพ์จุดเป็นจุลภาค ตัวที่ผิดคืนค่าก่อนหน้า
+function numeric(id, ok, set) {
+  let last = '';
+  $(id).onfocus = () => { last = $(id).value; };
+  $(id).oninput = () => { const v = $(id).value.replace(',', '.').trim(); if (ok(v)) last = v; set(last); };
+  $(id).onblur = () => { const v = $(id).value; if (v !== '') set(v === '.' ? '' : String(Number(v))); };
+}
+numeric('pct', v => /^(\d{0,3}(\.\d{0,2})?)$/.test(v) && !(Number(v) > 100) && v !== '.', v => { setPct(v); save(); });
+
+// ===== วาดหน้าจอจากข้อมูล =====
+const row = (id, text, bad) => { const r = $(id); r.querySelector('small').textContent = text; r.classList.toggle('need', !!bad); };
+const oneLine = s => s.trim().replace(/\s+/g, ' ').slice(0, 80);
+function render() {
+  if (!form) return;
+  const site = choices().find(p => p.ProjectID === projectId), n = form.zones ? siteZones().filter(z => did(z.ZoneID)).length : 0, bad = issues.filter(i => !blank(i) && !whole(i)).length, list = issues.filter(i => !blank(i));
+  $('siteName').textContent = replaces ? 'แก้รายงาน ' + dm(replaces.date) : site ? 'รายงาน ' + site.ProjectName : 'รายงาน';
+  $('attendance').textContent = replaces ? replaces.ProjectName : attendance(form.attendance);
+  const one = !!replaces || form.projects.length < 2;
+  $('project').classList.toggle('one', one); $('project').disabled = one || busy;
+  $('project').setAttribute('aria-label', (one ? '' : 'เปลี่ยนหน้างาน ') + $('siteName').textContent + ' ' + $('attendance').textContent);
+
+  $('banner').hidden = !replaces && !returned().length; $('banner').className = replaces ? 'soft' : ''; $('bannerIcon').style.display = replaces ? 'none' : '';
+  $('bannerText').textContent = replaces ? 'กำลังแก้ฉบับที่ถูกตีกลับ' : 'ถูกตีกลับ ' + returned().length + ' ฉบับ'; $('bannerGo').textContent = replaces ? 'ยกเลิก' : 'ดูเหตุผล';
+  const work = $('workDone').value, plan = $('plan').value;
+  $('pctBox').classList.toggle('need', need && $('pct').value === '');
+  row('rowWork', oneLine(work) || (need ? 'ต้องเขียนก่อนส่ง' : 'ยังไม่ได้เขียน'), need && !work.trim());
+  row('rowZones', n ? n + ' โซน ' + photos.length + ' รูป' : siteZones().length || !site ? 'ใส่เฉพาะที่ทำวันนี้' : 'หน้างานนี้ยังไม่มีโซน');
+  row('rowProbs', bad ? bad + ' เรื่องยังกรอกไม่ครบ' : list.length ? list.length + ' เรื่อง' : 'ไม่มี', bad);
+  row('rowPlan', oneLine(plan) || 'ยังไม่ได้เขียน');
+  $('btnSubmit').textContent = site ? 'ส่งรายงาน' : 'ยังไม่มีหน้างาน'; $('btnSubmit').disabled = (busy && !unsure) || !site;
+
+  const z = siteZones().find(x => x.ZoneID === zoneId);
+  $('title').textContent = screen === 'zone' && z ? z.ZoneName : screen === 'prob' ? (isNew ? 'แจ้งปัญหา' : 'แก้ปัญหา') : TITLES[screen];
+  if (screen === 'zones') drawZones(); else if (screen === 'zone' && z) drawZone(z); else if (screen === 'probs') drawProbs(); else if (screen === 'prob') drawProb();
+  else if (screen === 'backs') drawBacks(); else if (screen === 'back1') drawBack(); else if (screen === 'pick') drawSites();
+}
+
+let askedOn = ''; // วันที่ที่ตอบแล้วว่าให้ส่งเป็นวันนี้
+let shownDate = ''; // วันที่เริ่มกะที่แสดงบนจอ (มีเฉพาะเมื่อไม่ใช่วันนี้) ส่งไปให้บันทึกตรงกับที่เห็น
+function attendance(a) {
+  // หลังเที่ยงคืน เซิร์ฟเวอร์นับเป็นรายงานของวันที่เริ่มกะ ต้องบอกให้รู้ก่อนส่ง
+  const parts = [(shownDate ? 'รายงานของวันที่ ' : '') + dm(a.date)], late = yes => (yes ? ' (มาสาย)' : '');
+  if (a.officeIn) parts.push('เข้าออฟฟิศ ' + a.officeIn + late(a.officeLate));
+  parts.push(a.firstIn ? 'ถึงหน้างาน ' + a.firstIn + late(a.siteLate === 'Late') : 'ยังไม่ได้ลงเวลา' + (a.officeIn ? 'ถึงหน้างาน' : ''));
+  if (a.lastOut) parts.push('ออกงาน ' + a.lastOut + (a.earlyLeave ? ' (กลับก่อน)' : ''));
+  return parts.join(' ');
+}
+
+// ===== โซนและรูป =====
+const refOf = z => [z.Floor, z.AreaSqm ? 'พื้นที่ ' + z.AreaSqm + ' ตร.ม.' : '', z.RepairPoints ? z.RepairPoints + ' จุด' : ''].filter(Boolean).join(' ');
+function drawZones() {
+  const list = siteZones();
+  $('zonesLead').textContent = list.length ? 'ใส่เฉพาะที่ทำวันนี้ รูปรวม ' + photos.length + ' จาก ' + MAX_PHOTOS : '';
+  $('zoneList').replaceChildren(...(list.length ? list.map(z => {
+    const v = zones[z.ZoneID] || {}, pics = photos.filter(p => p.zoneId === z.ZoneID).length, on = did(z.ZoneID);
+    const text = on ? [v.sqmDone && v.sqmDone + ' ตร.ม.', v.pointsDone && v.pointsDone + ' จุด', pics && pics + ' รูป'].filter(Boolean).join(' ') : refOf(z);
+    return button('row zone' + (on ? ' done' : ''), [el('div', 'dotz', '', [icon('check', 20)]), el('span', '', '', [el('b', '', z.ZoneName), el('small', '', text)]), goIcon()], () => go('zone', z.ZoneID));
+  }) : [el('p', 'none', 'หน้างานนี้ยังไม่มีโซน ติดต่อแอดมิน ส่งรายงานได้แต่แนบรูปไม่ได้')]));
+}
+function drawZone(z) {
+  const v = zones[z.ZoneID] || {};
+  $('zoneInfo').textContent = refOf(z);
+  for (const [id, k] of [['sqm', 'sqmDone'], ['pts', 'pointsDone']]) if (document.activeElement !== $(id)) $(id).value = v[k] || '';
+  document.querySelectorAll('.stage').forEach((box, i) => {
+    const [stage, name] = STAGES[i], list = photos.filter(p => p.zoneId === z.ZoneID && p.stage === stage), strip = box.querySelector('.strip');
+    box.querySelector('small').textContent = list.length ? list.length + ' รูป' : '';
+    const old = Array.from(strip.children); // ใช้รูปเดิมบนจอ ไม่ถอดรหัสใหม่ทุกครั้งที่พิมพ์
+    strip.replaceChildren(...list.map(p => old.find(x => x.photo === p) || thumb(p, name)));
+    box.querySelector('.add').style.visibility = photos.length < MAX_PHOTOS ? '' : 'hidden'; $('ph' + i).disabled = photos.length >= MAX_PHOTOS;
+  });
+}
+function thumb(p, name) {
+  const img = el('img'), del = button('', [icon('x')], () => { photos = photos.filter(x => x !== p); savePhotos(); status(''); render(); });
+  img.src = 'data:image/jpeg;base64,' + p.photoBase64; img.alt = 'รูป' + name; del.setAttribute('aria-label', 'ลบรูป' + name);
+  const box = el('div', 'pic', '', [img, del]);
+  box.photo = p;
+  return box;
+}
+const setZone = (k, v) => { zones[zoneId] = Object.assign({ sqmDone: '', pointsDone: '' }, zones[zoneId], { [k]: v }); save(); };
+const put = (id, k) => v => { $(id).value = v; setZone(k, v); };
+numeric('sqm', v => /^\d{0,6}(\.\d{0,2})?$/.test(v), put('sqm', 'sqmDone'));
+numeric('pts', v => /^\d{0,5}$/.test(v), put('pts', 'pointsDone'));
+document.querySelectorAll('[data-step]').forEach(b => { b.onclick = () => {
+  const id = b.dataset.step, now = $(id).value, by = Number(b.dataset.by);
+  if (now === '' && by < 0) return;
+  put(id, id === 'sqm' ? 'sqmDone' : 'pointsDone')(String(Math.min(id === 'sqm' ? 999999 : 99999, Math.max(0, +(Number(now) + by).toFixed(2)))));
+}; });
+
+function resizeImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/jpeg', PHOTO_QUALITY));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('เปิดรูปไม่ได้')); };
+    img.src = url;
+  });
+}
+async function addPhotos(input, stage) {
+  const to = zoneId, files = Array.from(input.files);
+  input.value = '';
+  if (!files.length || busy) return;
+  setBusy(true);
+  status('กำลังเตรียมรูป...');
+  let warn = '';
+  for (const f of files) { // ย่อทีละรูป กันมือถือหน่วยความจำเต็ม
+    if (photos.length >= MAX_PHOTOS) { warn = 'รูปครบ ' + MAX_PHOTOS + ' รูปแล้ว'; break; }
+    try {
+      const dataUrl = await resizeImage(f);
+      photos.push({ zoneId: to, stage, photoBase64: dataUrl.split(',')[1] });
+    } catch (e) { warn = e.message; }
+    render();
+  }
+  await saveText();
+  await savePhotos();
+  setBusy(false);
+  status(warn || (draftOk ? '' : 'รูปยังไม่ได้เก็บไว้ในเครื่อง อย่าปิดหน้านี้ก่อนส่ง'), true);
+}
+STAGES.forEach(([stage], i) => { $('ph' + i).onchange = () => addPhotos($('ph' + i), stage); });
+
+// ===== ปัญหา =====
+const catOf = v => CATEGORIES.find(c => c[0] === v) || ['', 'ยังไม่เลือกประเภท', 'triangle-alert'];
+function newIssue(replace) {
+  issues.push({ category: '', description: '', workStopped: false, affects: false });
+  isNew = true; go('prob', issues.length - 1, replace);
+}
+function drawProbs() {
+  $('probList').replaceChildren(...issues.map((i, at) => {
+    const [, name, sign] = catOf(i.category), tag = !whole(i) ? 'กรอกไม่ครบ' : i.workStopped ? 'งานหยุด' : i.affects ? 'กระทบราคา' : '';
+    return button('row', [icon(sign, 28), el('span', '', '', [el('b', '', name), el('small', '', oneLine(i.description) || 'ยังไม่ได้เขียนรายละเอียด')]), ...(tag ? [el('em', 'tag', tag)] : []), goIcon()], () => { isNew = false; go('prob', at); });
+  }));
+  $('btnAddIssue').hidden = issues.length >= MAX_ISSUES;
+}
+function drawProb() {
+  const i = issues[issueAt];
+  if (!i) return;
+  $('cats').querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-pressed', String(CATEGORIES[k][0] === i.category)));
+  if ($('desc').value !== i.description) $('desc').value = i.description;
+  $('stop').checked = i.workStopped; $('aff').checked = i.affects;
+}
+const setIssue = more => { Object.assign(issues[issueAt], more); status(''); delete $('cats').dataset.bad; $('desc').removeAttribute('aria-invalid'); save(); };
+$('cats').append(...CATEGORIES.map(([v, name, sign]) => button('line', [icon(sign, 22), name], () => setIssue({ category: v }))));
+$('desc').oninput = () => setIssue({ description: $('desc').value });
+$('stop').onchange = () => setIssue({ workStopped: $('stop').checked }); $('aff').onchange = () => setIssue({ affects: $('aff').checked });
+$('btnKeep').onclick = () => {
+  const i = issues[issueAt];
+  if (!i.category) { $('cats').dataset.bad = 1; return status('เลือกประเภทปัญหาก่อน', true); }
+  if (!i.description.trim()) { $('desc').setAttribute('aria-invalid', 'true'); return status('เขียนรายละเอียดก่อน', true); }
+  const first = isNew && issues.length === 1; // มาจากหน้ารายงานตรงๆ ให้เห็นรายการก่อน
+  isNew = false;
+  if (first) go('probs', 0, true); else history.back();
+};
+$('btnDel').onclick = async () => {
+  if (await ask('ลบปัญหานี้?', '', 'ลบ', 'ไม่ลบ') !== true) return;
+  issues.splice(issueAt, 1); saveText();
+  if (issues.length) history.back(); else home('');
+};
+$('btnAddIssue').onclick = () => newIssue();
+
+// ===== รายงานที่ถูกตีกลับ: แก้แล้วส่งแทน =====
+function drawBacks() {
+  $('backList').replaceChildren(...returned().map((r, at) => button('row zone', [icon('file-x', 28), el('span', '', '', [el('b', '', r.ProjectName), el('small', '', dm(r.date) + ' ' + oneLine(r.note))]), goIcon()], () => go('back1', at))));
+}
+function drawBack() { const r = returned()[backAt]; if (r) { $('backName').textContent = r.ProjectName; $('backDate').textContent = 'รายงานวันที่ ' + dm(r.date) + ' (' + r.ReportID + ')'; $('backNote').textContent = r.note || 'ไม่ได้เขียนเหตุผลไว้'; } }
+$('btnFix').onclick = async () => {
+  const x = returned()[backAt];
+  if (dirty() && await ask('ข้อมูลที่กรอกค้างไว้จะหาย', 'ถ้าไปแก้รายงานวันที่ ' + dm(x.date) + ' รายงานวันนี้ที่ยังไม่ได้ส่งจะถูกลบ', 'ไปแก้ฉบับนั้น', 'ไม่ไป') !== true) return;
+  clearForm();
+  setReplaces(x);
+  restore(Object.assign({}, x, { requestId, projectId: x.ProjectID }), []);
+  saveText(); savePhotos(); home('');
+};
+$('banner').onclick = async () => {
+  if (!replaces) return returned().length > 1 ? go('backs') : go('back1', 0);
+  if (await ask('ยกเลิกการแก้รายงาน?', 'ข้อมูลที่แก้ไว้จะหาย แล้วกลับไปเขียนรายงานวันนี้', 'ยกเลิกการแก้', 'แก้ต่อ') !== true) return;
+  clearForm(); await clearDraft(); render();
+};
+
+// ===== เลือกหน้างาน =====
+$('project').onclick = () => { pickId = projectId; go('pick'); };
+function drawSites() {
+  $('sites').replaceChildren(...form.projects.map(p => {
+    const mark = icon('check', 26); mark.classList.add('mark');
+    const b = button('site', [icon('map-pin', 28), el('span', '', '', [el('b', '', p.ProjectName), el('small', '', p.ProjectID)]), mark], () => { pickId = p.ProjectID; drawSites(); });
+    b.setAttribute('aria-pressed', String(p.ProjectID === pickId));
+    return b;
+  }));
+}
+$('btnUse').onclick = async () => {
+  if (pickId !== projectId) {
+    if ((photos.length || collect().zones.length) && await ask('ตัวเลขโซนและรูปจะหาย', 'เปลี่ยนหน้างานแล้วต้องใส่โซนและรูปใหม่ ข้อความที่เขียนไว้ยังอยู่', 'เปลี่ยนหน้างาน', 'ไม่เปลี่ยน') !== true) return;
+    setSite(pickId); saveText(); savePhotos();
+  }
+  history.back();
+};
+
+// ===== พิมพ์ข้อความ: ปุ่มคำสำเร็จเติมคำ กดซ้ำเอาออก =====
+function chips(box, field, words) {
+  const paint = () => { for (const b of $(box).children) b.setAttribute('aria-pressed', String($(field).value.includes(b.textContent))); };
+  $(box).replaceChildren(...words.map(w => button('line', [w], () => {
+    const t = $(field).value, next = t.includes(w) ? t.replace(w, '').replace(/ {2,}/g, ' ').trim() : (t.trim() + ' ' + w).trim();
+    if (next.length <= 2000) { $(field).value = next; paint(); save(); }
+  })));
+  $(field).oninput = () => { paint(); save(); }; paint();
+}
+$('rowWork').onclick = () => { go('work'); chips('workChips', 'workDone', JOBS); };
+$('rowPlan').onclick = () => { go('planPage'); chips('planChips', 'plan', ['ทำต่อจากวันนี้', ...JOBS, 'รอวัสดุ']); };
+$('rowZones').onclick = () => go('zones');
+$('rowProbs').onclick = () => { if (issues.length) go('probs'); else newIssue(); };
+
+// ===== ชั้นช่องทาง: LINE (เหมือน index.html) =====
+// โหมดทดสอบของแอดมิน: แถบบนจอบอกว่าไม่ใช่ข้อมูลจริง และส่งโหมดที่หน้านี้เห็นไปให้เซิร์ฟเวอร์ตรวจ กันบันทึกผิดที่
+let testOn;
+function setTest(on) { testOn = on; document.getElementById('testBar').hidden = !on; }
+
+async function api(action, data) {
+  const res = await fetch(API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // text/plain เลี่ยง CORS preflight ที่ Apps Script ไม่รองรับ
+    // เก็บ token ไว้ตั้งแต่เปิดหน้า: บน iPhone หลังกลับจากกล้อง getIDToken() อาจคืนค่าว่าง
+    body: JSON.stringify(Object.assign({ action, test: testOn, idToken: liff.getIDToken() || idToken }, data)),
+  });
+  const r = await res.json();
+  if (r.ok) setTest(!!r.test);
+  return r;
+}
+
+// ===== ส่งรายงาน =====
+$('btnSubmit').onclick = async () => {
+  if ($('btnSubmit').disabled) return;
+  const data = collect(); need = true; render();
+  const miss = data.progressPct === '' ? ['pctBox', 'บอกความคืบหน้าก่อนส่ง'] : !data.workDone.trim() ? ['rowWork', 'เขียนงานที่ทำก่อนส่ง'] : data.issues.some(i => !whole(i)) ? ['rowProbs', 'กรอกปัญหาให้ครบก่อนส่ง'] : null;
+  if (miss) { status(miss[1], true); return $(miss[0]).scrollIntoView({ block: 'center' }); }
+
+  // เปิดหน้าค้างข้ามคืน: วันบนจอไม่ใช่วันนี้แล้ว (ก่อน 06:00 ยังเป็นกะเดิม) เซิร์ฟเวอร์รับย้อนได้เฉพาะเมื่อวานที่มีงาน
+  const bkk = ms => new Date(ms).toLocaleString('sv-SE', { timeZone: 'Asia/Bangkok' }), now = bkk(Date.now()), today = now.slice(0, 10), date = form.attendance.date;
+  if (!replaces && !shownDate && date !== today && askedOn !== today) {
+    const old = form.attendance.firstIn && date === bkk(Date.now() - 864e5).slice(0, 10);
+    if (now.slice(11, 13) >= '06') {
+      const a = await ask('หน้านี้เปิดไว้ตั้งแต่วันที่ ' + dm(date), old ? 'รายงานนี้เป็นงานของวันไหน' : 'ถ้าส่งตอนนี้ จะเป็นรายงานของวันที่ ' + dm(today), old ? 'งานวันที่ ' + dm(date) : 'ส่งเป็นวันที่ ' + dm(today), old ? 'งานวันที่ ' + dm(today) : 'ยังไม่ส่ง');
+      if (a === null || (!old && !a)) return;
+      if (old && a) shownDate = date; else askedOn = today;
+    } else if (old) shownDate = date;
+  }
+
+  setBusy(true);
+  status('กำลังส่ง' + (photos.length ? ' รูป ' + photos.length + ' รูป อาจใช้เวลาสักครู่' : '') + '...');
+  try {
+    await saveText(); await savePhotos(); // เก็บรหัสคำขอก่อนส่ง ถ้าหน้าถูกปิดกลางทาง ตอนเปิดใหม่จะถามเซิร์ฟเวอร์ได้ว่าบันทึกแล้วหรือยัง
+    const r = await api('submitReport', Object.assign(data, { requestId, photos, shownDate }));
+    setBusy(false);
+    if (!r.ok) return status(r.message + (draftOk ? '\nข้อมูลและรูปยังเก็บอยู่ในเครื่องนี้' : ''), true);
+    const count = siteZones().filter(z => did(z.ZoneID)).length;
+    $('sentWhat').textContent = r.duplicate ? '' : 'คืบหน้า ' + data.progressPct + '%'; // ซ้ำ = ชีตเก็บค่าของครั้งแรก ไม่ใช่ค่าบนจอ
+    $('sentRows').textContent = (r.duplicate ? ['รายงาน ' + r.reportId, 'บันทึกไว้แล้วตั้งแต่ครั้งก่อน ไม่ได้ส่งซ้ำ', 'ถ้าแก้ข้อมูลหลังจากนั้น ให้แจ้งแอดมิน', 'รอแอดมินตรวจ']
+      : ['รายงาน ' + r.reportId + (r.date ? ' ของวันที่ ' + dm(r.date) : ''), count + ' โซน ' + r.photos + ' รูป ปัญหา ' + r.issues + ' เรื่อง', 'รอแอดมินตรวจ']).join('\n');
+    if (replaces) form.returned = returned().filter(x => x !== replaces);
+    clearForm();
+    await clearDraft();
+    $('btnMore').hidden = form.projects.length < 2 && !returned().length;
+    go('sent', 0, screen === 'report');
+  } catch (e) {
+    // ไม่รู้ว่าเซิร์ฟเวอร์บันทึกแล้วหรือยัง: ล็อกฟอร์มไว้ ให้ส่งซ้ำได้เฉพาะข้อมูลชุดเดิม
+    unsure = true; render();
+    status('ยังไม่ได้รับคำตอบจากระบบ ตรวจอินเทอร์เน็ตแล้วกดส่งอีกครั้ง\nกดซ้ำได้ ไม่เกิดรายงานซ้ำ', true);
+  }
+};
+$('btnMore').onclick = () => { history.replaceState({ screen: 'report', d: 0 }, ''); show('report'); };
+
+// ===== เปิดหน้า =====
+function gate(title, text, o) {
+  $('gateTitle').textContent = title; $('gateText').textContent = text; $('gateIcon').setAttribute('href', '#i-' + (o.icon || 'triangle-alert'));
+  $('gateCode').textContent = o.code || ''; $('gateCode').hidden = !o.code;
+  $('reload').hidden = !!o.index; $('goIndex').hidden = !o.index;
+  show('gate');
+}
+$('reload').onclick = () => location.reload();
+(async () => {
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    idToken = liff.getIDToken();
+    if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
+    const saved = await draft('readonly', s => s.get('text'));
+    const savedPhotos = await draft('readonly', s => s.get('photos'));
+    const r = await api('reportForm', { requestId: saved && saved.requestId });
+    if (!r.ok) return gate('เปิดไม่ได้', r.message, {});
+    if (!r.registered) return gate('ยังไม่ได้ลงทะเบียน', 'เปิดหน้าลงเวลาเพื่อลงทะเบียนก่อน', { index: true, icon: 'user-round' });
+    if (!r.projects.length && !(r.returned || []).length) return gate('ยังไม่มีหน้างาน', 'วันนี้ยังไม่ได้รับมอบหมายหน้างาน\nติดต่อแอดมิน', { index: true });
+    form = r;
+    if (r.attendance.date !== new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Bangkok' })) shownDate = r.attendance.date;
+    history.replaceState({ screen: 'report', d: 0 }, '');
+    setPct(''); setReplaces(null); show('report');
+    $('f2pLoad').classList.add('ready'); // คำถามเรื่องข้อมูลค้างต้องเห็นได้
+    const fixing = saved && saved.replaces && returned().find(x => x.ReportID === saved.replaces), mine = saved && saved.employeeId === r.employee.EmployeeID;
+    let use = mine && (saved.replaces ? !!fixing : saved.date === r.attendance.date);
+    if (r.savedReportId) { await clearDraft(); return status('รายงานที่ส่งครั้งก่อนบันทึกแล้ว เป็น ' + r.savedReportId); }
+    if (mine && !saved.replaces && !use) {
+      // ปิดกล่องโดยไม่เลือก: ถามใหม่ ไม่ลบให้เอง
+      let a = null;
+      while (a === null) a = await ask('มีข้อมูลค้างของวันที่ ' + dm(saved.date), 'ยังไม่ได้ส่ง ถ้าใช้ต่อแล้วส่ง จะเป็นรายงานของ' + (shownDate ? 'วันที่ ' + dm(shownDate) : 'วันนี้'), 'ใช้ต่อ', 'ลบทิ้ง');
+      use = a;
+    }
+    if (use) {
+      if (fixing) setReplaces(fixing);
+      const pics = savedPhotos && savedPhotos.requestId === saved.requestId ? savedPhotos.photos : [], all = restore(saved, pics);
+      if (!all) status('หน้างานที่กรอกค้างไว้ไม่ได้มอบหมายแล้ว ตัวเลขโซนและรูปจึงไม่ตามมา', true);
+      else if (dirty()) status('เปิดข้อมูลที่กรอกค้างไว้ให้แล้ว รูป ' + photos.length + ' รูป');
+      render();
+    } else if (saved) await clearDraft();
+  } catch (e) {
+    // e.code = ข้อผิดพลาดจาก LINE ต้องเห็นรหัสไว้แจ้งแอดมิน นอกนั้นคือต่อระบบไม่ได้
+    gate('เปิดไม่สำเร็จ', 'ตรวจอินเทอร์เน็ตแล้วโหลดใหม่\nถ้ายังไม่ได้ ปิดหน้านี้แล้วเปิดใหม่จาก LINE', { code: e.code });
+  } finally {
+    $('f2pLoad').classList.add('ready');
+  }
+})();
+</script>
+</body>
+</html>

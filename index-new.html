@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c12">
+<title>F2P ลงเวลา</title>
+<!-- ไอคอน: Lucide 1.98.0 https://lucide.dev
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+===
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root { --track:#ffffff33; --fill:#fff; --fillink:#0a0c12; --pic:#1b2030; --bg:#0a0c12; --ink:#fff; --btn:#2b62ff; --mute:#aab2c2; --edge:#fff; --box:#151923; --off:#5b6273; --rule:#2b3040; --sel:#fff; --selink:#111318; --warn:#ffb020; --card:#fff; --shadow:none; --safe:env(safe-area-inset-bottom, 0px); }
+:root.sun, :root.light { --track:#d3d8e1; --fill:#1f4fe0; --fillink:#fff; --pic:#dfe4ec; --bg:#fff; --ink:#111318; --btn:#1f4fe0; --mute:#4a5260; --edge:#111318; --box:#fff; --off:#9aa3b2; --rule:#d3d8e1; --sel:#111318; --selink:#fff; --warn:#8a4b00; }
+:root.light:not(.sun) { --bg:#eceff4; --edge:#d3d9e3; --box:#f3f5f9; --shadow:0 7px 18px #26365c1f; }
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+[hidden] { display:none !important; }
+html { scroll-padding-bottom:130px; }
+body { font:500 16px/1.4 Anuphan,"Noto Sans Thai",system-ui,sans-serif; background:var(--bg); color:var(--ink); -webkit-text-size-adjust:100%; overflow-wrap:anywhere; min-height:100vh; min-height:100svh; display:flex; flex-direction:column; }
+button, a { font:inherit; color:inherit; background:none; border:0; text-decoration:none; cursor:pointer; touch-action:manipulation; }
+button:focus-visible, a:focus-visible, textarea:focus-visible, h1:focus-visible { outline:3px solid #ffb020; outline-offset:2px; }
+h1:focus { outline:0; }
+.i { flex:none; fill:none; stroke:currentColor; stroke-width:2.1; stroke-linecap:round; stroke-linejoin:round; }
+#testBar { position:sticky; top:0; z-index:6; padding:8px 12px; background:#b45309; color:#fff; font-size:14px; font-weight:600; text-align:center; }
+main { flex:1; display:flex; flex-direction:column; width:100%; max-width:460px; margin:0 auto; padding:0 16px; }
+section { flex:1; display:flex; flex-direction:column; }
+.head { display:flex; align-items:center; gap:12px; padding-top:16px; }
+.head h1 { flex:1; min-width:0; font-size:24px; line-height:1.25; }
+.round { width:48px; height:48px; flex:none; border-radius:50%; border:2px solid var(--edge); display:grid; place-items:center; }
+.round svg { stroke-width:3.2; }
+.light .round, .light #sun { background:#fff; box-shadow:var(--shadow); }
+#sun { display:flex; align-items:center; gap:8px; height:48px; padding:0 12px; border-radius:24px; border:2px solid var(--edge); font-size:17px; font-weight:600; flex:none; }
+.line { display:flex; align-items:center; justify-content:center; gap:8px; min-height:54px; padding:0 14px; border-radius:27px; border:2px solid var(--edge); font-size:20px; font-weight:600; }
+.line[aria-pressed=true] { background:var(--sel); color:var(--selink); border-color:var(--sel); font-weight:700; }
+.line:disabled { opacity:.55; cursor:wait; }
+/* ปุ่มหลักติดล่างจอแต่ยังอยู่ในเนื้อหา เลื่อนสุดแล้วจึงไม่ทับรายการสุดท้าย */
+.bar { position:sticky; z-index:5; bottom:0; margin-top:auto; padding:14px 0 calc(16px + var(--safe)); background:linear-gradient(transparent,var(--bg) 14px); }
+.main { width:100%; min-height:74px; padding:0 30px; border-radius:37px; background:var(--btn); color:#fff; font-size:28px; font-weight:700; display:flex; align-items:center; justify-content:space-between; }
+.main.mid { justify-content:center; }
+.main:disabled { opacity:.6; cursor:wait; }
+.note { text-align:center; font-size:22px; line-height:1.3; font-weight:700; margin-bottom:14px; white-space:pre-line; }
+.note.long { font-size:19px; }
+.note.warn { color:var(--warn); font-size:18px; }
+
+.card { background:var(--card); box-shadow:var(--shadow); border-radius:28px; margin-top:7vh; padding:32px 20px; text-align:center; }
+.sun .card { border:2px solid var(--edge); }
+.dot { width:68px; height:68px; margin:0 auto 14px; border-radius:50%; display:grid; place-items:center; background:var(--btn); color:#fff; }
+.card h1 { font-size:27px; }
+.card p { font-size:18px; color:var(--mute); white-space:pre-line; margin-top:6px; }
+.card small { display:block; font-size:14px; color:var(--mute); margin-top:10px; }
+.card .line { margin:18px auto 0; padding:0 28px; border-color:var(--ink); }
+#digits { display:flex; justify-content:center; gap:8px; margin-top:16px; }
+#digits span { width:54px; height:66px; border-radius:16px; border:1.5px solid var(--edge); background:var(--box); display:grid; place-items:center; font-size:34px; font-weight:700; }
+
+.f2p-load { position:fixed; inset:0; z-index:10; background:var(--bg); display:grid; place-items:center; text-align:center; transition:opacity .3s,visibility .3s; }
+.f2p-load.ready { opacity:0; visibility:hidden; pointer-events:none; }
+.f2p-load strong { display:block; font-size:40px; line-height:1.3; }
+.f2p-load i { display:block; width:200px; height:6px; margin-top:16px; border-radius:3px; background:linear-gradient(90deg,var(--rule) 25%,var(--btn) 50%,var(--rule) 75%); background-size:250% 100%; animation:scan 1.25s linear infinite; }
+@keyframes scan { from { background-position:130% 0 } to { background-position:-30% 0 } }
+button:active:not(:disabled), a:active { transform:scale(.97); }
+@media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+.vh { position:absolute; width:1px; height:1px; opacity:0; overflow:hidden; }
+label { cursor:pointer; touch-action:manipulation; }
+body:has(#photo:focus-visible) label[for=photo], body:has(#shots:focus-visible) label[for=shots], body:has(#latePhoto:focus-visible) label[for=latePhoto] { outline:3px solid #ffb020; outline-offset:2px; }
+/* พื้นไล่สี: น้ำเงินขึ้นสูงตามเวลาที่ทำงานวันนี้ */
+#wash { position:fixed; inset:0; z-index:-1; background:linear-gradient(175deg,#0a0c12,#0f1c4a 28%,#2b62ff 55%,#2b62ff) 0 var(--rise,0%)/100% 180%; transition:background-position .9s ease-out; }
+.sun #wash, .flat #wash, .light #wash { display:none; }
+html:not(.sun):not(.flat):not(.light) .bar { background:none; }
+.main .i { width:30px; height:30px; }
+html:not(.sun):not(.light) .main.pale { background:#fff; color:#111318; }
+.main.line2 { background:none !important; color:var(--ink) !important; border:2px solid var(--edge); font-size:25px; }
+.main[aria-disabled=true] { opacity:.6; cursor:default; }
+.main.small { font-size:21px; }
+.two { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:10px; }
+.two .line { min-height:50px; font-size:18px; padding:0 6px; }
+.bar .line { width:100%; margin-bottom:12px; }
+
+/* หน้าแรก */
+.who { flex:1; min-width:0; min-height:48px; text-align:left; display:block; }
+.who b { display:flex; align-items:center; gap:8px; font-size:21px; line-height:1.25; }
+.who b span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.who small { display:block; font-size:16px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.who small.warn { color:var(--warn); }
+#btnSite:disabled { cursor:default; } #btnSite:disabled .i { display:none; }
+#homeHead { gap:8px; }
+#title { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
+#bell { position:relative; }
+#bellCount { position:absolute; top:-8px; right:-6px; min-width:22px; height:22px; padding:0 5px; border-radius:11px; background:#ffb020; color:#111318; font-size:15px; line-height:22px; font-weight:700; }
+#ring { position:relative; flex:1; min-height:220px; margin:14px 0; }
+#ring svg { position:absolute; inset:0; width:100%; height:100%; }
+#ring path { fill:none; stroke-width:14; stroke-linecap:round; }
+#track path { stroke:var(--track); } #fill path { stroke:var(--fill); }
+#ring text { fill:var(--ink); text-anchor:middle; font-weight:700; }
+#clock { font-size:74px; } #ring #under { font-size:19px; font-weight:600; }
+#ringOk circle { fill:var(--fill); } #ringOk path { stroke:var(--fillink); stroke-width:4; }
+#ringOt rect { fill:#ffb020; } #ring #ringOt text { fill:#111318; font-size:20px; }
+.nav4 { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:6px; margin-top:10px; }
+.nav4 a { min-height:72px; border-radius:24px; border:2px solid var(--edge); display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:18px; font-weight:600; line-height:1.3; }
+#home .bar { margin-top:0; }
+
+/* ถ่ายแล้วยืนยัน */
+#shotBox { position:relative; flex:1; min-height:240px; margin-top:16px; border-radius:24px; overflow:hidden; background:var(--pic); }
+#preview { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
+#stamp { position:absolute; left:12px; bottom:19px; padding:4px 14px; border-radius:15px; background:#0a0c12d1; color:#fff; font-size:16px; font-weight:600; }
+#again { position:absolute; right:12px; bottom:12px; min-height:44px; padding:0 22px; border-radius:22px; background:#fff; color:#111318; font-size:18px; font-weight:700; display:grid; place-items:center; }
+.facts { display:flex; justify-content:space-between; align-items:baseline; gap:10px; padding:12px 4px 0; font-size:18px; }
+.facts b { min-width:0; } .facts span { flex:none; font-size:17px; } .facts .warn, .lead.warn { color:var(--warn); font-weight:700; }
+#gps { display:inline-flex; align-items:center; min-height:44px; padding:0 4px; font-size:16px; text-decoration:underline; text-underline-offset:3px; }
+#gps:not([href]) { text-decoration:none; }
+#work { padding:12px 4px 0; } #work b { display:block; font-size:20px; } #work b.warn { color:var(--warn); } #work p { font-size:17px; margin-bottom:10px; }
+
+/* หน้าย่อย */
+.lead { font-size:18px; margin:14px 4px 0; }
+textarea { display:block; width:100%; height:112px; margin-top:12px; padding:16px 18px; border-radius:22px; border:2px solid var(--edge); background:var(--box); color:var(--ink); font:500 20px/1.4 Anuphan,"Noto Sans Thai",sans-serif; resize:none; }
+textarea::placeholder, input::placeholder { color:var(--mute); opacity:1; }
+[aria-invalid=true] { border-color:var(--warn) !important; }
+.chips { display:flex; flex-wrap:wrap; gap:10px; margin:14px 0; }
+.chips .line { min-height:48px; font-size:19px; padding:0 17px; }
+#shotList { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px; }
+#shotList figure { position:relative; aspect-ratio:1; border-radius:18px; overflow:hidden; background:var(--pic); border:3px solid transparent; }
+#shotList img { width:100%; height:100%; object-fit:cover; display:block; }
+#shotList figcaption { position:absolute; left:0; right:0; bottom:0; padding:3px 4px; background:#0a0c12d1; color:#fff; font-size:14px; font-weight:600; text-align:center; }
+#shotList .failed { border-color:#ffb020; } #shotList .failed figcaption { background:#ffb020; color:#111318; }
+#sites { display:grid; gap:12px; margin-top:12px; }
+.site { display:flex; align-items:center; gap:14px; min-height:88px; padding:12px 18px; border-radius:26px; border:2px solid var(--edge); text-align:left; }
+.site > span { flex:1; min-width:0; } .site b { display:block; font-size:22px; line-height:1.3; } .site small { font-size:17px; }
+.site[aria-pressed=true] { background:var(--sel); color:var(--selink); border-color:var(--sel); }
+.site .tickmark { visibility:hidden; } .site[aria-pressed=true] .tickmark { visibility:visible; }
+.going { display:flex; align-items:center; gap:10px; margin-top:16px; padding:0 4px; } .going b { flex:1; min-width:0; font-size:22px; line-height:1.3; } .going .line { min-height:44px; font-size:17px; padding:0 20px; }
+#lateCamera.on { background:var(--sel); color:var(--selink); border-color:var(--sel); font-weight:700; }
+#lateStamp { text-align:center; font-size:16px; margin-top:8px; }
+#visits { list-style:none; margin-top:10px; }
+#visits li { display:flex; justify-content:space-between; align-items:center; gap:12px; min-height:66px; padding:8px 4px; border-bottom:1px solid var(--rule); }
+#visits b { display:block; font-size:21px; line-height:1.3; } #visits small { font-size:16px; } #visits li > span { flex:none; font-size:20px; font-weight:600; }
+#visits .none, #alerts .none { border:0; font-size:19px; justify-content:center; text-align:center; padding:40px 0; }
+.box { border:2px solid var(--warn); border-radius:24px; padding:16px 18px; margin-top:16px; }
+.box h2 { display:flex; align-items:center; gap:10px; font-size:20px; } .box h2 .i { color:var(--warn); }
+.box p { font-size:17px; margin-top:6px; } .box .line { margin-top:12px; }
+
+/* สำเร็จ */
+#done { align-items:center; text-align:center; padding-top:14vh; } #done .bar { width:100%; }
+#done > svg { width:198px; height:198px; fill:none; stroke:var(--fill); stroke-width:14; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+#done circle { stroke-dasharray:100; animation:draw .7s ease-out backwards; } #done path { stroke-dasharray:100; animation:draw .35s .45s ease-out backwards; }
+#done.flag > svg { stroke:var(--warn); } #doneBad { display:none; } #done.flag #doneBad { display:inline; } #done.flag #doneTick { display:none; }
+@keyframes draw { from { stroke-dashoffset:100 } }
+#doneTitle { font-size:29px; line-height:1.3; margin-top:20px; } #doneTime { font-size:24px; font-weight:700; }
+#doneTags { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; } #doneTags span { background:#ffb020; color:#111318; border-radius:16px; padding:3px 14px; font-size:18px; font-weight:700; margin:6px 0; }
+#doneRows { font-size:19px; line-height:1.5; white-space:pre-line; margin-bottom:12px; }
+
+/* ลงทะเบียน */
+#register h2 { font-size:29px; line-height:1.3; margin-top:26px; } #register > p { font-size:18px; color:var(--mute); }
+#register .card { margin-top:20px; padding:20px; text-align:left; } #register .card label { display:block; font-size:18px; font-weight:600; }
+#register input { width:100%; height:58px; margin:8px 0 18px; padding:0 18px; border-radius:18px; border:2px solid #111318; background:#fff; color:#111318; font:600 22px Anuphan,"Noto Sans Thai",sans-serif; }
+#register input:last-child { margin-bottom:0; }
+@media (max-width:359px) { #sun span { display:none; } .nav4 a { font-size:16px; } .two .line { font-size:16px; } .head h1 { font-size:20px; } .main { padding:0 22px; font-size:25px; } }
+</style>
+</head>
+<body>
+<svg hidden aria-hidden="true">
+<symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z"/><circle cx="12" cy="13" r="3"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-clock-alert" viewBox="0 0 24 24"><path d="M12 6v6l4 2"/><path d="M20 12v5"/><path d="M20 21h.01"/><path d="M21.25 8.2A10 10 0 1 0 16 21.16"/></symbol>
+<symbol id="i-image-plus" viewBox="0 0 24 24"><path d="M16 5h6"/><path d="M19 2v6"/><path d="M21 11.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.5"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/><circle cx="9" cy="9" r="2"/></symbol>
+<symbol id="i-clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+<symbol id="i-calendar-days" viewBox="0 0 24 24"><path d="M8 2v3"/><path d="M16 2v3"/><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M8 13h.01"/><path d="M12 13h.01"/><path d="M16 13h.01"/><path d="M8 17h.01"/><path d="M12 17h.01"/><path d="M16 17h.01"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/></symbol>
+<symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+<symbol id="i-hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
+</svg>
+<div id="wash"></div>
+<div id="testBar" role="status" hidden>โหมดทดสอบ: ไม่ใช่ข้อมูลจริง ปิดได้ที่หน้าแอดมิน &gt; ตั้งค่า</div>
+<div class="f2p-load" role="status" id="f2pLoad"><div><strong>F2P</strong><span>กำลังโหลดข้อมูล…</span><i></i></div></div>
+<!-- ช่องไฟล์อยู่นอกจอที่ซ่อนได้ ปุ่มเป็น label ผูกกับช่องนี้ กล้องจึงเปิดได้บน iPhone ใน LINE -->
+<input id="photo" class="vh" type="file" accept="image/*" capture="environment" aria-label="ถ่ายรูปยืนยัน" tabindex="-1">
+<input id="shots" class="vh" type="file" accept="image/*" multiple aria-label="เพิ่มรูปงาน" tabindex="-1">
+<input id="latePhoto" class="vh" type="file" accept="image/*" aria-label="รูปหลักฐาน" tabindex="-1">
+
+<main>
+<div class="head" id="homeHead" hidden><a class="round" href="profile-new.html" aria-label="โปรไฟล์"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-user-round"/></svg></a><button type="button" class="who" id="btnSite" disabled><b><span id="siteName"></span><svg class="i" width="16" height="10" viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6"/></svg></b><small id="siteSub"></small></button><button type="button" class="round" id="bell"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-bell"/></svg><span id="bellCount" aria-hidden="true" hidden></span></button><span id="sunHome"></span></div>
+<div class="head" id="head" hidden><button type="button" class="round" id="back" aria-label="กลับ"><svg class="i" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3 6 12l9 9"/></svg></button><h1 id="title" tabindex="-1"></h1><button type="button" id="sun" aria-label="โหมดกลางแดด"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-sun"/></svg><span>แดด</span></button></div>
+
+<section id="home" hidden>
+  <div id="ring"><svg viewBox="0 0 340 340" role="img" aria-labelledby="clock under"><g id="track"></g><g id="fill"></g><g id="ringOk"><circle cx="170" cy="86" r="20"/><path d="m162 86 6 6 10-12"/></g><g id="ringOt"><rect x="142" y="70" width="56" height="32" rx="16"/><text x="170" y="93">OT</text></g><text id="clock" x="170" y="184"></text><text id="under" x="170" y="217"></text></svg></div>
+  <div class="two"><button type="button" class="line" id="btnSkip">ไม่ได้เข้าออฟฟิศ</button><button type="button" class="line" id="btnShots"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-image-plus"/></svg><span id="shotCount"></span></button><button type="button" class="line" id="btnLate"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-clock-alert"/></svg>แจ้งถึงช้า</button><button type="button" class="line" id="btnOffice">เช็กเข้าออฟฟิศ</button><button type="button" class="line" id="btnToday"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-clock"/></svg>วันนี้</button><button type="button" class="line" id="btnChange">เปลี่ยนหน้างาน</button></div>
+  <!-- ซ่อนปุ่มแอดมินเพื่อความสะดวกเท่านั้น สิทธิ์จริงตรวจใน admin_ ของ Code.gs -->
+  <nav class="nav4"><a href="report-new.html"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-clipboard-list"/></svg>รายงาน</a><a href="leave-new.html"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-calendar-days"/></svg>แจ้งลา</a><a id="mapLink" href="map.html"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-map"/></svg>แผนที่</a><a id="adminLink" href="admin.html" hidden><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-shield-check"/></svg>แอดมิน</a></nav>
+  <div class="bar"><label class="main pale" id="btnCamera" for="photo"><span id="nextText"></span><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-camera"/></svg></label></div>
+</section>
+
+<section id="snap" hidden>
+  <div id="shotBox"><img id="preview" alt="รูปยืนยัน"><span id="stamp"></span><label id="again" for="photo">ถ่ายใหม่</label></div>
+  <div class="facts" id="where"><b id="placeText"></b><span id="areaText"></span></div>
+  <div><a id="gps" target="_blank" rel="noopener"></a></div>
+  <div id="work"><b id="workTitle"></b><p id="workText"></p></div>
+  <div class="bar"><div class="two" id="snapTwo"><button type="button" class="line" id="snapShots"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-image-plus"/></svg><span id="snapShotsText"></span></button><button type="button" class="line" id="btnNoPhoto">ไม่มีรูป บอกเหตุผล</button></div>
+    <button type="button" class="main pale" id="btnMain"><span id="pressText"></span><span id="pressTime"></span></button><button type="button" class="main pale mid" id="snapAdd">เพิ่มรูปงาน</button><button type="button" class="main mid" id="snapRetry">ส่งรูปที่ค้าง</button></div>
+</section>
+
+<section id="work2" hidden><p class="lead" id="shotsLead"></p><div id="shotList"></div>
+  <div class="bar"><label class="line" id="moreShots" for="shots"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-image-plus"/></svg>เพิ่มรูป</label><label class="main mid" id="firstShots" for="shots">เพิ่มรูป</label><button type="button" class="main mid" id="btnRetry">ส่งรูปที่ค้าง</button><button type="button" class="main mid" id="shotsOk">เสร็จแล้ว</button></div></section>
+
+<section id="nopic" hidden><p class="lead">แอดมินจะเห็นเหตุผลนี้</p><textarea id="reason" maxlength="300" aria-label="เหตุผลที่ไม่แนบรูป" placeholder="พิมพ์เอง หรือกดปุ่มด้านล่าง"></textarea><div class="chips" id="reasonChips"></div>
+  <div class="bar"><button type="button" class="main mid" id="btnReason">ออกงานไม่แนบรูป</button></div></section>
+
+<section id="change" hidden><p class="lead">บันทึกเป็นออกจากหน้างานนี้ ไม่ต้องแนบรูป</p><div class="chips"><button type="button" class="line" id="btnRain">ฝนตก</button><button type="button" class="line" id="btnNoContact">ติดต่อลูกค้าไม่ได้</button></div><div class="bar"></div></section>
+
+<section id="pick" hidden><p class="lead" id="pickLead"></p><div id="sites"></div>
+  <div class="bar"><button type="button" class="line" id="btnGps"><svg class="i" width="24" height="24" aria-hidden="true"><use href="#i-map-pin"/></svg>อ่านตำแหน่งใหม่</button><button type="button" class="main mid" id="btnUse">ใช้หน้างานนี้</button></div></section>
+
+<section id="late" hidden><div class="going"><b id="lateSiteName"></b><button type="button" class="line" id="btnLateSite">เปลี่ยน</button></div><p class="lead" style="margin-top:4px">แจ้งได้วันละ 1 ครั้ง</p>
+  <textarea id="lateReason" maxlength="300" aria-label="เหตุผลที่จะถึงช้า" placeholder="พิมพ์เอง หรือกดปุ่มด้านล่าง"></textarea><div class="chips" id="lateChips"></div>
+  <label class="line" id="lateCamera" for="latePhoto"><span id="lateIcon"></span><span id="lateText"></span></label><p id="lateStamp"></p>
+  <div class="bar"><button type="button" class="main mid" id="btnSendLate">ส่งให้แอดมิน</button></div></section>
+
+<section id="today" hidden><ul id="visits"></ul><div class="bar"><button type="button" class="main mid" data-close>ปิด</button></div></section>
+<section id="alerts" hidden><div id="alertList"></div><div class="bar"><button type="button" class="main mid" data-close>ปิด</button></div></section>
+
+<section id="done" hidden>
+  <svg viewBox="0 0 198 198" aria-hidden="true"><circle cx="99" cy="99" r="92" pathLength="100"/><path id="doneTick" d="m63 103 23 23 48-49" pathLength="100"/><path id="doneBad" d="M99 52v56m0 32v.1" pathLength="100"/></svg>
+  <h1 id="doneTitle" tabindex="-1"></h1><div id="doneTime"></div><div id="doneTags"></div><div id="doneRows"></div>
+  <div class="bar"><button type="button" class="main pale mid" data-close>ตกลง</button></div>
+</section>
+
+<section id="register" hidden><h2>ลงทะเบียนครั้งแรก</h2><p>ใส่ครั้งเดียว ครั้งต่อไปไม่ต้องใส่อีก</p>
+  <div class="card"><label for="regId">รหัสพนักงาน</label><input id="regId" autocomplete="off" autocapitalize="characters" placeholder="เช่น E004"><label for="regPhone">เบอร์โทรที่ให้บริษัทไว้</label><input id="regPhone" type="tel" inputmode="numeric" placeholder="08"></div>
+  <div class="bar"><button type="button" class="main mid" id="btnRegister">ลงทะเบียน</button></div></section>
+
+<section id="gate" hidden><div class="card"><span class="dot"><svg class="i" width="36" height="36" aria-hidden="true"><use id="gateIcon" href="#i-triangle-alert"/></svg></span><h1 id="gateTitle"></h1><p id="gateText"></p><div id="digits" role="img" hidden></div><small id="gateCode" hidden></small></div>
+  <div class="bar"><button type="button" class="main mid" id="reload">โหลดใหม่</button></div></section>
+</main>
+<div class="note" id="status" role="status" hidden></div>
+
+<script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+// ===== ตั้งค่า: ค่าเดียวกับ index.html (ไม่ใช่ความลับ) =====
+const LIFF_ID = '2013277949-RhVr6EP5';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxb5fz74yqU4OT0G6rxZQ16G6fCbYFm8_sO4xTQjFH6rswUME6uFuxP3SfNRl7nGZob/exec';
+const PHOTO_MAX_SIDE = 1280, PHOTO_QUALITY = 0.7;
+const DAY_END = '18:00'; // shortcut: เซิร์ฟเวอร์ยังไม่ส่งเวลาเลิกงานมาหน้านี้ ใช้วาดวงแหวนเท่านั้น ห้ามใช้คิดค่าแรง เปลี่ยนเมื่อ me ส่ง workEnd
+const SHOW_CHANGE = false; // ปุ่มฝนตก/ติดต่อลูกค้าไม่ได้ ซ่อนไว้ก่อน เปลี่ยนเป็น true เพื่อเปิดใช้
+
+const $ = id => document.getElementById(id);
+const el = (tag, className, text, kids) => { const e = document.createElement(tag); e.className = className || ''; e.textContent = text == null ? '' : text; e.append(...(kids || [])); return e; };
+const NS = 'http://www.w3.org/2000/svg';
+const svg = (tag, attrs, kids) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); e.append(...(kids || [])); return e; };
+const icon = (name, size) => svg('svg', { class: 'i', width: size || 24, height: size || 24, 'aria-hidden': 'true' }, [svg('use', { href: '#i-' + name })]);
+
+let pos = null, photoBase64 = null, idToken = null;
+// today = สถานะของวันนี้จากเซิร์ฟเวอร์ ปิดหน้าแล้วเปิดใหม่ก็ต่อจากขั้นเดิม
+let today = { date: '', office: '', open: null, visits: [] };
+let projects = [], office = null, workStart = '', person = '', warnings = { In: [], Out: [] };
+let siteId = '', chosen = false, near = null; // chosen = ช่างเลือกเอง GPS ต้องไม่เปลี่ยนให้, near = หน้างานที่ GPS เลือก
+let latePhoto = null, lateSite = '', pickFor = 'home', pickId = ''; // รูปหลักฐานที่จะส่ง หน้างานที่จะไปช้า และหน้างานที่แตะไว้ในหน้าเลือก
+let pressed = null; // เวลาและพิกัดที่กดครั้งแรก ใช้เมื่อส่งไม่สำเร็จแล้วกดซ้ำ
+let skipOffice = false, busy = false, requestId = '', shots = [], uploading = false, resizing = 0, gpsState = 'wait';
+
+const timeOf = d => d.toLocaleTimeString('th-TH-u-nu-latn', { hourCycle: 'h23', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Bangkok' });
+const hhmm = () => timeOf(new Date());
+const newId = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2, '0')).join('');
+const mins = t => { const [h, m] = t.split(/[:.]/); return h * 60 + +m; }; // แอดมินพิมพ์ 8:25 เองได้
+const span = m => (m >= 60 ? Math.floor(m / 60) + ' ชม. ' : '') + m % 60 + ' นาที';
+const far = m => (m >= 1000 ? (m / 1000).toFixed(1) + ' กม.' : m + ' ม.');
+const dm = ymd => +ymd.slice(8) + ' ' + ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'][ymd.slice(5, 7) - 1];
+
+// ขั้นต่อไป: leave = อยู่ที่หน้างาน, office = ยังไม่เช็กออฟฟิศ, arrive = กำลังจะไปหน้างาน
+const mode = () => (today.open ? 'leave' : !today.office && !today.visits.length && !skipOffice ? 'office' : 'arrive');
+const sentShots = () => (today.open ? today.open.photos : 0);
+const failedShots = () => shots.filter(p => p.failed).length;
+// เวลาต้องถึงใช้กับหน้างานแรกของวัน ไม่ใช้กับ OT
+const beforeFirst = () => !today.visits.length && !today.ot;
+const site = id => projects.find(p => p.ProjectID === id);
+// ไม่ได้เข้าออฟฟิศ = ต้องถึงภายในเวลาเข้างานด้วย (เกณฑ์เดียวกับ siteLate_ ในเซิร์ฟเวอร์)
+const dueAt = id => { const by = site(id).arriveBy; return !today.office && workStart && workStart < by ? workStart : by; };
+const NOTICE = { Pending: 'รอแอดมินตัดสิน', Counted: 'แอดมินนับว่าสาย', Excused: 'แอดมินไม่นับสาย' };
+const STEP = { office: { type: 'Office', press: 'เช็กเข้าออฟฟิศ' }, arrive: { type: 'In', press: 'ถึงหน้างาน' }, leave: { type: 'Out', press: 'ออกงาน' } };
+
+// ระยะจากจุดที่ใกล้สุดของที่นั้น เป็นเมตร (ระยะสั้นคิดแบบพื้นราบได้)
+const metersTo = (place, at) => Math.round(Math.min(...place.points.map(q => Math.hypot(q[0] - at.lat, (q[1] - at.lng) * Math.cos(at.lat * Math.PI / 180)) * 111195)));
+const awayFrom = place => (place && place.points && place.points.length && pos ? metersTo(place, pos) : null);
+
+// ===== ข้อความสถานะ: ช่องเดียว ย้ายไปเหนือปุ่มหลักของจอที่เปิดอยู่ =====
+function status(text, warn) {
+  $('status').className = 'note' + (warn ? ' warn' : ' long'); $('status').textContent = text || ''; $('status').hidden = !text;
+}
+
+// ===== สลับจอ: ปุ่มย้อนกลับของเครื่องกลับจอก่อน ไม่ใช่ปิดหน้า =====
+const TITLES = { home: '', snap: '', work2: 'รูปงานวันนี้', nopic: 'ไม่มีรูปงานเพราะอะไร', change: 'เปลี่ยนหน้างานเพราะอะไร', pick: 'เลือกหน้างาน', late: 'แจ้งว่าจะถึงช้า', today: 'วันนี้', alerts: 'แจ้งเตือน', done: '', register: '', gate: '' };
+let screen = '', later = null;
+// จอที่ข้อมูลไม่อยู่แล้ว (ขั้นเปลี่ยน หรือโหลดหน้าใหม่) เปิดซ้ำไม่ได้ กลับหน้าแรกแทน
+const canShow = name => ({ snap: !!photoBase64, nopic: !!photoBase64 && mode() === 'leave', work2: mode() === 'leave', change: SHOW_CHANGE && mode() === 'leave',
+  pick: pickFor === 'late' ? canLate() : mode() === 'arrive' && projects.length > 0, late: canLate(), today: true, alerts: true, home: true })[name] || false;
+const canLate = () => beforeFirst() && !today.notice && projects.length > 0;
+function look() {
+  const c = document.documentElement.classList;
+  c.toggle('sun', sun); c.toggle('light', screen === 'gate' || screen === 'register'); c.toggle('flat', !['home', 'done'].includes(screen));
+  $('sun').setAttribute('aria-pressed', String(sun));
+  document.querySelector('meta[name="theme-color"]').content = sun ? '#ffffff' : c.contains('light') ? '#eceff4' : '#0a0c12';
+}
+function show(name) {
+  screen = name;
+  for (const k in TITLES) $(k).hidden = k !== name;
+  const plain = name === 'home' || name === 'done' || name === 'register' || name === 'gate';
+  $('homeHead').hidden = name !== 'home'; $('head').hidden = plain;
+  (name === 'home' ? $('sunHome') : $('head')).append($('sun'));
+  $('sun').hidden = name === 'snap'; // จอยืนยันใช้ที่ตรงนี้กับชื่อหน้างาน
+  $(name).querySelector('.bar').prepend($('status'));
+  look();
+  if (name === 'home' && !busy) { photoBase64 = null; requestId = ''; } // ออกจากจอยืนยัน = ไม่ใช้รูปนั้น
+  render(); scrollTo(0, 0);
+}
+function go(name, replace) {
+  const d = (history.state && history.state.d) || 0;
+  history[replace ? 'replaceState' : 'pushState']({ screen: name, d: replace ? d : d + 1 }, '');
+  status(''); show(name);
+  const h = name === 'done' ? $('doneTitle') : name === 'home' ? null : $('title');
+  if (h) h.focus({ preventScroll: true });
+}
+// กลับหน้าแรก พร้อมข้อความที่จะให้เห็นที่นั่น
+function home(text, warn) {
+  const d = (history.state && history.state.d) || 0;
+  if (!d) { show('home'); return status(text, warn); }
+  later = [text, warn]; history.go(-d);
+}
+addEventListener('popstate', e => {
+  if (!person) return;
+  const name = e.state && e.state.screen, was = screen;
+  show(canShow(name) ? name : 'home');
+  if (!busy) status(...(later || ['']));
+  later = null;
+  if (was === 'done' && screen === 'home') pickSite();
+});
+$('back').onclick = () => history.back();
+document.querySelectorAll('[data-close]').forEach(b => { b.onclick = () => home(); });
+
+// โหมดกลางแดด: คนละค่ากับ f2p-dark ที่หน้าเดิมยังใช้อยู่
+let sun = false;
+try { sun = localStorage.getItem('f2p-sun') === 'true'; } catch {}
+$('sun').onclick = () => { sun = !sun; look(); try { localStorage.setItem('f2p-sun', String(sun)); } catch {} };
+
+// ===== วงแหวน: เวลาเข้างานถึงเลิกงาน เติมตามที่เข้าและออกจริง เป็นภาพประกอบเท่านั้น =====
+// กะข้ามเที่ยงคืน: เวลาออกน้อยกว่าเวลาเข้า = วันถัดไป
+const runs = () => today.visits.filter(v => v.in && (v.out || today.open)).map(v => { const a = mins(v.in), b = mins(v.out || hhmm()); return [a, b < a ? b + 1440 : b]; });
+function arcs(from, to, start, size) {
+  const at = v => { const a = ((v - start) / size * 360 - 90) * Math.PI / 180; return (170 + 156 * Math.cos(a)).toFixed(1) + ' ' + (170 + 156 * Math.sin(a)).toFixed(1); }, out = [];
+  for (let h = start; h < start + size; h += 60) {
+    const a = Math.max(h + 5, from), b = Math.min(h + 55, to, start + size - 5);
+    if (b > a) out.push(svg('path', { d: 'M' + at(a) + 'A156 156 0 0 1 ' + at(b) }));
+  }
+  return out;
+}
+function drawRing() {
+  const m = mode(), start = mins(workStart || '08:00'), size = Math.max(60, mins(DAY_END) - start), done = runs(), worked = done.reduce((n, [a, b]) => n + b - a, 0);
+  $('clock').textContent = hhmm();
+  $('track').replaceChildren(...arcs(0, 2880, start, size)); $('fill').replaceChildren(...done.flatMap(([a, b]) => arcs(a, b, start, size)));
+  $('ringOt').style.display = today.ot ? '' : 'none';
+  $('ringOk').style.display = !today.ot && m === 'arrive' && today.visits.length ? '' : 'none';
+  $('under').textContent = m === 'leave' ? 'ทำงาน ' + span(worked) : today.visits.length ? 'รวม ' + span(worked) : today.ot ? '' : m === 'office' ? 'ก่อน ' + (workStart || '08:00') : site(siteId) ? 'ต้องถึงภายใน ' + dueAt(siteId) : '';
+  $('wash').style.setProperty('--rise', (screen === 'done' ? 37 : Math.min(1, worked / size) * 52) + '%');
+  $('pressTime').textContent = hhmm();
+}
+setInterval(() => { if (person) drawRing(); }, 10000);
+
+// ===== วาดหน้าจอจากสถานะ =====
+function placeNow() {
+  const m = mode();
+  if (m === 'leave') return { name: today.open.projectName, place: site(today.open.projectId) };
+  return m === 'office' ? { name: 'ออฟฟิศ', place: office } : { name: site(siteId) ? site(siteId).ProjectName : 'ยังไม่มีหน้างาน', place: site(siteId) };
+}
+function render() {
+  if (!person) return;
+  const m = mode(), first = !today.visits.length, noSite = m === 'arrive' && !projects.length, failed = failedShots(), sending = uploading || resizing > 0, n = sentShots();
+  const { name, place } = placeNow(), away = awayFrom(place), out = away != null && away > place.radius;
+  const noGps = gpsState === 'wait' ? 'กำลังอ่านตำแหน่ง' : gpsState === 'none' ? 'อ่าน GPS ไม่ได้' : place && !(place.points || []).length ? 'ยังไม่มีพิกัด' : '';
+
+  // หน้าแรก
+  $('siteName').textContent = name; $('btnSite').disabled = m !== 'arrive' || noSite || busy;
+  $('siteSub').textContent = m === 'leave' ? 'ถึงเมื่อ ' + today.open.since : noSite ? 'ติดต่อแอดมิน' : away == null ? noGps : 'ห่าง ' + far(away) + (m === 'arrive' && near && near.id === siteId ? ' ตาม GPS' : out ? '' : ' อยู่ในพื้นที่');
+  $('siteSub').className = m !== 'leave' && (out || gpsState === 'none') ? 'warn' : '';
+  $('btnSite').setAttribute('aria-label', (m === 'arrive' ? 'เปลี่ยนหน้างาน ' : '') + name + ' ' + $('siteSub').textContent);
+  drawRing();
+  const back = m === 'arrive' && !today.office && first; // กดข้ามผิด กลับไปเช็กออฟฟิศได้ถ้ายังไม่ได้ไปหน้างาน
+  const late = m !== 'leave' && canLate();
+  $('btnSkip').hidden = m !== 'office' || !projects.length; $('btnShots').hidden = m !== 'leave'; $('btnLate').hidden = !late; $('btnOffice').hidden = !back;
+  $('btnToday').hidden = late && (back || m === 'office'); $('btnChange').hidden = !SHOW_CHANGE || m !== 'leave';
+  $('shotCount').textContent = (failed ? 'รูปค้าง ' + failed : 'เพิ่มรูปงาน (' + n + ')');
+  const next = m === 'arrive' && !first;
+  $('nextText').textContent = noSite ? 'ยังไม่มีหน้างาน ติดต่อแอดมิน' : next ? 'ถึงหน้างานต่อไป' : STEP[m].press;
+  $('btnCamera').className = 'main pale' + (next ? ' line2' : '') + (noSite ? ' small' : '');
+  $('btnCamera').htmlFor = noSite || busy ? '' : 'photo'; $('btnCamera').setAttribute('aria-disabled', String(noSite || busy));
+  $('photo').setAttribute('capture', m === 'leave' ? 'user' : 'environment');
+  $('bell').setAttribute('aria-label', 'แจ้งเตือน' + (unread() ? ' ' + unread() + ' เรื่อง' : ''));
+  $('bellCount').textContent = unread(); $('bellCount').hidden = !unread();
+  $('back').disabled = busy;
+
+  // ยืนยันรูป: ออกงานต้องมีรูปงานที่ส่งแล้ว และไม่มีรูปค้าง
+  $('title').textContent = screen === 'snap' ? STEP[m].press + (m === 'office' ? '' : ' ' + name) : TITLES[screen];
+  const leave = m === 'leave', ready = !leave || (n > 0 && !failed);
+  $('where').hidden = leave; $('work').hidden = !leave;
+  $('placeText').textContent = name + (away == null ? '' : ' ห่าง ' + far(away));
+  $('areaText').textContent = away == null ? noGps : out ? 'อยู่นอกพื้นที่' : 'ในรัศมี ' + place.radius + ' ม.'; $('areaText').className = away == null || out ? 'warn' : '';
+  $('gps').textContent = pos ? 'GPS คลาดเคลื่อน ±' + Math.round(pos.accuracy) + ' ม. ดูบนแผนที่' : gpsState === 'wait' ? 'กำลังอ่าน GPS...' : 'เปิดตำแหน่ง (Location) ให้ LINE';
+  if (pos) $('gps').href = 'https://www.google.com/maps?q=' + pos.lat + ',' + pos.lng; else $('gps').removeAttribute('href');
+  $('workTitle').textContent = sending ? 'กำลังส่งรูปงาน...' : failed ? 'ส่งไม่ผ่าน ' + failed + ' รูป' : n ? 'รูปงาน ' + n + ' รูป ส่งแล้ว' : 'ยังไม่มีรูปงาน';
+  $('workTitle').className = !sending && (failed || !n) ? 'warn' : '';
+  $('workText').textContent = sending ? 'รอให้ส่งครบก่อน' : failed ? 'ส่งรูปที่ค้างก่อนออกงาน' : n ? 'กดออกงานได้เลย' : 'ถ่ายงานที่ทำวันนี้อย่างน้อย 1 รูป';
+  $('snapTwo').hidden = !leave; $('snapShots').hidden = !n && !failed; $('snapShotsText').textContent = failed ? 'ดูรูปงาน' : 'เพิ่มรูปงาน (' + n + ')';
+  $('btnNoPhoto').hidden = n > 0 && !failed; // ส่งรูปไม่ผ่านซ้ำๆ ต้องยังออกงานได้ เหมือนหน้าเดิม
+  $('btnMain').hidden = !ready && !sending; $('snapAdd').hidden = ready || sending || failed > 0; $('snapRetry').hidden = sending || !failed;
+  $('pressText').textContent = STEP[m].press; $('btnMain').disabled = busy || sending || !photoBase64;
+  $('again').htmlFor = busy ? '' : 'photo';
+  ['snapShots', 'btnNoPhoto', 'btnRain', 'btnNoContact', 'btnReason'].forEach(id => { $(id).disabled = busy || (id !== 'snapShots' && sending); });
+
+  // รูปงาน
+  $('shotsLead').textContent = n || failed ? 'ส่งแล้ว ' + n + ' รูป' + (failed ? ' ส่งไม่ผ่าน ' + failed + ' รูป' : sending ? ' กำลังส่ง...' : '') : sending ? 'กำลังส่ง...' : 'กี่รูปก็ได้ เลือกจากเครื่องได้';
+  $('shotsLead').className = 'lead' + (failed ? ' warn' : '');
+  const any = n > 0 || shots.length > 0;
+  $('moreShots').hidden = !any; $('firstShots').hidden = any; $('btnRetry').hidden = !failed || uploading; $('shotsOk').hidden = !any || !$('btnRetry').hidden; $('shotsOk').disabled = sending;
+  shots.forEach(p => { p.box.className = p.failed ? 'failed' : ''; p.note.textContent = p.sent ? 'ส่งแล้ว' : p.failed ? 'ส่งไม่ผ่าน' : 'กำลังส่ง'; });
+
+  if (screen === 'pick') drawSites(); else if (screen === 'late') drawLate(); else if (screen === 'today') drawToday(); else if (screen === 'alerts') drawAlerts();
+}
+
+// ===== GPS =====
+// ลองแบบละเอียด (ดาวเทียม) ก่อน ถ้าไม่ได้ลองแบบ Wi-Fi/เสาสัญญาณ (ในอาคาร, คอมพิวเตอร์)
+// คืน Promise ของพิกัด (null ถ้าอ่านไม่ได้)
+function readGps(precise = true) {
+  if (!pos) gpsState = 'wait';
+  return new Promise(resolve => {
+    const end = p => { pos = p; gpsState = p ? 'ok' : 'none'; render(); resolve(p); };
+    if (!navigator.geolocation) return end(null);
+    navigator.geolocation.getCurrentPosition(p => end({ lat: p.coords.latitude, lng: p.coords.longitude, accuracy: p.coords.accuracy }), err => {
+      if (precise && err.code !== err.PERMISSION_DENIED) return resolve(readGps(false));
+      end(null);
+    }, precise ? { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+               : { enableHighAccuracy: false, timeout: 15000, maximumAge: 60000 });
+  });
+}
+// อยู่ในรัศมีหน้างาน = เลือกหน้างานที่ใกล้สุดให้ และข้ามขั้นออฟฟิศถ้าไม่ได้อยู่ที่ออฟฟิศ ช่างยังต้องถ่ายรูปและกดเอง
+async function pickSite() {
+  const at = await readGps();
+  if (!at || busy || chosen || photoBase64 || resizing || requestId || screen === 'pick' || mode() === 'leave') return;
+  const best = projects.filter(p => p.points && p.points.length).map(p => ({ id: p.ProjectID, m: metersTo(p, at), r: p.radius })).filter(x => x.m <= x.r).sort((a, b) => a.m - b.m)[0];
+  near = best || null;
+  if (best) {
+    siteId = best.id;
+    if (mode() === 'office' && !(office && metersTo(office, at) <= office.radius)) skipOffice = true;
+  }
+  render();
+}
+
+// สถานะใหม่จากเซิร์ฟเวอร์ ถ้าออกจากหน้างานเดิมแล้ว ล้างรูปความคืบหน้าที่ค้างบนจอ
+function setToday(t) {
+  if (!t) return;
+  const key = x => [x.date, x.office, x.visits.length, x.open && x.open.projectId + x.open.since].join('|');
+  const moved = key(today) !== key(t);
+  today = t;
+  // ขั้นเปลี่ยนแล้ว: ห้ามใช้รูปหรือรหัสคำขอของขั้นก่อน
+  if (moved) { shots = []; $('shotList').replaceChildren(); $('reason').value = ''; photoBase64 = null; requestId = ''; pressed = null; chosen = false; near = null; }
+  render();
+}
+async function refresh() {
+  try {
+    const r = await api('me', {});
+    if (r.ok && r.registered) { warnings = r.warnings || warnings; setToday(r.today); }
+  } catch (e) {} // ต่อไม่ได้ก็ใช้ของเดิมบนจอ เซิร์ฟเวอร์ตรวจลำดับอีกชั้นตอนกด
+}
+
+// เวลาถ่ายที่กล้องเขียนไว้ในไฟล์ (EXIF DateTimeOriginal) ต้องอ่านจากไฟล์เดิมก่อนย่อ รูปจากแชทหรือแคปหน้าจอมักไม่มี = ''
+async function shotTime(file) {
+  try {
+    const v = new DataView(await file.slice(0, 262144).arrayBuffer());
+    let p = 2; // เลื่อนทีละส่วนจนเจอส่วน Exif ถ้าไม่มีจะอ่านเลยไฟล์แล้วเข้า catch
+    while (v.getUint16(p) !== 0xFFE1 || v.getUint32(p + 4) !== 0x45786966) p += 2 + v.getUint16(p + 2);
+    const base = p + 10, le = v.getUint16(base) === 0x4949;
+    const find = (dir, tag) => {
+      for (let i = 0, n = v.getUint16(dir, le); i < n; i++) {
+        const e = dir + 2 + i * 12;
+        if (v.getUint16(e, le) === tag) return base + v.getUint32(e + 8, le);
+      }
+      throw new Error('ไม่มีข้อมูลนี้');
+    };
+    const at = find(find(base + v.getUint32(base + 4, le), 0x8769), 0x9003);
+    const s = String.fromCharCode(...new Uint8Array(v.buffer, at, 19));
+    return s.slice(0, 10).replace(/:/g, '-') + 'T' + s.slice(11);
+  } catch (e) { return ''; }
+}
+
+// ข้อความของเบราว์เซอร์เป็นอังกฤษ (Failed to fetch) ช่างอ่านไม่เข้าใจ แสดงเฉพาะข้อความจากระบบเรา
+const thaiOnly = m => (/[ก-๙]/.test(m) ? '\n' + m : '');
+
+// ย่อรูปให้ด้านยาวไม่เกิน 1280 px แล้วเป็น JPEG (เหมือนต้นแบบ)
+function resizeImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      const scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(img.width, img.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      resolve(c.toDataURL('image/jpeg', PHOTO_QUALITY));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('เปิดรูปไม่ได้')); };
+    img.src = url;
+  });
+}
+
+// ===== รูปงาน =====
+// ส่งทีละรูป รูปที่ส่งไม่ผ่านกดส่งซ้ำได้โดยไม่เกิดรูปซ้ำ (key เดิม)
+async function sendShots() {
+  if (uploading) return;
+  uploading = true; render();
+  const list = shots;
+  let shot, problem = '', failed = false;
+  while (list === shots && today.open && (shot = list.find(p => !p.sent && !p.failed))) {
+    try {
+      const r = await api('visitPhoto', { projectId: today.open.projectId, photoKey: shot.key, shotAt: shot.at, photoBase64: shot.data });
+      if (!r.ok) throw new Error(r.message);
+      if (list !== shots) break;
+      shot.sent = true; shot.data = '';
+      today.open.photos = r.photos;
+    } catch (e) {
+      shot.failed = true;
+      problem = e.message; failed = true;
+    }
+    render();
+  }
+  uploading = false; render();
+  if (failed && list === shots) status('ส่งรูปไม่สำเร็จบางรูป ตรวจอินเทอร์เน็ตแล้วกด "ส่งรูปที่ค้าง"' + thaiOnly(problem), true);
+  if (shots.some(p => !p.sent && !p.failed)) sendShots(); // รูปที่เพิ่มเข้ามาตอนรอบก่อนกำลังจบ
+}
+$('shots').onchange = async () => {
+  const files = Array.from($('shots').files);
+  $('shots').value = '';
+  if (mode() !== 'leave') return;
+  const list = shots;
+  status('');
+  resizing++; render(); // ปุ่มออกงานต้องรอจนย่อครบ ไม่งั้นรูปที่เหลือหาย
+  for (const f of files) { // ย่อทีละรูป กันมือถือหน่วยความจำเต็ม
+    try {
+      const at = await shotTime(f), url = await resizeImage(f);
+      if (list !== shots) break;
+      const img = el('img'), note = el('figcaption'), box = el('figure', '', '', [img, note]);
+      img.src = url; img.alt = 'รูปงาน';
+      $('shotList').append(box);
+      list.push({ key: newId(), at: at, data: url.split(',')[1], note: note, box: box });
+      sendShots();
+    } catch (e) { status(e.message, true); }
+  }
+  resizing--; render();
+};
+const retry = () => { shots.forEach(p => { p.failed = false; }); status(''); sendShots(); };
+$('btnRetry').onclick = $('snapRetry').onclick = retry;
+$('btnShots').onclick = $('snapShots').onclick = $('snapAdd').onclick = () => go('work2');
+$('shotsOk').onclick = () => history.back();
+
+// ===== ชั้นช่องทาง: LINE (ส่วนเดียวที่ต้องเปลี่ยนถ้าเลิกใช้ LINE) =====
+// ส่ง ID token ไปทุกคำขอ ให้ Apps Script ตรวจกับ LINE เอง ไม่ส่ง userId
+// โหมดทดสอบของแอดมิน: แถบบนจอบอกว่าไม่ใช่ข้อมูลจริง และส่งโหมดที่หน้านี้เห็นไปให้เซิร์ฟเวอร์ตรวจ กันบันทึกผิดที่
+let testOn;
+function setTest(on) { testOn = on; document.getElementById('testBar').hidden = !on; }
+
+// เน็ตหลุดเงียบ เบราว์เซอร์อาจรอหลายนาทีจนกดอะไรไม่ได้ ตัดเองแล้วให้กดใหม่ เซิร์ฟเวอร์กันบันทึกซ้ำอยู่แล้ว
+const API_WAIT_MS = 90000; // เผื่อส่งรูปบนเน็ตช้า
+async function api(action, data) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), API_WAIT_MS);
+  try {
+    const res = await fetch(API_URL, {
+      signal: stop.signal,
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // text/plain เลี่ยง CORS preflight ที่ Apps Script ไม่รองรับ
+      // เก็บ token ไว้ตั้งแต่เปิดหน้า: บน iPhone หลังกลับจากกล้อง getIDToken() อาจคืนค่าว่าง
+      body: JSON.stringify(Object.assign({ action, test: testOn, idToken: liff.getIDToken() || idToken }, data)),
+    });
+    const r = await res.json();
+    if (r.ok) setTest(!!r.test);
+    return r;
+  } finally { clearTimeout(timer); }
+}
+
+// ===== ถ่ายรูปยืนยัน แล้วกดบันทึก =====
+$('photo').onchange = async () => {
+  const f = $('photo').files[0];
+  if (!f || busy) return; // กดยกเลิกในกล้อง ใช้รูปเดิมต่อ
+  resizing++;
+  try {
+    const dataUrl = await resizeImage(f);
+    if (busy) return;
+    photoBase64 = dataUrl.split(',')[1]; requestId = '';
+    $('preview').src = dataUrl; $('stamp').textContent = 'ถ่ายเมื่อ ' + hhmm();
+    if (screen === 'snap') status(''); else go('snap');
+  } catch (e) { status(e.message, true); } finally { $('photo').value = ''; resizing--; render(); }
+};
+
+// type = Office | In | Out, extra = เหตุผลตอนออกจากหน้างาน
+async function press(type, extra) {
+  if (busy) return;
+  const moving = extra && extra.reasonType !== 'NoPhoto'; // เปลี่ยนหน้างานไม่ต้องมีรูป
+  if (!photoBase64 && !moving) return status(type === 'Out' ? 'ถ่ายรูปตัวเองก่อนออกงาน' : 'ถ่ายรูปยืนยันก่อน', true);
+  const tapped = new Date(), projectId = type === 'Office' ? '' : type === 'Out' ? today.open.projectId : siteId;
+  const was = mode(), from = screen, day = today.date, again = !!pressed && pressed.key === type + projectId; // again = เคยส่งขั้นนี้แล้วไม่รู้ผล
+  const fail = text => { if (screen !== from && canShow(from)) go(from); status(text, true); }; // กดย้อนกลับระหว่างส่ง: พากลับจอที่มีปุ่มบันทึก
+  busy = true; render(); // กันกดซ้ำ
+  try {
+    // อ่าน GPS ใหม่ทุกครั้งที่กด: ถ้าเปิดหน้าค้างไว้ พิกัดตอนเปิดหน้าอาจเป็นที่อื่นแล้ว
+    status('กำลังอ่าน GPS...');
+    const at = await readGps(); // เก็บไว้เอง: pickSite อาจอ่าน GPS ซ้อนแล้วล้าง pos
+    if (!at) return fail('อ่าน GPS ไม่ได้ เปิดตำแหน่ง (Location) ให้ LINE แล้วกดใหม่');
+    status('กำลังบันทึก...');
+    requestId = requestId || newId(); // กดซ้ำหลังเน็ตหลุดใช้รหัสเดิม เซิร์ฟเวอร์จะไม่บันทึกซ้ำ
+    if (!pressed || pressed.key !== type + projectId) pressed = { key: type + projectId, at: tapped.toISOString(), lat: at.lat, lng: at.lng };
+    const r = await api('checkin', Object.assign({ type, requestId, lat: at.lat, lng: at.lng, accuracy: at.accuracy, projectId,
+      pressedAt: pressed.at, pressedLat: pressed.lat, pressedLng: pressed.lng,
+      photoBase64: photoBase64 || '' }, extra));
+    if (!r.ok) {
+      await refresh();
+      if (canShow(from)) return fail(r.message);
+      busy = false; // ขั้นนี้บันทึกไปแล้วจากครั้งก่อนหรือเครื่องอื่น
+      if (again && today.date === day && STEP[mode()].type !== type) return home(STEP[was].press + 'บันทึกไว้แล้วตั้งแต่ครั้งก่อน ไม่ต้องกดซ้ำ');
+      return home(r.message, true);
+    }
+    status(''); photoBase64 = null; requestId = ''; pressed = null;
+    const deep = screen !== 'home';
+    setToday(r.today); finish(type, r); go('done', deep);
+  } catch (e) {
+    fail('ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดใหม่ อย่าปิดหน้านี้\nระบบจำเวลาที่กดครั้งแรกไว้ (' + timeOf(pressed ? new Date(pressed.at) : tapped) + ')');
+  } finally {
+    busy = false; render();
+  }
+}
+$('btnMain').onclick = () => press(STEP[mode()].type);
+function finish(type, r) {
+  const tags = [r.overtime ? 'กำลังทำงานล่วงเวลา (OT)' : '', { Late: 'มาสาย', OutOfArea: 'อยู่นอกพื้นที่' }[r.flag] || (r.flag === 'OK' ? '' : r.flag)].filter(Boolean);
+  const noticed = { Pending: 'รอแอดมินตัดสินว่าสายไหม', Excused: 'แอดมินไม่นับสาย' }[type === 'Office' ? r.today.officeState : type === 'In' && r.today.visits.length === 1 && r.today.siteLate];
+  $('done').className = tags.length ? 'flag' : '';
+  $('doneTitle').textContent = { Office: 'เช็กเข้าออฟฟิศแล้ว', In: 'ถึงหน้างานแล้ว', Out: 'ออกงานแล้ว' }[type];
+  $('doneTime').textContent = r.timestamp.slice(11, 16) + ' น.';
+  $('doneTags').replaceChildren(...tags.map(t => el('span', '', t)));
+  // ใช้ชื่อจากคำตอบ: ออกหลังเที่ยงคืนแล้ว รายการ "วันนี้" ขึ้นวันใหม่ ไม่มีหน้างานนั้นแล้ว
+  $('doneRows').textContent = [type === 'Office' ? 'ออฟฟิศ' : r.projectName, 'ห่าง ' + far(r.distanceM) + ' (รัศมี ' + r.radiusM + ' ม.)',
+    ...(type === 'Out' ? [r.reason || 'รูปงาน ' + r.photos + ' รูป'] : []), ...(r.flag === 'OK' && noticed ? [noticed] : [])].join('\n');
+}
+const goTo = skip => { skipOffice = skip; photoBase64 = null; requestId = ''; status(''); render(); };
+$('btnSkip').onclick = () => goTo(true);
+$('btnOffice').onclick = () => { chosen = true; goTo(false); };
+
+// ===== เหตุผล: ปุ่มคำสำเร็จเติมคำ กดซ้ำเอาออก =====
+function chips(box, field, words) {
+  const paint = () => { for (const b of $(box).children) b.setAttribute('aria-pressed', String($(field).value.includes(b.textContent))); if ($(field).getAttribute('aria-invalid')) { $(field).removeAttribute('aria-invalid'); status(''); } };
+  $(box).replaceChildren(...words.map(w => {
+    const b = el('button', 'line', w);
+    b.type = 'button';
+    b.onclick = () => { const t = $(field).value, next = t.includes(w) ? t.replace(w, '').replace(/ +/g, ' ').trim() : (t.trim() + ' ' + w).trim(); if (next.length <= 300) { $(field).value = next; paint(); } };
+    return b;
+  }));
+  $(field).oninput = paint; paint();
+}
+const needText = id => { const v = $(id).value.trim(); if (!v) { $(id).setAttribute('aria-invalid', 'true'); status('ใส่เหตุผลก่อน', true); } return v; };
+$('btnNoPhoto').onclick = () => { go('nopic'); chips('reasonChips', 'reason', ['ห้ามถ่ายรูป', 'ฝนตก', 'กล้องเสีย']); };
+$('btnReason').onclick = () => { const reason = needText('reason'); if (reason) press('Out', { reasonType: 'NoPhoto', reason }); };
+$('btnChange').onclick = () => go('change');
+$('btnRain').onclick = () => press('Out', { reasonType: 'Rain' });
+$('btnNoContact').onclick = () => press('Out', { reasonType: 'NoContact' });
+
+// ===== เลือกหน้างาน =====
+function openPick(for_) { pickFor = for_; pickId = for_ === 'late' ? lateSite : siteId; go('pick'); }
+function drawSites() {
+  const key = p => { const m = awayFrom(p); return m == null ? Infinity : m; };
+  $('pickLead').textContent = pos ? 'เรียงจากใกล้ไปไกล' : gpsState === 'wait' ? 'กำลังอ่านตำแหน่ง...' : 'อ่าน GPS ไม่ได้ เปิดตำแหน่ง (Location) ให้ LINE';
+  $('sites').replaceChildren(...projects.slice().sort((a, b) => (key(a) === key(b) ? 0 : key(a) - key(b))).map(p => {
+    const m = awayFrom(p), text = !(p.points && p.points.length) ? 'ยังไม่มีพิกัด' : m == null ? '' : 'ห่าง ' + far(m) + (m <= p.radius ? ' อยู่ในพื้นที่' : '');
+    const mark = icon('check', 26); mark.classList.add('tickmark');
+    const b = el('button', 'site', '', [icon('map-pin', 28), el('span', '', '', [el('b', '', p.ProjectName), el('small', '', p.ProjectID + (text ? ' ' + text : ''))]), mark]);
+    b.type = 'button'; b.dataset.id = p.ProjectID; b.setAttribute('aria-pressed', String(p.ProjectID === pickId));
+    b.onclick = () => { pickId = p.ProjectID; for (const x of $('sites').children) x.setAttribute('aria-pressed', String(x.dataset.id === pickId)); };
+    return b;
+  }));
+}
+$('btnSite').onclick = () => openPick('home');
+$('btnGps').onclick = async () => { $('btnGps').disabled = true; pos = null; const wait = readGps(); render(); await wait; $('btnGps').disabled = false; };
+$('btnUse').onclick = () => {
+  if (pickFor === 'late') lateSite = pickId;
+  else { siteId = pickId; chosen = true; requestId = ''; }
+  history.back();
+};
+
+// ===== แจ้งถึงช้า =====
+$('btnLate').onclick = () => { lateSite = siteId; go('late'); chips('lateChips', 'lateReason', ['รถติด', 'รถเสีย', 'ฝนตกหนัก']); };
+$('btnLateSite').onclick = () => openPick('late');
+function drawLate() {
+  const at = latePhoto && latePhoto.at;
+  $('lateSiteName').textContent = 'กำลังไป ' + (site(lateSite) || projects[0]).ProjectName;
+  $('lateCamera').classList.toggle('on', !!latePhoto); $('lateIcon').replaceChildren(icon(latePhoto ? 'check' : 'camera')); $('lateText').textContent = latePhoto ? 'แนบรูปหลักฐานแล้ว' : 'ถ่ายรูปหลักฐาน';
+  $('lateStamp').textContent = (latePhoto ? (at ? 'ถ่ายเมื่อ ' + dm(at.slice(0, 10)) + ' ' + at.slice(11, 16) : 'รูปนี้ไม่มีเวลาถ่าย') + ' กดอีกครั้งเพื่อเปลี่ยนรูป' : 'แอดมินจะตัดสินว่านับสายไหม');
+  $('btnSendLate').disabled = $('btnLateSite').disabled = busy; $('lateCamera').htmlFor = busy ? '' : 'latePhoto';
+}
+$('latePhoto').onchange = async () => {
+  const f = $('latePhoto').files[0];
+  if (!f || busy) return;
+  try {
+    const at = await shotTime(f), url = await resizeImage(f);
+    latePhoto = { key: newId(), at: at, data: url.split(',')[1] }; status('');
+  } catch (e) { status(e.message, true); }
+  $('latePhoto').value = ''; render();
+};
+$('btnSendLate').onclick = async () => {
+  if (busy) return;
+  const reason = needText('lateReason');
+  if (!reason) return;
+  if (!latePhoto) return status('ถ่ายรูปหลักฐานก่อน', true);
+  busy = true; render(); status('กำลังส่ง...');
+  try {
+    const r = await api('lateNotice', { projectId: lateSite, reason, photoKey: latePhoto.key, shotAt: latePhoto.at, photoBase64: latePhoto.data });
+    if (!r.ok) return status(r.message, true);
+    latePhoto = null; $('lateReason').value = ''; siteId = lateSite; busy = false;
+    setToday(r.today);
+    home('แจ้งแอดมินแล้วว่าจะถึงช้า เมื่อถึงหน้างานให้ถ่ายรูปและกดถึงหน้างานตามปกติ');
+  } catch (e) {
+    status('ส่งไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดส่งอีกครั้ง', true);
+  } finally {
+    busy = false; render();
+  }
+};
+
+// ===== วันนี้ =====
+$('btnToday').onclick = () => go('today');
+function drawToday() {
+  const row = (name, time, small) => el('li', '', '', [el('div', '', '', [el('b', '', name), ...(small ? [el('small', '', small)] : [])]), el('span', '', time)]);
+  const rows = today.visits.map(v => row(v.projectName, (v.in || '--:--') + (v.out ? ' ถึง ' + v.out : ' ยังไม่ออก'), v.reason));
+  if (today.notice) rows.unshift(row('แจ้งว่าจะถึงช้า', today.notice.time, NOTICE[today.notice.status]));
+  if (today.office) rows.unshift(row('ออฟฟิศ', today.office));
+  $('visits').replaceChildren(...(rows.length ? rows : [el('li', 'none', 'ยังไม่ได้ลงเวลา')]));
+}
+
+// ===== กระดิ่ง: ลืมลงเวลาในเดือนนี้ เห็นเฉพาะของตัวเอง =====
+const seenKey = () => 'f2p-seen-' + person + (testOn ? '-test' : '');
+const seen = () => { try { return JSON.parse(localStorage.getItem(seenKey())) || []; } catch { return []; } };
+// ครบ 3 ครั้งในเรื่องเดียวกัน ตัวเลขไม่หายแม้อ่านแล้ว
+const unread = () => { const old = seen(); return ['In', 'Out'].filter(k => warnings[k].length >= 3 || warnings[k].some(d => !old.includes(k + d))).length; };
+$('bell').onclick = () => {
+  try { localStorage.setItem(seenKey(), JSON.stringify(['In', 'Out'].flatMap(k => warnings[k].map(d => k + d)))); } catch {}
+  go('alerts');
+};
+function drawAlerts() {
+  const box = (k, text) => {
+    if (!warnings[k].length) return [];
+    const link = el('a', 'line', 'ดูวันที่ลืมกดออก'); link.href = 'profile-new.html#noOut';
+    return [el('div', 'box', '', [el('h2', '', '', [icon('triangle-alert', 26), 'เดือนนี้' + text + ' ' + warnings[k].length + ' ครั้ง']), el('p', '', 'วันที่ ' + warnings[k].slice().sort().map(dm).join(', ')),
+      el('p', '', 'ตั้งแต่ครั้งที่ 3 ของเรื่องเดียวกัน จะแจ้งเตือนทาง LINE และมีผลต่อการประเมิน'), el('p', '', 'ถ้าไม่ถูกต้อง แจ้งแอดมิน'), ...(k === 'Out' ? [link] : [])])];
+  };
+  const list = [...box('In', 'ลืมลงเวลาเข้างาน'), ...box('Out', 'ลืมกดออก')];
+  $('alertList').replaceChildren(...(list.length ? list : [el('p', 'none', 'ไม่มีแจ้งเตือน')]));
+}
+
+// เปิดค้างข้ามวันแล้วกลับมา: ดึงสถานะของวันใหม่
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden || !person) return;
+  drawRing();
+  const now = new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Bangkok' });
+  if (!busy && today.date && today.date !== now) { skipOffice = chosen = false; refresh().then(() => { if (screen !== 'done' && !canShow(screen)) home(); pickSite(); }); }
+  else if (today.date && mode() !== 'leave') pickSite(); // ล็อกจอระหว่างเดินทาง กลับมาเปิดที่หน้างาน
+});
+
+// ===== เปิดหน้า =====
+function gate(icon, title, text, o) {
+  person = '';
+  $('gateIcon').setAttribute('href', '#i-' + icon); $('gateTitle').textContent = title; $('gateText').textContent = text;
+  $('gateCode').textContent = (o && o.code) || ''; $('gateCode').hidden = !(o && o.code);
+  const digits = String((o && o.digits) || '');
+  $('digits').replaceChildren(...digits.split('').map(d => el('span', '', d))); $('digits').hidden = !digits; $('digits').setAttribute('aria-label', 'รหัสยืนยัน ' + digits);
+  show('gate');
+}
+$('reload').onclick = () => location.reload();
+// ผลจาก me/register: เข้าหน้าลงเวลา รอแอดมินอนุมัติ หรือยังไม่ลงทะเบียน
+function enter(r) {
+  if (!r.registered) return r.pending ? gate('hourglass', 'รอแอดมินอนุมัติ', 'บอกรหัสนี้กับแอดมินด้วยตัวเอง\nเมื่ออนุมัติแล้ว กดโหลดใหม่', { digits: r.code }) : show('register');
+  person = r.employee.EmployeeID; projects = r.projects; office = r.office; workStart = r.workStart || '';
+  siteId = projects.length ? projects[0].ProjectID : ''; warnings = Object.assign({ In: [], Out: [] }, r.warnings);
+  $('adminLink').hidden = r.employee.Role !== 'Owner' && r.employee.Role !== 'Admin';
+  history.replaceState({ screen: 'home', d: 0 }, '');
+  show('home'); setToday(r.today);
+  pickSite();
+}
+$('btnRegister').onclick = async () => {
+  $('btnRegister').disabled = true;
+  status('กำลังลงทะเบียน...');
+  try {
+    const r = await api('register', { employeeId: $('regId').value, phone: $('regPhone').value });
+    if (!r.ok) return status(r.message, true);
+    status(''); enter(r);
+  } catch (e) {
+    status('ส่งข้อมูลไม่สำเร็จ ลองใหม่', true);
+  } finally {
+    $('btnRegister').disabled = false;
+  }
+};
+
+(async () => {
+  try {
+    await liff.init({ liffId: LIFF_ID });
+    idToken = liff.getIDToken();
+    if (!liff.isLoggedIn()) return liff.login({ redirectUri: location.href });
+    const params = new URLSearchParams(location.search);
+    const liffState = params.get('liff.state') || '';
+    if (params.get('page') === 'leave' || /(^|[?&])page=leave(&|$)|^\/?leave\.html(\?|$)/.test(liffState)) return location.replace('leave-new.html');
+    if (params.get('page') === 'map' || /(^|[?&])page=map(&|$)|^\/?map\.html(\?|$)/.test(liffState)) return location.replace('map.html');
+    const r = await api('me', {});
+    if (!r.ok) return gate('triangle-alert', 'เปิดไม่ได้', r.message);
+    enter(r);
+  } catch (e) {
+    // e.code = ข้อผิดพลาดจาก LINE ต้องเห็นรหัสไว้แจ้งแอดมิน นอกนั้นคือต่อระบบไม่ได้
+    gate('triangle-alert', 'เปิดไม่สำเร็จ', 'ตรวจอินเทอร์เน็ตแล้วโหลดใหม่\nถ้ายังไม่ได้ ปิดหน้านี้แล้วเปิดใหม่จาก LINE', { code: e.code });
+  } finally {
+    $('f2pLoad').classList.add('ready');
+  }
+})();
+</script>
+</body>
+</html>
