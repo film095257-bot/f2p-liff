@@ -339,10 +339,11 @@ const card = (title, kids) => el('section', 'card', '', [el('h2', '', title)].co
 // ===== ลงเวลา =====
 const cameOn = p => p.officeIn || p.firstIn || p.lastOut;
 const timeText = p => (cameOn(p) ? (p.officeIn ? 'ออฟฟิศ ' + p.officeIn : (p.firstIn || '--:--') + ' – ' + (p.lastOut || 'ยังไม่ออก')) : '');
+const weakText = m => 'GPS ไม่แม่น (±' + m.toLocaleString('en-US') + ' ม.)';
 const dayTags = p => tags([p.late && 'มาสาย' + (p.siteLate === 'Late' && p.arriveBy ? ' (ต้องถึงหน้างาน ' + p.arriveBy + (p.lateGrace ? ' ผ่อนผัน ' + p.lateGrace + ' นาที' : '') + ')' : ''),
   p.siteLate === 'Pending' && 'ถึงช้า รอตัดสิน', p.siteLate === 'Excused' && 'ถึงช้า ไม่นับสาย',
   p.officeState === 'Pending' && 'เข้าออฟฟิศช้า รอตัดสิน', p.officeState === 'Excused' && 'เข้าออฟฟิศช้า ไม่นับสาย', p.notice && !p.visits.length && 'แจ้งว่าจะถึงช้า',
-  p.earlyLeave && 'กลับก่อน', p.noOffice && 'ไม่ได้เช็กออฟฟิศ', p.outOfArea && 'นอกพื้นที่',
+  p.earlyLeave && 'กลับก่อน', p.noOffice && 'ไม่ได้เช็กออฟฟิศ', p.outOfArea && 'นอกพื้นที่', p.officeWeakGps && 'ออฟฟิศ: ' + weakText(p.officeWeakGps),
   p.leave === 'Approved' && 'ลางาน', p.leave === 'Pending' && 'แจ้งลา (รออนุมัติ)']);
 // เวลาแยกตามหน้างาน: ถึง – ออก เหตุผล และจำนวนรูปความคืบหน้า (เปิดดูรูปได้ในประวัติของคนนั้น)
 const dayTime = s => s.slice(8, 10) + '/' + s.slice(5, 7) + ' ' + s.slice(11, 16);
@@ -353,7 +354,7 @@ const visitRows = (r, p, open) => p.visits.map(v => {
   if (v.reason) kids.push(el('div', 'muted', v.reason));
   if (v.photos.length && !open) kids.push(el('div', 'muted', 'รูปความคืบหน้า ' + v.photos.length + ' รูป'));
   if (v.photos.length && open) kids.push(photoButton(v.photos.map(p => ({ PhotoID: p.PhotoID, zone: 'ความคืบหน้า · ' + shotText(p) }))));
-  if (v.outOfArea) kids.push(...tags(['นอกพื้นที่']));
+  kids.push(...tags([v.outOfArea && 'นอกพื้นที่', v.weakGps && weakText(v.weakGps)]));
   return el('div', 'visit', '', kids);
 });
 

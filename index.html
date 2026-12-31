@@ -685,16 +685,22 @@ function setPill(text, kind) { $('pillText').textContent = text; $('pill').class
 let testOn;
 function setTest(on) { testOn = on; document.getElementById('testBar').hidden = !on; }
 
+// เน็ตหลุดเงียบ เบราว์เซอร์อาจรอหลายนาทีจนกดอะไรไม่ได้ ตัดเองแล้วให้กดใหม่ เซิร์ฟเวอร์กันบันทึกซ้ำอยู่แล้ว
+const API_WAIT_MS = 90000; // เผื่อส่งรูปบนเน็ตช้า
 async function api(action, data) {
-  const res = await fetch(API_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // text/plain เลี่ยง CORS preflight ที่ Apps Script ไม่รองรับ
-    // เก็บ token ไว้ตั้งแต่เปิดหน้า: บน iPhone หลังกลับจากกล้อง getIDToken() อาจคืนค่าว่าง
-    body: JSON.stringify(Object.assign({ action, test: testOn, idToken: liff.getIDToken() || idToken }, data)),
-  });
-  const r = await res.json();
-  if (r.ok) setTest(!!r.test);
-  return r;
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), API_WAIT_MS);
+  try {
+    const res = await fetch(API_URL, {
+      signal: stop.signal,
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // text/plain เลี่ยง CORS preflight ที่ Apps Script ไม่รองรับ
+      // เก็บ token ไว้ตั้งแต่เปิดหน้า: บน iPhone หลังกลับจากกล้อง getIDToken() อาจคืนค่าว่าง
+      body: JSON.stringify(Object.assign({ action, test: testOn, idToken: liff.getIDToken() || idToken }, data)),
+    });
+    const r = await res.json();
+    if (r.ok) setTest(!!r.test);
+    return r;
+  } finally { clearTimeout(timer); }
 }
 
 // ย่อรูปให้ด้านยาวไม่เกิน 1280 px แล้วเป็น JPEG (เหมือนต้นแบบ)
@@ -722,7 +728,7 @@ function readGps(precise = true) {
   return new Promise(resolve => {
     if (!navigator.geolocation) { $('gps').textContent = 'เครื่องนี้ไม่มี GPS'; return resolve(pos = null); }
     navigator.geolocation.getCurrentPosition(p => {
-      pos = { lat: p.coords.latitude, lng: p.coords.longitude };
+      pos = { lat: p.coords.latitude, lng: p.coords.longitude, accuracy: p.coords.accuracy };
       $('gps').textContent = '';
       const a = $('gps').appendChild(document.createElement('a'));
       a.href = 'https://www.google.com/maps?q=' + pos.lat + ',' + pos.lng;
@@ -841,7 +847,7 @@ async function press(type, extra) {
     status('กำลังบันทึก...');
     requestId = requestId || newId(); // กดซ้ำหลังเน็ตหลุดใช้รหัสเดิม เซิร์ฟเวอร์จะไม่บันทึกซ้ำ
     if (!pressed || pressed.key !== type + projectId) pressed = { key: type + projectId, at: tapped.toISOString(), lat: at.lat, lng: at.lng };
-    const r = await api('checkin', Object.assign({ type, requestId, lat: at.lat, lng: at.lng, projectId,
+    const r = await api('checkin', Object.assign({ type, requestId, lat: at.lat, lng: at.lng, accuracy: at.accuracy, projectId,
       pressedAt: pressed.at, pressedLat: pressed.lat, pressedLng: pressed.lng,
       photoBase64: photoBase64 || '' }, extra));
     if (!r.ok) { await refresh(); return status(r.message, 'warn'); }
